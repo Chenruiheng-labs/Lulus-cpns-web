@@ -116,18 +116,7 @@ async function startTryout(){
     alert('Tryout dimulai! '+s.questions.length+' soal — antarmuka tryout penuh menyusul di deploy berikutnya. Sesi #'+s.session+' tercatat di dashboard bot.');
   }catch(e){ alert(e.message) }
 }
-async function tokenLogin(){
-  const p = new URLSearchParams(location.search);
-  const tok = p.get('token');
-  if(!tok) return;
-  try{
-    const res = await api('/auth/token', {token: tok}, 'POST');
-    history.replaceState({}, '', '/');
-    boot(res.user);
-  }catch(e){ document.getElementById('login').innerHTML = '<p style="color:#FF5C5C">Link login kadaluarsa atau salah — kirim /websession ke bot lagi.</p>'; }
-}
-boot();
-tokenLogin();
+
 </script>
 </body>
 </html>
