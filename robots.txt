@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luluscpnsweb.vercel.app/sitemap.xml

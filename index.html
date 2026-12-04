@@ -1,11 +1,20 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" prefix="og: https://ogp.me/ns#">
 <head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lulus CPNS — Latihan & Tryout SKD TWK TIU TKP Gratis</title>
 <meta name="description" content="Latihan soal SKD CPNS (TWK, TIU, TKP) dengan tryout simulasi CAT resmi 110 soal, 100 menit, maks 550. Progres tersambung ke bot Telegram @Lulus_cpns_bot.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="geo.region" content="ID">
+<meta name="geo.country" content="Indonesia">
+<meta name="geo.placename" content="Indonesia">
+<meta name="content-language" content="id-ID">
+<meta name="revisit-after" content="3 days">
+<meta name="author" content="Lulus CPNS">
+<meta name="theme-color" content="#0B1F4B">
+<link rel="canonical" href="https://luluscpnsweb.vercel.app/">
 <meta property="og:title" content="Lulus CPNS — Tryout SKD Gratis">
 <meta property="og:description" content="Simulasi CAT CPNS 110 soal + drill harian. Login pakai Telegram, Pro & streak tersambung otomatis.">
 <meta property="og:type" content="website">
@@ -25,6 +34,39 @@ button.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;pad
 .rationale{background:#fff8e1;border-radius:12px;padding:12px;font-size:13px;margin-top:10px}
 .lead{display:flex;justify-content:space-between;padding:6px 4px;font-size:14px}
 </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Lulus CPNS",
+      "url": "https://luluscpnsweb.vercel.app/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web, Telegram",
+      "inLanguage": "id-ID",
+      "description": "Latihan dan tryout SKD CPNS: TWK, TIU, TKP. Simulasi CAT resmi 110 soal, 100 menit, nilai maksimal 550.",
+      "offers": {"@type": "Offer", "price": "30000", "priceCurrency": "IDR", "description": "Pro bulanan via QRIS"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Berapa jumlah soal tryout SKD CPNS?",
+         "acceptedAnswer": {"@type": "Answer", "text": "SKD CAT BKN terdiri dari 110 soal: TWK 30, TIU 35, TKP 45. Durasi 100 menit, nilai maksimal 550 (KepmenPANRB 321/2024)."}},
+        {"@type": "Question", "name": "Apakah latihan di Lulus CPNS gratis?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Ya. Tier gratis mendapat 10 soal drill per hari. Pro Rp 30.000/bulan membuka drill unlimited, tryout 110 soal 2 sesi per hari, dan review lengkap."}},
+        {"@type": "Question", "name": "Apa passing grade SKD CPNS?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Nilai ambang umum: TWK 65, TIU 80, TKP 166 (dari maksimal 550). Semua soal TKP dinilai skala 1-5."}},
+        {"@type": "Question", "name": "Bagaimana cara login ke website?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Klik tombol Log in with Telegram, atau buka Mini App langsung dari bot @Lulus_cpns_bot di Telegram — login otomatis tanpa konfirmasi."}},
+        {"@type": "Question", "name": "Apakah soalnya sesuai kisi-kisi resmi?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Bank soal dibangun dari blueprint kisi-kisi resmi KemenPANRB, melewati validator otomatis dan penilaian kualitas AI sebelum dipakai."}}
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><h1>🎓 Lulus CPNS</h1><div class="sub">Latihan SKD — TWK · TIU · TKP</div>
@@ -47,6 +89,24 @@ button.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;pad
     <button class="primary" id="nextBtn" style="display:none;margin-top:10px" onclick="loadQ()">Soal berikutnya →</button>
   </div>
   <div class="card"><b>🏆 Leaderboard tryout</b><div id="lead" style="margin-top:8px"></div></div>
+  <div class="card" itemscope itemtype="https://schema.org/FAQPage">
+    <b>❓ FAQ</b>
+    <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-top:8px">
+      <b itemprop="name">Berapa jumlah soal tryout SKD?</b>
+      <p itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer" style="font-size:13px;color:#556">
+      <span itemprop="text">110 soal: TWK 30, TIU 35, TKP 45 — 100 menit, maks 550 (sesuai CAT resmi BKN).</span></p>
+    </div>
+    <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-top:8px">
+      <b itemprop="name">Gratis atau bayar?</b>
+      <p itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer" style="font-size:13px;color:#556">
+      <span itemprop="text">Gratis 10 soal/hari. Pro Rp 30.000/bulan: drill unlimited + tryout 2 sesi/hari + review.</span></p>
+    </div>
+    <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-top:8px">
+      <b itemprop="name">Berapa passing grade SKD?</b>
+      <p itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer" style="font-size:13px;color:#556">
+      <span itemprop="text">TWK 65 · TIU 80 · TKP 166. Skor TKP pakai skala 1–5 per jawaban.</span></p>
+    </div>
+  </div>
   <div class="card" style="text-align:center">
     <b>📝 Tryout simulasi CAT</b><p style="font-size:13px;color:#889;margin:6px 0">110 soal · 100 menit · maks 550 — fitur Pro</p>
     <button class="primary" onclick="startTryout()">Mulai Tryout (Pro)</button>
