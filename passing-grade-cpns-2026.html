@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passing Grade SKD CPNS 2026 &amp; Kalkulator Skor | Lulus CPNS</title>
+<meta name="description" content="Nilai ambang batas (passing grade) SKD CPNS 2026 per kategori formasi + kalkulator skor: masukkan jawaban benar TWK, TIU, dan nilai TKP untuk melihat skor kamu dari maksimal 550.">
+<link rel="canonical" href="https://luluscpnsweb.vercel.app/passing-grade-cpns-2026">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Berapa passing grade SKD CPNS 2026 kategori umum?","acceptedAnswer":{"@type":"Answer","text":"TWK 65, TIU 80, TKP 166 (KepmenPANRB Nomor 674 Tahun 2026)."}},
+{"@type":"Question","name":"Berapa skor maksimal SKD CPNS?","acceptedAnswer":{"@type":"Answer","text":"550: TWK maks 150, TIU maks 175, TKP maks 225 (soal TKP dinilai skala 1–5)."}},
+{"@type":"Question","name":"Apakah lolos SKD hanya butuh passing grade?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Nilai ambang batas adalah syarat minimum; peserta yang lolos adalah peringkat terbaik sekitar 3x jumlah kebutuhan formasi."}}]}
+</script>
+<style>
+:root{--navy:#0B1F4B;--blue:#2F6BFF;--yellow:#FFC93C}
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#f2f5ff;color:#122;max-width:680px;margin:0 auto;padding:16px;line-height:1.55}
+header{background:var(--navy);color:#fff;border-radius:16px;padding:20px 16px;margin-bottom:14px}
+h1{font-size:22px}.sub{color:#cfd8ff;font-size:13px;margin-top:6px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(11,31,75,.08)}
+h2{font-size:18px;margin-bottom:8px;color:var(--navy)}
+p{margin:6px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+td,th{border:1px solid #dfe6ff;padding:8px;text-align:left}
+th{background:#eef2ff;color:var(--navy)}
+nav a{color:var(--blue);text-decoration:none;margin-right:12px;font-size:13px}
+input{width:80px;padding:10px;border:2px solid #dfe6ff;border-radius:10px;font-size:15px}
+button.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer}
+#hasil{font-size:18px;font-weight:800;color:var(--navy);margin-top:10px}
+.note{background:#fff8e1;border-radius:12px;padding:12px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>Passing Grade SKD CPNS 2026</h1>
+<p class="sub">Nilai ambang batas per kategori + kalkulator skor kamu dari 550.</p>
+</header>
+<nav class="card"><a href="/">🏠 Beranda</a><a href="/kisi-kisi-skd-2026">Kisi-Kisi 2026</a><a href="/passing-grade-cpns-2026">Passing Grade</a><a href="/contoh-soal-skd">Contoh Soal</a></nav>
+<div class="note"><b>Sumber:</b> KepmenPANRB Nomor 674 Tahun 2026. Halaman edukatif platform pribadi, bukan situs resmi BKN/KemenPANRB — selalu cek pengumuman resmi untuk kategori formasi kamu.</div>
+<div class="card">
+<h2>Tabel nilai ambang batas SKD 2026</h2>
+<table>
+<tr><th>Kategori formasi</th><th>TWK</th><th>TIU</th><th>TKP</th></tr>
+<tr><td>Umum &amp; Putra/Putri Kalimantan</td><td>65</td><td>80</td><td>166</td></tr>
+<tr><td>Cum Laude / Diaspora</td><td colspan="3">Kumulatif TWK+TKP ≥ 311 dan TIU ≥ 85</td></tr>
+<tr><td>Disabilitas, Putra/Putri Papua, Daerah Tertinggal</td><td colspan="3">Kumulatif TWK+TKP ≥ 286 dan TIU ≥ 60</td></tr>
+</table>
+<p>Format SKD: 110 soal (TWK 30 ×5, TIU 35 ×5, TKP 45 skala 1–5). Maksimal: <b>TWK 150 + TIU 175 + TKP 225 = 550</b>.</p>
+</div>
+<div class="card">
+<h2>Kalkulator Skor SKD</h2>
+<p>Jawaban benar TWK (0–30): <input id="twk" type="number" min="0" max="30" value="20"></p>
+<p>Jawaban benar TIU (0–35): <input id="tiu" type="number" min="0" max="35" value="20"></p>
+<p>Rata-rata nilai TKP (1–5): <input id="tkp" type="number" min="1" max="5" step="0.01" value="3.5"></p>
+<p><button class="primary" onclick="hitung()">Hitung Skor</button></p>
+<div id="hasil"></div>
+<script>
+function hitung(){
+  var t=+document.getElementById('twk').value||0, i=+document.getElementById('tiu').value||0, k=+document.getElementById('tkp').value||0;
+  t=Math.min(Math.max(t,0),30); i=Math.min(Math.max(i,0),35); k=Math.min(Math.max(k,1),5);
+  var twk=t*5, tiu=i*5, tkp=k*45, tot=twk+tiu+tkp;
+  var lulus=(twk>=65&&tiu>=80&&tkp>=166);
+  document.getElementById('hasil').innerHTML='TWK '+twk+' • TIU '+tiu+' • TKP '+Math.round(tkp)+' → <b>Total '+tot+'/550</b><br>'+(lulus?'✅ Lolos ambang batas umum! Peringkat terbaik menentukan lolos SKD.':'❌ Belum lolos ambang umum (butuh TWK 65, TIU 80, TKP 166). Latihan lebih lagi!');
+}
+</script>
+</div>
+<div class="card">
+<h2>Uji skor asli kamu</h2>
+<p>Simulasi CAT 110 soal 100 menit tersedia di Lulus CPNS — skor dihitung persis rumus resmi ini.</p>
+<a class="primary" href="/" style="display:inline-block;background:var(--blue);color:#fff;border-radius:12px;padding:12px 16px;font-weight:700;text-decoration:none">🚀 Coba Tryout Gratis</a>
+</div>
+</body>
+</html>
