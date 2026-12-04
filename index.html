@@ -112,6 +112,21 @@ button.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;pad
     <button class="primary" onclick="startTryout()">Mulai Tryout (Pro)</button>
   </div>
 
+  <div class="card" id="affCard">
+    <b>💼 Affiliate — komisi 10%</b>
+    <div id="affBody" style="font-size:13px"></div>
+    <div id="affForm" style="display:none">
+      <input type="number" id="affFoll" placeholder="Jumlah followers (min 1000)" style="width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ccd">
+      <input type="url" id="affLink" placeholder="Link sosmed (https://tiktok.com/@kamu)" style="width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ccd">
+      <select id="affWallet" style="width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ccd">
+        <option value="DANA">DANA</option><option value="Shopeepay">ShopeePay</option>
+      </select>
+      <input type="number" id="affWalletNo" placeholder="Nomor e-wallet" style="width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ccd">
+      <button class="primary" onclick="affSubmit()">Daftar Affiliate</button>
+    </div>
+    <div id="affMsg" style="font-size:13px;margin-top:6px"></div>
+  </div>
+
   <div class="card" id="upgradeCard">
     <b>⭐ Upgrade PRO</b><p style="font-size:13px;color:#889;margin:6px 0">Drill unlimited · tryout 2×/hari · review lengkap — Rp 30.000/bulan</p>
     <div id="planBtns" style="display:flex;gap:8px;margin:10px 0">
@@ -157,7 +172,7 @@ async function boot(pre){
     document.getElementById('login').style.display='none';
     document.getElementById('app').style.display='block';
     document.getElementById('planBadge').textContent = me.plan.toUpperCase();
-    loadQ(); loadLeaderboard(); loadReferral();
+    loadQ(); loadLeaderboard(); loadReferral(); loadAffiliate();
     if(me.plan==='pro') document.getElementById('upgradeCard').style.display='none';
   }catch(e){}
 }
@@ -221,6 +236,44 @@ async function claimDays(){
     document.getElementById('refMsg').innerHTML = '🎉 <b>'+d.claimed+' hari PRO aktif!</b> Sampai '+d.expires;
     boot();
   }catch(e){ document.getElementById('refMsg').textContent = e.message; }
+}
+async function loadAffiliate(){
+  const body = document.getElementById('affBody');
+  try{
+    const a = await api('/affiliate');
+    if(a.status === 'none'){
+      body.innerHTML = '<p style="color:#889;margin:6px 0">Belum terdaftar. Syarat: min 1.000 followers. Komisi 10% dari setiap orang yang Pro lewat kodemu!</p>';
+      document.getElementById('affForm').style.display='block';
+      return;
+    }
+    document.getElementById('affForm').style.display='none';
+    let html = `<p>Status: <b>${a.status}</b> · Kode: <code>${a.code}</code></p>
+      <p>Saldo: <b>Rp ${a.balance.toLocaleString('id-ID')}</b> · Dibayar: Rp ${a.paid.toLocaleString('id-ID')} · ${a.ewallet||''}</p>`;
+    if(a.commissions.length) html += '<p style="color:#889">Komisi terakhir: ' + a.commissions.map(c=>`Rp ${c.amount.toLocaleString('id-ID')} (${c.ts})`).join(', ') + '</p>';
+    if(a.status === 'approved'){
+      html += `<button class="primary" style="margin-top:6px" onclick="affPayout()">💸 Tarik komisi (min Rp 50rb, ≤24 jam)</button>`;
+    } else if(a.status === 'pending'){
+      html += '<p style="color:#889">⏳ Menunggu verifikasi admin — kirim screenshot profilmu ke bot ya!</p>';
+    }
+    body.innerHTML = html;
+  }catch(e){ body.innerHTML = '<p style="color:#889">Login untuk lihat.</p>' }
+}
+async function affSubmit(){
+  try{
+    const d = await api('/affiliate/signup', {
+      followers: parseInt(document.getElementById('affFoll').value||'0'),
+      social_link: document.getElementById('affLink').value,
+      wallet_kind: document.getElementById('affWallet').value,
+      wallet_number: document.getElementById('affWalletNo').value}, 'POST');
+    document.getElementById('affMsg').innerHTML = '✅ '+d.msg;
+    loadAffiliate();
+  }catch(e){ document.getElementById('affMsg').textContent = e.message }
+}
+async function affPayout(){
+  try{
+    const d = await api('/affiliate/payout', {}, 'POST');
+    document.getElementById('affMsg').innerHTML = '💸 '+d.msg; loadAffiliate();
+  }catch(e){ document.getElementById('affMsg').textContent = e.message }
 }
 async function loadLeaderboard(){
   try{
