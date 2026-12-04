@@ -111,6 +111,30 @@ button.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;pad
     <b>📝 Tryout simulasi CAT</b><p style="font-size:13px;color:#889;margin:6px 0">110 soal · 100 menit · maks 550 — fitur Pro</p>
     <button class="primary" onclick="startTryout()">Mulai Tryout (Pro)</button>
   </div>
+
+  <div class="card" id="upgradeCard">
+    <b>⭐ Upgrade PRO</b><p style="font-size:13px;color:#889;margin:6px 0">Drill unlimited · tryout 2×/hari · review lengkap — Rp 30.000/bulan</p>
+    <div id="planBtns" style="display:flex;gap:8px;margin:10px 0">
+      <button class="primary" style="flex:1" onclick="pickPlan(1)">1 bln<br><small>Rp 30rb</small></button>
+      <button class="primary" style="flex:1;background:#0B1F4B" onclick="pickPlan(3)">3 bln<br><small>Rp 90rb</small></button>
+      <button class="primary" style="flex:1;background:#0B1F4B" onclick="pickPlan(6)">6 bln<br><small>Rp 180rb</small></button>
+    </div>
+    <div id="payArea" style="display:none">
+      <img id="qrisImg" style="width:100%;border-radius:12px" alt="QRIS">
+      <p style="font-size:13px;margin:8px 0">Scan & transfer <b id="amount"></b>, lalu upload bukti:</p>
+      <input type="file" id="proofFile" accept="image/*" style="width:100%;font-size:13px">
+      <button class="primary" style="margin-top:8px" onclick="sendProof()">Kirim bukti →</button>
+      <div id="payMsg" style="font-size:13px;margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <b>🎁 Referral — undang 1 teman = 1 hari Pro</b>
+    <p style="font-size:13px;color:#556;margin:6px 0;word-break:break-all"><span id="refLink"></span></p>
+    <p style="font-size:13px;color:#889">Teman terdaftar: <b id="refCount"></b> · jadi Pro: <b id="refPro"></b></p>
+    <button class="primary" id="claimBtn" style="display:none" onclick="claimDays()"></button>
+    <div id="refMsg" style="font-size:13px;margin-top:6px"></div>
+  </div>
 </div>
 
 <script>
@@ -133,7 +157,8 @@ async function boot(pre){
     document.getElementById('login').style.display='none';
     document.getElementById('app').style.display='block';
     document.getElementById('planBadge').textContent = me.plan.toUpperCase();
-    loadQ(); loadLeaderboard();
+    loadQ(); loadLeaderboard(); loadReferral();
+    if(me.plan==='pro') document.getElementById('upgradeCard').style.display='none';
   }catch(e){}
 }
 async function loadQ(){
@@ -160,6 +185,42 @@ async function answer(id, chosen, btn){
   rat.textContent = res.correct ? '✅ Benar! '+res.rationale : '❌ '+res.rationale;
   rat.style.display='block';
   document.getElementById('nextBtn').style.display='block';
+}
+let chosenMonths = 1;
+function pickPlan(m){
+  chosenMonths = m;
+  document.getElementById('payArea').style.display='block';
+  document.getElementById('qrisImg').src = API + '/qris';
+  document.getElementById('amount').textContent = 'Rp ' + (30000*m).toLocaleString('id-ID');
+  document.getElementById('payArea').scrollIntoView({behavior:'smooth'});
+}
+async function sendProof(){
+  const f = document.getElementById('proofFile').files[0];
+  if(!f){ document.getElementById('payMsg').textContent='Pilih foto bukti dulu ya.'; return; }
+  const fd = new FormData();
+  fd.append('months', chosenMonths); fd.append('photo', f);
+  const r = await fetch(API + '/upgrade/photo', {method:'POST', credentials:'include', body: fd});
+  const j = await r.json().catch(()=>({detail:'error'}));
+  document.getElementById('payMsg').innerHTML = r.ok ? '✅ '+j.msg : '⚠️ '+(j.detail||'gagal');
+}
+async function loadReferral(){
+  try{
+    const d = await api('/referral');
+    document.getElementById('refLink').textContent = d.link;
+    document.getElementById('refCount').textContent = d.invited;
+    document.getElementById('refPro').textContent = d.paying;
+    const btn = document.getElementById('claimBtn');
+    if(d.claimable_days > 0){
+      btn.style.display='block'; btn.textContent = '🎁 Klaim ' + d.claimable_days + ' Hari Pro';
+    } else btn.style.display='none';
+  }catch(e){}
+}
+async function claimDays(){
+  try{
+    const d = await api('/referral/claim', {}, 'POST');
+    document.getElementById('refMsg').innerHTML = '🎉 <b>'+d.claimed+' hari PRO aktif!</b> Sampai '+d.expires;
+    boot();
+  }catch(e){ document.getElementById('refMsg').textContent = e.message; }
 }
 async function loadLeaderboard(){
   try{
