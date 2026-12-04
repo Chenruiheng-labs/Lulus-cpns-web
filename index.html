@@ -49,7 +49,7 @@ button.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;pad
 </div>
 
 <script>
-const API = location.hostname === 'localhost' ? 'http://127.0.0.1:8443/api' : '/api';
+const API = 'https://WEB-API-HOST/api';  // ← ganti nanti: host HTTPS API VM (tunnel/domain)
 async function api(path, body, method='GET'){
   const r = await fetch(API + path, {method, credentials:'include',
     headers: body?{'Content-Type':'application/json'}:{},
