@@ -18,6 +18,18 @@
 <meta property="og:title" content="Lulus CPNS — Tryout SKD Gratis">
 <meta property="og:description" content="Simulasi CAT CPNS 110 soal + drill harian. Login pakai Telegram, Pro & streak tersambung otomatis.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://luluscpnsweb.vercel.app/">
+<meta property="og:locale" content="id_ID">
+<meta property="og:image" content="https://luluscpnsweb.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simulasi CAT SKD CPNS 2026 — TWK, TIU, TKP">
+<meta property="og:site_name" content="Lulus CPNS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lulus CPNS 2026 — Simulasi CAT SKD & Latihan Soal TWK TIU TKP">
+<meta name="twitter:description" content="Latihan 7.900+ soal SKD CPNS 2026 sesuai KepmenPANRB 674/2026. Gratis 10 soal/hari + simulasi CAT 110 soal 100 menit.">
+<meta name="twitter:image" content="https://luluscpnsweb.vercel.app/og-image.png">
+<link rel="alternate" hreflang="id" href="https://luluscpnsweb.vercel.app/">
 <style>
 :root{--navy:#0B1F4B;--blue:#2F6BFF;--yellow:#FFC93C}
 *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif}
@@ -40,20 +52,68 @@ button.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;pad
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebApplication",
+      "@type": "Organization",
+      "@id": "https://luluscpnsweb.vercel.app/#organization",
       "name": "Lulus CPNS",
       "url": "https://luluscpnsweb.vercel.app/",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Web, Telegram",
+      "logo": "https://luluscpnsweb.vercel.app/og-image.png",
+      "sameAs": [
+        "https://t.me/Lulus_cpns_bot",
+        "https://github.com/Chenruiheng-labs/Lulus-cpns-web"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://luluscpnsweb.vercel.app/#website",
+      "url": "https://luluscpnsweb.vercel.app/",
+      "name": "Lulus CPNS Web",
       "inLanguage": "id-ID",
-      "description": "Latihan dan tryout SKD CPNS: TWK, TIU, TKP. Simulasi CAT resmi 110 soal, 100 menit, nilai maksimal 550.",
-      "offers": {"@type": "Offer", "price": "30000", "priceCurrency": "IDR", "description": "Pro bulanan via QRIS"}
+      "publisher": {"@id": "https://luluscpnsweb.vercel.app/#organization"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://luluscpnsweb.vercel.app/#app",
+      "name": "Lulus CPNS — Simulasi CAT SKD & Bot Telegram",
+      "url": "https://luluscpnsweb.vercel.app/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web, Android, iOS, Telegram Mini App",
+      "inLanguage": "id-ID",
+      "author": {"@id": "https://luluscpnsweb.vercel.app/#organization"},
+      "featureList": [
+        "7.900+ bank soal SKD CPNS terkurasi (TWK, TIU, TKP)",
+        "Simulasi CAT 110 soal dalam 100 menit sesuai KepmenPANRB Nomor 674 Tahun 2026",
+        "Latihan harian berjenjang (Easy, Medium, HOTS, Extra-HOTS) dengan pembahasan instan",
+        "Sinkronisasi akun otomatis antara Web, Telegram Mini App, dan @Lulus_cpns_bot"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Paket Gratis",
+          "price": "0",
+          "priceCurrency": "IDR",
+          "description": "10 latihan soal SKD gratis setiap hari dengan pembahasan"
+        },
+        {
+          "@type": "Offer",
+          "name": "Paket Pro Bulanan",
+          "price": "30000",
+          "priceCurrency": "IDR",
+          "description": "Latihan soal tanpa batas, 2x tryout CAT penuh per hari, dan mode review"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://luluscpnsweb.vercel.app/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://luluscpnsweb.vercel.app/"}
+      ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {"@type": "Question", "name": "Berapa jumlah soal tryout SKD CPNS?",
-         "acceptedAnswer": {"@type": "Answer", "text": "SKD CAT BKN terdiri dari 110 soal: TWK 30, TIU 35, TKP 45. Durasi 100 menit, nilai maksimal 550 (KepmenPANRB 321/2024)."}},
+         "acceptedAnswer": {"@type": "Answer", "text": "SKD CAT terdiri dari 110 soal: TWK 30, TIU 35, TKP 45. Durasi 100 menit, nilai maksimal 550 (KepmenPANRB Nomor 674 Tahun 2026)."}},
         {"@type": "Question", "name": "Apakah latihan di Lulus CPNS gratis?",
          "acceptedAnswer": {"@type": "Answer", "text": "Ya. Tier gratis mendapat 10 soal drill per hari. Pro Rp 30.000/bulan membuka drill unlimited, tryout 110 soal 2 sesi per hari, dan review lengkap."}},
         {"@type": "Question", "name": "Apa passing grade SKD CPNS?",
@@ -61,7 +121,7 @@ button.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;pad
         {"@type": "Question", "name": "Bagaimana cara login ke website?",
          "acceptedAnswer": {"@type": "Answer", "text": "Klik tombol Log in with Telegram, atau buka Mini App langsung dari bot @Lulus_cpns_bot di Telegram — login otomatis tanpa konfirmasi."}},
         {"@type": "Question", "name": "Apakah soalnya sesuai kisi-kisi resmi?",
-         "acceptedAnswer": {"@type": "Answer", "text": "Bank soal dibangun dari blueprint kisi-kisi resmi KemenPANRB, melewati validator otomatis dan penilaian kualitas AI sebelum dipakai."}}
+         "acceptedAnswer": {"@type": "Answer", "text": "Bank soal dibangun dari kisi-kisi resmi KepmenPANRB Nomor 674 Tahun 2026 — termasuk TIU Penalaran Matriks dan TKP Adaptasi terhadap Perkembangan TIK — lalu melewati validator otomatis dan penilaian kualitas AI sebelum dipakai."}}
       ]
     }
   ]

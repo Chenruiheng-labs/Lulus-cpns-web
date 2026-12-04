@@ -1,0 +1,20 @@
+# Lulus CPNS Web & Bot Telegram (@Lulus_cpns_bot)
+
+> Platform latihan soal SKD CPNS 2026 (TWK, TIU, TKP) dan simulasi CAT berbasis web, Telegram Mini App, dan bot Telegram — bank soal lebih dari 7.900 butir terkurasi sesuai KepmenPANRB Nomor 674 Tahun 2026. Satu akun tersinkron antara web dan bot Telegram.
+
+## Fitur Utama
+- Latihan Harian (Daily Drill): soal TWK, TIU (termasuk figural penalaran matriks), dan TKP dengan pembahasan instan serta tingkat kesulitan berjenjang (Easy 30%, Medium 45%, HOTS 20%, Extra-HOTS 5%).
+- Simulasi CAT Penuh: 110 soal (TWK 30, TIU 35, TKP 45), durasi 100 menit, skor maksimal 550, ambang batas umum TWK 65 / TIU 80 / TKP 166.
+- Sinkronisasi Lintas Platform: satu akun terhubung otomatis antara web (https://luluscpnsweb.vercel.app/) dan bot Telegram (@Lulus_cpns_bot).
+- Referral: undang 1 teman = gratis 1 hari Pro (diklaim sendiri).
+
+## Paket Harga
+- Gratis: 10 soal latihan harian dengan pembahasan.
+- Pro (Rp 30.000/bulan via QRIS): drill tanpa batas, 2x simulasi CAT penuh per hari, mode review pembahasan lengkap.
+
+## Halaman Penting
+- Beranda & Simulasi: https://luluscpnsweb.vercel.app/
+
+## Kontak
+- Bot Telegram: https://t.me/Lulus_cpns_bot
+- Kode terbuka (frontend): https://github.com/Chenruiheng-labs/Lulus-cpns-web

@@ -1,3 +1,18 @@
 User-agent: *
 Allow: /
+
+# AI answer-engine crawlers — explicitly allowed so pricing/product facts surface in AI answers
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://luluscpnsweb.vercel.app/sitemap.xml
