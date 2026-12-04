@@ -65,17 +65,7 @@ async function api(path, body, method='GET'){
 window.onTelegramAuth = async user => {
   const res = await api('/auth/telegram', user, 'POST');
   sessionStorage.setItem('me', JSON.stringify(res.user));
-  async function tokenLogin(){
-  const p = new URLSearchParams(location.search);
-  const tok = p.get('token');
-  if(!tok) return;
-  try{
-    const res = await api('/auth/token', {token: tok}, 'POST');
-    history.replaceState({}, '', '/');
-    boot(res.user);
-  }catch(e){ document.getElementById('login').innerHTML = '<p style="color:#FF5C5C">Link login kadaluarsa atau salah — kirim /websession ke bot lagi.</p>'; }
-}
-boot();
+  boot();
 tokenLogin();
 };
 async function boot(pre){
