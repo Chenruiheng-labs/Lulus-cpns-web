@@ -65,11 +65,22 @@ async function api(path, body, method='GET'){
 window.onTelegramAuth = async user => {
   const res = await api('/auth/telegram', user, 'POST');
   sessionStorage.setItem('me', JSON.stringify(res.user));
-  boot();
-};
-async function boot(){
+  async function tokenLogin(){
+  const p = new URLSearchParams(location.search);
+  const tok = p.get('token');
+  if(!tok) return;
   try{
-    const me = await api('/me');
+    const res = await api('/auth/token', {token: tok}, 'POST');
+    history.replaceState({}, '', '/');
+    boot(res.user);
+  }catch(e){ document.getElementById('login').innerHTML = '<p style="color:#FF5C5C">Link login kadaluarsa atau salah — kirim /websession ke bot lagi.</p>'; }
+}
+boot();
+tokenLogin();
+};
+async function boot(pre){
+  try{
+    const me = pre || await api('/me');
     document.getElementById('login').style.display='none';
     document.getElementById('app').style.display='block';
     document.getElementById('planBadge').textContent = me.plan.toUpperCase();
@@ -115,7 +126,18 @@ async function startTryout(){
     alert('Tryout dimulai! '+s.questions.length+' soal — antarmuka tryout penuh menyusul di deploy berikutnya. Sesi #'+s.session+' tercatat di dashboard bot.');
   }catch(e){ alert(e.message) }
 }
+async function tokenLogin(){
+  const p = new URLSearchParams(location.search);
+  const tok = p.get('token');
+  if(!tok) return;
+  try{
+    const res = await api('/auth/token', {token: tok}, 'POST');
+    history.replaceState({}, '', '/');
+    boot(res.user);
+  }catch(e){ document.getElementById('login').innerHTML = '<p style="color:#FF5C5C">Link login kadaluarsa atau salah — kirim /websession ke bot lagi.</p>'; }
+}
 boot();
+tokenLogin();
 </script>
 </body>
 </html>
