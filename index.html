@@ -54,7 +54,7 @@ button.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;pad
 </div>
 
 <script>
-const API = 'https://extensive-rose-implementation-triumph.trycloudflare.com/api';
+const API = '/api';
 async function api(path, body, method='GET'){
   const r = await fetch(API + path, {method, credentials:'include',
     headers: body?{'Content-Type':'application/json'}:{},
