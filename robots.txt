@@ -15,4 +15,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://luluscpnsweb.vercel.app/sitemap.xml
+Sitemap: https://luluscpns.biz.id/sitemap.xml
