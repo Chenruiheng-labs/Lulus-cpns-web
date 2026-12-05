@@ -137,6 +137,47 @@ button.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;pad
   <a href="/contoh-soal-skd" style="color:#2F6BFF;text-decoration:none">✏️ Contoh Soal</a>
 </nav>
 
+<div id="guestCard" class="card">
+  <b>🎮 Coba dulu — 3 soal gratis, tanpa login</b>
+  <p style="font-size:13px;color:#889;margin:4px 0">Rasain soal asli dari bank kami: 1 TWK, 1 TIU, 1 TKP.</p>
+  <div id="gq" class="stem" style="margin-top:10px"></div>
+  <div id="gopts"></div>
+  <div id="gw" class="rationale" style="display:none"></div>
+  <button class="primary" id="gnext" style="display:none;margin-top:10px" onclick="gLoad()">Lanjut →</button>
+</div>
+<script>
+const GUEST_QS=[{stem:"Dalam sesi refleksi, seorang peserta menulis, “Saya meyakini Pancasila.” Unsur kesadaran bela negara yang dinyatakan secara langsung dalam kalimat tersebut adalah ....",opts:["Kesadaran berbangsa dan bernegara","Rela berkorban","Cinta tanah air","Keyakinan terhadap Pancasila","Kesediaan bela negara"],c:3,why:"Ungkapan “Saya meyakini Pancasila” secara langsung menyatakan unsur yakin Pancasila dalam kesadaran bela negara.",tag:"TWK"},{stem:"Sebuah kotak berisi 48 pensil. Sebanyak 25 persen pensil dibagikan kepada siswa. Berapa pensil yang tersisa di dalam kotak?",opts:["12 pensil","24 pensil","36 pensil","40 pensil","44 pensil"],c:2,why:"Pensil yang dibagikan adalah 25 persen dari 48, yaitu 12. Sisa pensil adalah 48 dikurangi 12 sama dengan 36.",tag:"TIU"},{stem:"Anda baru mengikuti pelatihan yang diikuti pegawai dari berbagai unit kerja di instansi Anda. Melalui kegiatan tersebut Anda berkenalan dengan pegawai dari unit lain yang bidang tugasnya berkaitan dengan pekerjaan unit Anda. Sikap yang paling tepat Anda lakukan terhadap hubungan tersebut adalah ....",opts:["Menunggu hingga muncul kebutuhan kerja sama yang nyata sebelum mulai membangun komunikasi dengan unit lain.","Menjajaki komunikasi dengan pegawai tersebut sekaligus menyampaikan rencana kerja sama kepada atasan agar koordinasi antarunit berlangsung resmi.","Menganggap hubungan yang terbina saat pelatihan sekadar kenalan biasa sehingga tidak perlu dimanfaatkan untuk mendukung pekerjaan.","Meminta pegawai tersebut langsung membagikan data unitnya tanpa melibatkan koordinasi resmi agar tugas cepat selesai.","Menyampaikan usulan kerja sama antarunit kepada atasan dan menunggu arahan sebelum menjalin komunikasi dengan pegawai tersebut."],c:1,why:"Tindakan ini memanfaatkan jejaring yang telah terbina secara langsung, dan penyampaian rencana kepada atasan memastikan kerja sama berjalan melalui saluran resmi sesuai kewenangan. Kedua langkah tersebut konkret, tidak melangkahi pihak mana pun, dan paling tepat menjawab kebutuhan memanfaatkan hubungan lintas unit hasil pelatihan.",tag:"TKP"}];
+let gi=0, gscore=0;
+function gLoad(){
+  document.getElementById('gw').style.display='none';
+  document.getElementById('gnext').style.display='none';
+  const q=GUEST_QS[gi];
+  document.getElementById('gq').textContent='['+q.tag+'] '+q.stem;
+  const box=document.getElementById('gopts'); box.innerHTML='';
+  q.opts.forEach((t,i)=>{
+    const b=document.createElement('button'); b.className='opt'; b.textContent=t;
+    b.onclick=()=>{
+      box.querySelectorAll('.opt').forEach(x=>x.onclick=null);
+      if(i===q.c){b.classList.add('correct'); gscore++;}
+      else {b.classList.add('wrong'); box.children[q.c].classList.add('correct');}
+      document.getElementById('gw').textContent=(i===q.c?'✅ Benar! ':'❌ Belum tepat. ')+q.why;
+      document.getElementById('gw').style.display='block';
+      gi++;
+      if(gi<GUEST_QS.length){ document.getElementById('gnext').style.display='block'; }
+      else {
+        document.getElementById('gq').innerHTML='Skor kamu <b>'+gscore+'/3</b>!';
+        document.getElementById('gq').insertAdjacentHTML('afterend','<p style="margin-top:8px;font-weight:700">'+(gscore===3?'Mantap, semua benar! 🔥':'Lumayan! Masih ada ruang buat naik.')+'</p><p style="font-size:13px;margin:6px 0">Login dengan Telegram untuk lanjut <b>10 soal gratis setiap hari</b> + simpan progres di bot @Lulus_cpns_bot.</p><button class="primary" onclick="document.getElementById(\'login\').scrollIntoView({behavior:\'smooth\'})">👇 Login & lanjut latihan</button>');
+        document.getElementById('gnext').style.display='none';
+        try{localStorage.setItem('guestDone','1')}catch(e){}
+      }
+    };
+    box.appendChild(b);
+  });
+}
+try{ if(!localStorage.getItem('guestDone')) gLoad(); else document.getElementById('guestCard').style.display='none'; }
+catch(e){ gLoad(); }
+</script>
+
 <div id="login" class="card">
   <p style="margin-bottom:14px">Login pakai Telegram — akun bot-mu langsung kepakai di sini.<br>
   <small style="color:#889">Pro, streak, dan skor kamu tersambung otomatis.</small></p>
