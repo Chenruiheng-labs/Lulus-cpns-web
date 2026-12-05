@@ -299,8 +299,8 @@ async function answer(id, chosen, btn){
   const res = await api('/drill/answer', {item_id:id, chosen}, 'POST');
   document.querySelectorAll('.opt').forEach((b,i)=>{
     b.onclick=null;
-    if(i===res.answer) b.classList.add('correct');
-    else if(i===chosen && !res.correct) b.classList.add('wrong');
+    if(i===chosen && !res.correct) b.classList.add('wrong');
+    else if(res.correct && i===chosen) b.classList.add('correct');
   });
   const rat=document.getElementById('rat');
   rat.textContent = res.correct ? '✅ Benar! '+res.rationale : '❌ '+res.rationale;
