@@ -259,7 +259,7 @@ catch(e){ gLoad(); }
 </div>
 
 <script>
-const API = 'https://drum-influence-src-leonard.trycloudflare.com/api';
+const API = 'https://api.luluscpns.biz.id/api';
 async function api(path, body, method='GET'){
   const r = await fetch(API + path, {method, credentials:'include',
     headers: body?{'Content-Type':'application/json'}:{},
