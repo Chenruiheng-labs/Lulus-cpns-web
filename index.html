@@ -13,8 +13,9 @@
 <meta name="content-language" content="id-ID">
 <meta name="revisit-after" content="3 days">
 <meta name="author" content="Lulus CPNS">
-<meta name="theme-color" content="#0B1F4B">
+<meta name="theme-color" content="#123AC8">
 <link rel="canonical" href="https://luluscpns.biz.id/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:title" content="Lulus CPNS — Tryout SKD Gratis">
 <meta property="og:description" content="Simulasi CAT CPNS 110 soal + drill harian. Login pakai Telegram, Pro & streak tersambung otomatis.">
 <meta property="og:type" content="website">
@@ -30,21 +31,57 @@
 <meta name="twitter:description" content="Latihan 7.900+ soal SKD CPNS 2026 sesuai KepmenPANRB 674/2026. Gratis 10 soal/hari + simulasi CAT 110 soal 100 menit.">
 <meta name="twitter:image" content="https://luluscpns.biz.id/og-image.png">
 <link rel="alternate" hreflang="id" href="https://luluscpns.biz.id/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1F4B;--blue:#2F6BFF;--yellow:#FFC93C}
-*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#f2f5ff;color:#122;max-width:520px;margin:0 auto;padding:16px}
-header{background:var(--navy);color:#fff;border-radius:16px;padding:20px 16px;margin-bottom:14px}
-h1{font-size:20px}.sub{color:#cfd8ff;font-size:13px;margin-top:4px}
-.badge{background:var(--yellow);color:var(--navy);border-radius:999px;padding:2px 10px;font-weight:800;font-size:12px;display:inline-block}
-.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(11,31,75,.08)}
-.stem{font-size:15px;line-height:1.5;white-space:pre-wrap}
-.opt{display:block;width:100%;text-align:left;background:#f2f5ff;border:2px solid transparent;border-radius:12px;padding:12px;margin:8px 0;font-size:14px;cursor:pointer}
-.opt.correct{border-color:#22C55E;background:#eafaf0}.opt.wrong{border-color:#FF5C5C;background:#fdeeee}
-button.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;width:100%;cursor:pointer}
-#login{text-align:center;padding:24px}
-.rationale{background:#fff8e1;border-radius:12px;padding:12px;font-size:13px;margin-top:10px}
-.lead{display:flex;justify-content:space-between;padding:6px 4px;font-size:14px}
+:root{--navy:#0B1F4B;--navy2:#123AC8;--blue:#2F6BFF;--sky:#4CC3F7;--yellow:#FFC93C;--gold:#F5B301;--bg:#EEF3FF;--ink:#12203A;--mut:#6B7A99;--ok:#22C55E;--bad:#FF5C5C;--r:20px}
+*{box-sizing:border-box;margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--ink);max-width:520px;margin:0 auto;padding:16px}
+h1,h2,h3,.bubble-font{font-family:'Baloo 2','Plus Jakarta Sans',sans-serif}
+/* HERO */
+header{position:relative;background:linear-gradient(160deg,#1E4FD8 0%,#123AC8 45%,var(--navy) 100%);color:#fff;border-radius:24px;padding:26px 20px 22px;margin-bottom:14px;overflow:hidden;box-shadow:0 10px 30px rgba(18,58,200,.25)}
+header::before{content:"";position:absolute;right:-40px;top:-50px;width:190px;height:190px;background:radial-gradient(circle,#FFC93C55,transparent 70%);border-radius:50%}
+.spark{position:absolute;color:var(--yellow);font-size:16px;opacity:.9;animation:tw 2.4s ease-in-out infinite alternate}
+.spark.s1{top:16px;left:70%;animation-delay:.2s}.spark.s2{top:52px;left:88%;font-size:11px}.spark.s3{bottom:38px;left:8%;font-size:12px}
+@keyframes tw{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+.logoRow{display:flex;align-items:center;gap:12px}
+.logoRow .mark{flex:0 0 52px}
+h1{font-size:26px;line-height:1.1;letter-spacing:.5px}
+h1 .lulus{color:var(--yellow);text-shadow:0 2px 0 #B8860B44}
+.sub{color:#CFE0FF;font-size:13px;margin-top:6px;font-weight:600}
+.tagline{margin-top:10px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;color:var(--yellow)}
+.badge{background:var(--yellow);color:var(--navy);border-radius:999px;padding:3px 12px;font-weight:800;font-size:12px;display:inline-block;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+/* NAV */
+nav.chips{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 12px;font-size:13px}
+nav.chips a{background:#fff;color:var(--blue);text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;border:1.5px solid #D6E2FF;box-shadow:0 2px 6px rgba(11,31,75,.06)}
+nav.chips a:active{background:#EAF1FF}
+/* CARDS */
+.card{background:#fff;border-radius:var(--r);padding:18px 16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(11,31,75,.08);border:1px solid #E7EDFB}
+.card>b{font-family:'Baloo 2',sans-serif;font-size:17px}
+.cardTag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--blue);background:#EAF1FF;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.stem{font-size:15px;line-height:1.55;white-space:pre-wrap}
+/* OPTIONS — quiz style like CAT mock */
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#F5F8FF;border:2px solid #E1E9FF;border-radius:14px;padding:12px;margin:8px 0;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+.opt .letter{flex:0 0 26px;height:26px;border-radius:8px;background:#E1E9FF;color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.opt:hover{border-color:var(--blue)}
+.opt.correct{border-color:var(--ok);background:#EAF9F0}.opt.correct .letter{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FDEEEE}.opt.wrong .letter{background:var(--bad);color:#fff}
+button.primary{background:linear-gradient(180deg,#3F7BFF,var(--blue));color:#fff;border:0;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:800;width:100%;cursor:pointer;box-shadow:0 4px 12px rgba(47,107,255,.35);font-family:'Baloo 2',sans-serif}
+button.primary:active{transform:translateY(1px)}
+button.gold{background:linear-gradient(180deg,#FFD34D,var(--gold));color:var(--navy);box-shadow:0 4px 12px rgba(245,179,1,.35)}
+button.navy{background:linear-gradient(180deg,#16409E,var(--navy));box-shadow:0 4px 12px rgba(11,31,75,.3)}
+#login{text-align:center;padding:26px}
+#login .tgwrap{display:flex;justify-content:center;margin-top:12px}
+.rationale{background:#FFF8E1;border-radius:14px;padding:12px;font-size:13px;margin-top:10px;border:1px dashed #E8CF7E}
+.lead{display:flex;justify-content:space-between;padding:7px 4px;font-size:14px;border-bottom:1px dashed #E7EDFB}
+.lead:last-child{border-bottom:0}
+.faq p{font-size:13px;color:#556;margin-top:3px}
+.planBtns button small{font-weight:700;font-size:12px;opacity:.9}
+.card input,.card select{width:100%;padding:11px;margin:6px 0;border-radius:12px;border:1.5px solid #D6E2FF;font-size:14px;background:#F8FAFF}
+.card input:focus,.card select:focus{outline:none;border-color:var(--blue)}
+.score{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;color:var(--blue)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 20px}
 </style>
 
 <script type="application/ld+json">
@@ -129,33 +166,50 @@ button.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;pad
 </script>
 </head>
 <body>
-<header><h1>🎓 Lulus CPNS</h1><div class="sub">Latihan SKD — TWK · TIU · TKP</div>
-<div style="margin-top:8px"><span id="planBadge" class="badge">FREE</span></div></header>
-<nav style="display:flex;gap:10px;flex-wrap:wrap;margin:-4px 0 10px;font-size:13px">
-  <a href="/kisi-kisi-skd-2026" style="color:#2F6BFF;text-decoration:none">📚 Kisi-Kisi 2026</a>
-  <a href="/passing-grade-cpns-2026" style="color:#2F6BFF;text-decoration:none">🎯 Passing Grade</a>
-  <a href="/contoh-soal-skd" style="color:#2F6BFF;text-decoration:none">✏️ Contoh Soal</a>
+<header>
+  <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+  <div class="logoRow">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4CC3F7"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient></defs>
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g)"/>
+      <path d="M32 12c-11 0-20 8-20 18 0 5.6 2.7 10.6 7 14v7c0 1.6 1.8 2.5 3 1.5l6-5c1.3.2 2.6.3 4 .3 11 0 20-8 20-18S43 12 32 12z" fill="#fff" opacity=".95"/>
+      <path d="M22 31l7 7 14-14" stroke="#2F6BFF" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="40" y="40" width="18" height="6" rx="3" transform="rotate(45 49 43)" fill="#FFC93C"/>
+    </svg>
+    <h1><span class="lulus">LULUS</span> CPNS</h1>
+  </div>
+  <div class="sub">Latihan SKD — TWK · TIU · TKP</div>
+  <div class="tagline">Gas latihan, sat-set lulus! 🚀</div>
+  <div style="margin-top:10px"><span id="planBadge" class="badge">FREE</span></div>
+</header>
+<nav class="chips">
+  <a href="/kisi-kisi-skd-2026">📚 Kisi-Kisi 2026</a>
+  <a href="/passing-grade-cpns-2026">🎯 Passing Grade</a>
+  <a href="/contoh-soal-skd">✏️ Contoh Soal</a>
 </nav>
 
 <div id="guestCard" class="card">
-  <b>🎮 Coba dulu — 3 soal gratis, tanpa login</b>
-  <p style="font-size:13px;color:#889;margin:4px 0">Rasain soal asli dari bank kami: 1 TWK, 1 TIU, 1 TKP.</p>
+  <span class="cardTag">COBA DULU</span>
+  <b>🎮 3 soal gratis — tanpa login</b>
+  <p style="font-size:13px;color:var(--mut);margin:4px 0">Rasain soal asli dari bank kami: 1 TWK, 1 TIU, 1 TKP.</p>
   <div id="gq" class="stem" style="margin-top:10px"></div>
   <div id="gopts"></div>
   <div id="gw" class="rationale" style="display:none"></div>
   <button class="primary" id="gnext" style="display:none;margin-top:10px" onclick="gLoad()">Lanjut →</button>
 </div>
 <script>
-const GUEST_QS=[{stem:"Dalam sesi refleksi, seorang peserta menulis, “Saya meyakini Pancasila.” Unsur kesadaran bela negara yang dinyatakan secara langsung dalam kalimat tersebut adalah ....",opts:["Kesadaran berbangsa dan bernegara","Rela berkorban","Cinta tanah air","Keyakinan terhadap Pancasila","Kesediaan bela negara"],c:3,why:"Ungkapan “Saya meyakini Pancasila” secara langsung menyatakan unsur yakin Pancasila dalam kesadaran bela negara.",tag:"TWK"},{stem:"Sebuah kotak berisi 48 pensil. Sebanyak 25 persen pensil dibagikan kepada siswa. Berapa pensil yang tersisa di dalam kotak?",opts:["12 pensil","24 pensil","36 pensil","40 pensil","44 pensil"],c:2,why:"Pensil yang dibagikan adalah 25 persen dari 48, yaitu 12. Sisa pensil adalah 48 dikurangi 12 sama dengan 36.",tag:"TIU"},{stem:"Anda baru mengikuti pelatihan yang diikuti pegawai dari berbagai unit kerja di instansi Anda. Melalui kegiatan tersebut Anda berkenalan dengan pegawai dari unit lain yang bidang tugasnya berkaitan dengan pekerjaan unit Anda. Sikap yang paling tepat Anda lakukan terhadap hubungan tersebut adalah ....",opts:["Menunggu hingga muncul kebutuhan kerja sama yang nyata sebelum mulai membangun komunikasi dengan unit lain.","Menjajaki komunikasi dengan pegawai tersebut sekaligus menyampaikan rencana kerja sama kepada atasan agar koordinasi antarunit berlangsung resmi.","Menganggap hubungan yang terbina saat pelatihan sekadar kenalan biasa sehingga tidak perlu dimanfaatkan untuk mendukung pekerjaan.","Meminta pegawai tersebut langsung membagikan data unitnya tanpa melibatkan koordinasi resmi agar tugas cepat selesai.","Menyampaikan usulan kerja sama antarunit kepada atasan dan menunggu arahan sebelum menjalin komunikasi dengan pegawai tersebut."],c:1,why:"Tindakan ini memanfaatkan jejaring yang telah terbina secara langsung, dan penyampaian rencana kepada atasan memastikan kerja sama berjalan melalui saluran resmi sesuai kewenangan. Kedua langkah tersebut konkret, tidak melangkahi pihak mana pun, dan paling tepat menjawab kebutuhan memanfaatkan hubungan lintas unit hasil pelatihan.",tag:"TKP"}];
+const GUEST_QS=[{stem:"Dalam sesi refleksi, seorang peserta menulis, “Saya meyakini Pancasila.” Unsur kesadaran bela negara yang dinyatakan secara langsung dalam kalimat tersebut adalah ....",opts:["Kesadaran berbangsa dan bernegara","Rela berkorban","Cinta tanah air","Keyakinan terhadap Pancasila","Kesediaan bela negara"],c:3,why:"Ungkapan “Saya meyakini Pancasila” secara langsung menyatakan unsur yakin Pancasila dalam kesadaran bela negara.",tag:"TWK"},{stem:"Sebuah kotak berisi 48 pensil. Sebanyak 25 persen pensil dibagikan kepada siswa. Berapa pensil yang tersisa di dalam kotak?",opts:["12 pensil","24 pensil","36 pensil","40 pensil","44 pensil"],c:2,why:"Pensil yang dibagikan adalah 25 persen dari 48, yaitu 12. Sisa pensil adalah 48 dikurangi 12 sama dengan 36.",tag:"TIU"},{stem:"Anda baru mengikuti pelatihan yang diikuti pegawai dari berbagai unit kerja di instansi Anda. Melalui kegiatan tersebut Anda berkenalan dengan pegawai dari unit lain yang bidang tugasnya berkaitan dengan pekerjaan unit Anda. Sikap yang paling tepat Anda lakukan terhadap hubungan tersebut adalah ....",opts:["Menunggu hingga muncul kebutuhan kerja sama yang nyata sebelum mulai membangun komunikasi dengan unit lain.","Menjajaki komunikasi dengan pegawai tersebut sekaligus menyampaikan rencana kerja sama kepada atasan agar koordinasi antarunit berlangsung resmi.","Menganggap hubungan yang terbina saat pelatihan sekadar kenalan biasa sehingga tidak perlu dimanfaatkan untuk mendukung pekerjaan.","Meminta pegawai tersebut langsung membagikan data unitnya tanpa melibatkan koordinasi resmi agar tugas cepat selesai.","Menyampaikan usulan kerja sama antarunit kepada atasan dan menunggu arahan sebelum menjalin komunikasi dengan pegawai tersebut."],c:1,why:"Tindakan ini memanfaatkan jejaring yang telah terbina secara langsung, dan penyampaian rencana kepada atasan memastikan kerja sama berjalan melalui saluran resmi sesuai kewenangan. Kedua langkah tersebut konkret, tidak melangkahi pihak mana pun, dan sesuai batas kewenangan Anda sebagai pegawai pelatihan."}];
+const LETTERS=['A','B','C','D','E'];
 let gi=0, gscore=0;
 function gLoad(){
   document.getElementById('gw').style.display='none';
   document.getElementById('gnext').style.display='none';
   const q=GUEST_QS[gi];
-  document.getElementById('gq').textContent='['+q.tag+'] '+q.stem;
+  document.getElementById('gq').innerHTML='<span class="cardTag">'+q.tag+'</span><br>'+q.stem;
   const box=document.getElementById('gopts'); box.innerHTML='';
   q.opts.forEach((t,i)=>{
-    const b=document.createElement('button'); b.className='opt'; b.textContent=t;
+    const b=document.createElement('button'); b.className='opt';
+    b.innerHTML='<span class="letter">'+LETTERS[i]+'</span><span>'+t+'</span>';
     b.onclick=()=>{
       box.querySelectorAll('.opt').forEach(x=>x.onclick=null);
       if(i===q.c){b.classList.add('correct'); gscore++;}
@@ -165,8 +219,8 @@ function gLoad(){
       gi++;
       if(gi<GUEST_QS.length){ document.getElementById('gnext').style.display='block'; }
       else {
-        document.getElementById('gq').innerHTML='Skor kamu <b>'+gscore+'/3</b>!';
-        document.getElementById('gq').insertAdjacentHTML('afterend','<p style="margin-top:8px;font-weight:700">'+(gscore===3?'Mantap, semua benar! 🔥':'Lumayan! Masih ada ruang buat naik.')+'</p><p style="font-size:13px;margin:6px 0">Login dengan Telegram untuk lanjut <b>10 soal gratis setiap hari</b> + simpan progres di bot @Lulus_cpns_bot.</p><button class="primary" onclick="document.getElementById(\'login\').scrollIntoView({behavior:\'smooth\'})">👇 Login & lanjut latihan</button>');
+        document.getElementById('gq').innerHTML='Skor kamu <span class="score">'+gscore+'/3</span>';
+        document.getElementById('gq').insertAdjacentHTML('afterend','<p style="margin-top:8px;font-weight:700;font-family:\'Baloo 2\',sans-serif">'+(gscore===3?'Mantap, semua benar! 🔥':'Lumayan! Masih ada ruang buat naik.')+'</p><p style="font-size:13px;margin:6px 0;color:var(--mut)">Login dengan Telegram untuk lanjut <b>10 soal gratis setiap hari</b> + simpan progres di bot @Lulus_cpns_bot.</p><button class="primary gold" onclick="document.getElementById(\'login\').scrollIntoView({behavior:\'smooth\'})">👇 Login & lanjut latihan</button>');
         document.getElementById('gnext').style.display='none';
         try{localStorage.setItem('guestDone','1')}catch(e){}
       }
@@ -179,84 +233,92 @@ catch(e){ gLoad(); }
 </script>
 
 <div id="login" class="card">
-  <p style="margin-bottom:14px">Login pakai Telegram — akun bot-mu langsung kepakai di sini.<br>
-  <small style="color:#889">Pro, streak, dan skor kamu tersambung otomatis.</small></p>
-  <script async src="https://telegram.org/js/telegram-widget.js?22"
+  <h3 style="font-size:18px">Masuk & lanjut latihan</h3>
+  <p style="margin:10px 0;font-size:14px">Login pakai Telegram — akun bot-mu langsung kepakai di sini.<br>
+  <small style="color:var(--mut)">Pro, streak, dan skor kamu tersambung otomatis.</small></p>
+  <div class="tgwrap"><script async src="https://telegram.org/js/telegram-widget.js?22"
     data-telegram-login="Lulus_cpns_bot" data-size="large" data-radius="12"
-    data-onauth="onTelegramAuth(user)" data-request-access="write"></script>
+    data-onauth="onTelegramAuth(user)" data-request-access="write"></script></div>
 </div>
 
 <div id="app" style="display:none">
   <div class="card">
-    <b>⚡ Drill cepat</b> <span id="quota" style="float:right;color:#889;font-size:12px"></span>
+    <span class="cardTag">DRILL</span>
+    <b>⚡ Drill cepat</b> <span id="quota" style="float:right;color:var(--mut);font-size:12px"></span>
     <div id="q" class="stem" style="margin-top:10px"></div>
     <div id="opts"></div>
     <div id="rat" class="rationale" style="display:none"></div>
     <button class="primary" id="nextBtn" style="display:none;margin-top:10px" onclick="loadQ()">Soal berikutnya →</button>
   </div>
-  <div class="card"><b>🏆 Leaderboard tryout</b><div id="lead" style="margin-top:8px"></div></div>
-  <div class="card" itemscope itemtype="https://schema.org/FAQPage">
-    <b>❓ FAQ</b>
+  <div class="card"><span class="cardTag">RANKING</span><b>🏆 Leaderboard tryout</b><div id="lead" style="margin-top:8px"></div></div>
+  <div class="card faq" itemscope itemtype="https://schema.org/FAQPage">
+    <span class="cardTag">FAQ</span><br><b>❓ FAQ</b>
     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-top:8px">
       <b itemprop="name">Berapa jumlah soal tryout SKD?</b>
-      <p itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer" style="font-size:13px;color:#556">
+      <p itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
       <span itemprop="text">110 soal: TWK 30, TIU 35, TKP 45 — 100 menit, maks 550 (sesuai CAT resmi BKN).</span></p>
     </div>
     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-top:8px">
       <b itemprop="name">Gratis atau bayar?</b>
-      <p itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer" style="font-size:13px;color:#556">
+      <p itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
       <span itemprop="text">Gratis 10 soal/hari. Pro Rp 30.000/bulan: drill unlimited + tryout 2 sesi/hari + review.</span></p>
     </div>
     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-top:8px">
       <b itemprop="name">Berapa passing grade SKD?</b>
-      <p itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer" style="font-size:13px;color:#556">
+      <p itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
       <span itemprop="text">TWK 65 · TIU 80 · TKP 166. Skor TKP pakai skala 1–5 per jawaban.</span></p>
     </div>
   </div>
   <div class="card" style="text-align:center">
-    <b>📝 Tryout simulasi CAT</b><p style="font-size:13px;color:#889;margin:6px 0">110 soal · 100 menit · maks 550 — fitur Pro</p>
-    <button class="primary" onclick="startTryout()">Mulai Tryout (Pro)</button>
+    <span class="cardTag">PRO</span>
+    <b>📝 Tryout simulasi CAT</b><p style="font-size:13px;color:var(--mut);margin:6px 0">110 soal · 100 menit · maks 550 — fitur Pro</p>
+    <button class="primary gold" onclick="startTryout()">Mulai Tryout (Pro)</button>
   </div>
 
   <div class="card" id="affCard">
-    <b>💼 Affiliate — komisi 10%</b>
+    <span class="cardTag">AFFILIATE</span><br>
+    <b>💼 Komisi 10%</b>
     <div id="affBody" style="font-size:13px"></div>
     <div id="affForm" style="display:none">
-      <input type="number" id="affFoll" placeholder="Jumlah followers (min 1000)" style="width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ccd">
-      <input type="url" id="affLink" placeholder="Link sosmed (https://tiktok.com/@kamu)" style="width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ccd">
-      <select id="affWallet" style="width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ccd">
+      <input type="number" id="affFoll" placeholder="Jumlah followers (min 1000)">
+      <input type="url" id="affLink" placeholder="Link sosmed (https://tiktok.com/@kamu)">
+      <select id="affWallet">
         <option value="DANA">DANA</option><option value="Shopeepay">ShopeePay</option>
       </select>
-      <input type="number" id="affWalletNo" placeholder="Nomor e-wallet" style="width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #ccd">
+      <input type="number" id="affWalletNo" placeholder="Nomor e-wallet">
       <button class="primary" onclick="affSubmit()">Daftar Affiliate</button>
     </div>
     <div id="affMsg" style="font-size:13px;margin-top:6px"></div>
   </div>
 
   <div class="card" id="upgradeCard">
-    <b>⭐ Upgrade PRO</b><p style="font-size:13px;color:#889;margin:6px 0">Drill unlimited · tryout 2×/hari · review lengkap — Rp 30.000/bulan</p>
-    <div id="planBtns" style="display:flex;gap:8px;margin:10px 0">
-      <button class="primary" style="flex:1" onclick="pickPlan(1)">1 bln<br><small>Rp 30rb</small></button>
-      <button class="primary" style="flex:1;background:#0B1F4B" onclick="pickPlan(3)">3 bln<br><small>Rp 90rb</small></button>
-      <button class="primary" style="flex:1;background:#0B1F4B" onclick="pickPlan(6)">6 bln<br><small>Rp 180rb</small></button>
+    <span class="cardTag">UPGRADE</span><br>
+    <b>⭐ Upgrade PRO</b><p style="font-size:13px;color:var(--mut);margin:6px 0">Drill unlimited · tryout 2×/hari · review lengkap — Rp 30.000/bulan</p>
+    <div id="planBtns" class="planBtns" style="display:flex;gap:8px;margin:10px 0">
+      <button class="primary gold" style="flex:1" onclick="pickPlan(1)">1 bln<br><small>Rp 30rb</small></button>
+      <button class="primary navy" style="flex:1" onclick="pickPlan(3)">3 bln<br><small>Rp 90rb</small></button>
+      <button class="primary navy" style="flex:1" onclick="pickPlan(6)">6 bln<br><small>Rp 180rb</small></button>
     </div>
     <div id="payArea" style="display:none">
-      <img id="qrisImg" style="width:100%;border-radius:12px" alt="QRIS">
+      <img id="qrisImg" style="width:100%;border-radius:14px" alt="QRIS">
       <p style="font-size:13px;margin:8px 0">Scan & transfer <b id="amount"></b>, lalu upload bukti:</p>
-      <input type="file" id="proofFile" accept="image/*" style="width:100%;font-size:13px">
+      <input type="file" id="proofFile" accept="image/*" style="font-size:13px">
       <button class="primary" style="margin-top:8px" onclick="sendProof()">Kirim bukti →</button>
       <div id="payMsg" style="font-size:13px;margin-top:8px"></div>
     </div>
   </div>
 
   <div class="card">
-    <b>🎁 Referral — undang 1 teman = 1 hari Pro</b>
+    <span class="cardTag">REFERRAL</span><br>
+    <b>🎁 Undang 1 teman = 1 hari Pro</b>
     <p style="font-size:13px;color:#556;margin:6px 0;word-break:break-all"><span id="refLink"></span></p>
-    <p style="font-size:13px;color:#889">Teman terdaftar: <b id="refCount"></b> · jadi Pro: <b id="refPro"></b></p>
+    <p style="font-size:13px;color:var(--mut)">Teman terdaftar: <b id="refCount"></b> · jadi Pro: <b id="refPro"></b></p>
     <button class="primary" id="claimBtn" style="display:none" onclick="claimDays()"></button>
     <div id="refMsg" style="font-size:13px;margin-top:6px"></div>
   </div>
 </div>
+
+<footer>Lulus CPNS · @Lulus_cpns_bot · Sesuai KepmenPANRB 674/2026</footer>
 
 <script>
 const API = 'https://api.luluscpns.biz.id/api';
@@ -287,10 +349,11 @@ async function loadQ(){
   document.getElementById('nextBtn').style.display='none';
   try{
     const q = await api('/drill/next');
-    document.getElementById('q').textContent = q.stem;
+    document.getElementById('q').innerHTML='<span class="cardTag">'+(q.section||'SOAL')+'</span><br>'+q.stem;
     const box = document.getElementById('opts'); box.innerHTML='';
     q.options.forEach((t,i)=>{
-      const b=document.createElement('button'); b.className='opt'; b.textContent=t;
+      const b=document.createElement('button'); b.className='opt';
+      b.innerHTML='<span class="letter">'+LETTERS[i]+'</span><span>'+t+'</span>';
       b.onclick=()=>answer(q.id,i,b); box.appendChild(b);
     });
   }catch(e){ document.getElementById('q').textContent = e.message; }
@@ -348,21 +411,21 @@ async function loadAffiliate(){
   try{
     const a = await api('/affiliate');
     if(a.status === 'none'){
-      body.innerHTML = '<p style="color:#889;margin:6px 0">Belum terdaftar. Syarat: min 1.000 followers. Komisi 10% dari setiap orang yang Pro lewat kodemu!</p>';
+      body.innerHTML = '<p style="color:var(--mut);margin:6px 0">Belum terdaftar. Syarat: min 1.000 followers. Komisi 10% dari setiap orang yang Pro lewat kodemu!</p>';
       document.getElementById('affForm').style.display='block';
       return;
     }
     document.getElementById('affForm').style.display='none';
     let html = `<p>Status: <b>${a.status}</b> · Kode: <code>${a.code}</code></p>
       <p>Saldo: <b>Rp ${a.balance.toLocaleString('id-ID')}</b> · Dibayar: Rp ${a.paid.toLocaleString('id-ID')} · ${a.ewallet||''}</p>`;
-    if(a.commissions.length) html += '<p style="color:#889">Komisi terakhir: ' + a.commissions.map(c=>`Rp ${c.amount.toLocaleString('id-ID')} (${c.ts})`).join(', ') + '</p>';
+    if(a.commissions.length) html += '<p style="color:var(--mut)">Komisi terakhir: ' + a.commissions.map(c=>`Rp ${c.amount.toLocaleString('id-ID')} (${c.ts})`).join(', ') + '</p>';
     if(a.status === 'approved'){
-      html += `<button class="primary" style="margin-top:6px" onclick="affPayout()">💸 Tarik komisi (min Rp 50rb, ≤24 jam)</button>`;
+      html += `<button class="primary gold" style="margin-top:6px" onclick="affPayout()">💸 Tarik komisi (min Rp 50rb, ≤24 jam)</button>`;
     } else if(a.status === 'pending'){
-      html += '<p style="color:#889">⏳ Menunggu verifikasi admin — kirim screenshot profilmu ke bot ya!</p>';
+      html += '<p style="color:var(--mut)">⏳ Menunggu verifikasi admin — kirim screenshot profilmu ke bot ya!</p>';
     }
     body.innerHTML = html;
-  }catch(e){ body.innerHTML = '<p style="color:#889">Login untuk lihat.</p>' }
+  }catch(e){ body.innerHTML = '<p style="color:var(--mut)">Login untuk lihat.</p>' }
 }
 async function affSubmit(){
   try{
