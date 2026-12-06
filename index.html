@@ -577,6 +577,9 @@ async function startTryout(){
   }catch(e){ alert(e.message) }
 }
 
+/* auto-login on page load: check existing session (cookie or localStorage token) */
+boot();
+
 </script>
 </body>
 </html>
