@@ -180,13 +180,29 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 20px}
   </div>
   <div class="sub">Latihan SKD — TWK · TIU · TKP</div>
   <div class="tagline">Gas latihan, sat-set lulus! 🚀</div>
-  <div style="margin-top:10px"><span id="planBadge" class="badge">FREE</span></div>
+  <div style="margin-top:10px;display:flex;align-items:center;gap:8px"><span id="planBadge" class="badge">FREE</span>
+  <button id="logoutBtn" onclick="doLogout()" style="display:none;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer">Keluar</button></div>
 </header>
 <nav class="chips">
   <a href="/kisi-kisi-skd-2026">📚 Kisi-Kisi 2026</a>
   <a href="/passing-grade-cpns-2026">🎯 Passing Grade</a>
   <a href="/contoh-soal-skd">✏️ Contoh Soal</a>
 </nav>
+<nav id="appNav" class="chips" style="display:none;position:sticky;top:0;z-index:9;background:var(--bg);padding:8px 0">
+  <a href="#drillCard" onclick="jumpTo('drillCard');return false">⚡ Drill</a>
+  <a href="#tryoutCard" onclick="jumpTo('tryoutCard');return false">📝 Tryout</a>
+  <a href="#upgradeCard" onclick="jumpTo('upgradeCard');return false">⭐ Pro</a>
+  <a href="#refCard" onclick="jumpTo('refCard');return false">🎁 Referral</a>
+  <a href="#affCard" onclick="jumpTo('affCard');return false">💼 Affiliate</a>
+</nav>
+<script>
+function jumpTo(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
+async function doLogout(){
+  try{ await api('/logout', {}, 'POST'); }catch(e){}
+  try{ localStorage.removeItem('sess'); sessionStorage.removeItem('me'); }catch(e){}
+  location.reload();
+}
+</script>
 
 <div id="guestCard" class="card">
   <span class="cardTag">COBA DULU</span>
@@ -249,6 +265,7 @@ catch(e){ gLoad(); }
       callback: async resp => {
         try{
           const res = await api('/auth/google', {credential: resp.credential}, 'POST');
+          saveSess(res.token||'');
           sessionStorage.setItem('me', JSON.stringify(res.user));
           boot();
         }catch(e){ alert('Google login gagal: '+e.message); }
@@ -263,7 +280,7 @@ catch(e){ gLoad(); }
 </div>
 
 <div id="app" style="display:none">
-  <div class="card">
+  <div class="card" id="drillCard">
     <span class="cardTag">DRILL</span>
     <b>⚡ Drill cepat</b> <span id="quota" style="float:right;color:var(--mut);font-size:12px"></span>
     <div id="q" class="stem" style="margin-top:10px"></div>
@@ -290,7 +307,7 @@ catch(e){ gLoad(); }
       <span itemprop="text">TWK 65 · TIU 80 · TKP 166. Skor TKP pakai skala 1–5 per jawaban.</span></p>
     </div>
   </div>
-  <div class="card" style="text-align:center">
+  <div class="card" id="tryoutCard" style="text-align:center">
     <span class="cardTag">PRO</span>
     <b>📝 Tryout simulasi CAT</b><p style="font-size:13px;color:var(--mut);margin:6px 0">110 soal · 100 menit · maks 550 — fitur Pro</p>
     <button class="primary gold" onclick="startTryout()">Mulai Tryout (Pro)</button>
@@ -329,10 +346,16 @@ catch(e){ gLoad(); }
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="refCard">
     <span class="cardTag">REFERRAL</span><br>
     <b>🎁 Undang 1 teman = 1 hari Pro</b>
     <p style="font-size:13px;color:#556;margin:6px 0;word-break:break-all"><span id="refLink"></span></p>
+    <p style="font-size:13px;color:#556;margin:6px 0;word-break:break-all"><span id="refLinkWeb"></span></p>
+    <div style="display:flex;gap:8px;margin:8px 0">
+      <button class="primary" style="flex:1;font-size:13px;padding:10px" onclick="copyRef(0)">📋 Copy link Telegram</button>
+      <button class="primary gold" style="flex:1;font-size:13px;padding:10px" onclick="copyRef(1)">📋 Copy link Web</button>
+    </div>
+    <p style="font-size:12px;color:var(--mut);margin:4px 0">Link Telegram buka bot; link Web buka situs (teman bisa login Google/Telegram) — keduanya sama-sama dihitung.</p>
     <p style="font-size:13px;color:var(--mut)">Teman terdaftar: <b id="refCount"></b> · jadi Pro: <b id="refPro"></b></p>
     <button class="primary" id="claimBtn" style="display:none" onclick="claimDays()"></button>
     <div id="refMsg" style="font-size:13px;margin-top:6px"></div>
@@ -343,15 +366,21 @@ catch(e){ gLoad(); }
 
 <script>
 const API = 'https://api.luluscpns.biz.id/api';
+function sessTok(){ try{ return localStorage.getItem('sess')||''; }catch(e){ return ''; } }
 async function api(path, body, method='GET'){
   const r = await fetch(API + path, {method, credentials:'include',
-    headers: body?{'Content-Type':'application/json'}:{},
+    headers: Object.assign(
+      body?{'Content-Type':'application/json'}:{},
+      sessTok()?{'X-Session':sessTok()}:{}
+    ),
     body: body?JSON.stringify(body):undefined});
   if(!r.ok){ const e = await r.json().catch(()=>({detail:r.status})); throw new Error(e.detail||e.status); }
   return r.json();
 }
+function saveSess(tok){ try{ localStorage.setItem('sess', tok); }catch(e){} }
 window.onTelegramAuth = async user => {
   const res = await api('/auth/telegram', user, 'POST');
+  saveSess(res.token||'');
   sessionStorage.setItem('me', JSON.stringify(res.user));
   boot();
 };
@@ -361,6 +390,8 @@ async function boot(pre){
     document.getElementById('login').style.display='none';
     document.getElementById('app').style.display='block';
     document.getElementById('planBadge').textContent = me.plan.toUpperCase();
+    document.getElementById('logoutBtn').style.display='inline-block';
+    document.getElementById('appNav').style.display='flex';
     trackWebRef();
     loadQ(); loadLeaderboard(); loadReferral(); loadAffiliate();
     if(me.plan==='pro') document.getElementById('upgradeCard').style.display='none';
@@ -426,6 +457,7 @@ async function loadReferral(){
   try{
     const d = await api('/referral');
     document.getElementById('refLink').textContent = d.link;
+    document.getElementById('refLinkWeb').textContent = 'https://luluscpns.biz.id/?ref=' + d.code;
     document.getElementById('refCount').textContent = d.invited;
     document.getElementById('refPro').textContent = d.paying;
     const btn = document.getElementById('claimBtn');
@@ -433,6 +465,17 @@ async function loadReferral(){
       btn.style.display='block'; btn.textContent = '🎁 Klaim ' + d.claimable_days + ' Hari Pro';
     } else btn.style.display='none';
   }catch(e){}
+}
+function copyRef(which){
+  const code = document.getElementById('refLinkWeb').textContent.split('?ref=')[1] || '';
+  const url = which ? ('https://luluscpns.biz.id/?ref=' + code)
+                    : document.getElementById('refLink').textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+    .then(()=>alert('Link dikopi! Tinggal share ke teman. 🚀'))
+    .catch(()=>{ /* fallback for browsers without clipboard API */
+      const t=document.createElement('textarea'); t.value=url; document.body.appendChild(t);
+      t.select(); try{document.execCommand('copy'); alert('Link dikopi! 🚀');}catch(e){prompt('Copy manual:', url);}
+      document.body.removeChild(t); });
 }
 async function claimDays(){
   try{
