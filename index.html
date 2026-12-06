@@ -615,6 +615,7 @@ async function startTryout(){
 }
 
 /* ── full in-page CAT tryout ─────────────────────────────────────── */
+const escT = s => String(s??'').replace(/[<>&"]/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 let T = null;   // {session, questions, sections, answers[], deadline, timer}
 
 function openTryout(s){
@@ -646,7 +647,7 @@ function renderTQ(){
   const letters = ['A','B','C','D','E'];
   opts.innerHTML = q.options.map((t,oi)=>
     `<button class="tOpt${T.answers[i]===oi?' picked':''}" onclick="pickT(${oi})">
-       <b>${letters[oi]}</b><span>${esc(t)}</span></button>`).join('');
+       <b>${letters[oi]}</b><span>${escT(t)}</span></button>`).join('');
   document.getElementById('tPrev').disabled = i===0;
   document.getElementById('tNext').textContent = i===T.questions.length-1 ? 'Selesai ✓' : 'Lanjut →';
   const done = T.answers.filter(a=>a!==null).length;
