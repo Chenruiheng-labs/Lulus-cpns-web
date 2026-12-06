@@ -239,6 +239,27 @@ catch(e){ gLoad(); }
   <div class="tgwrap"><script async src="https://telegram.org/js/telegram-widget.js?22"
     data-telegram-login="Lulus_cpns_bot" data-size="large" data-radius="12"
     data-onauth="onTelegramAuth(user)" data-request-access="write"></script></div>
+  <p style="margin:10px 0 4px;color:var(--mut);font-size:12px">— atau —</p>
+  <div id="gbtn" style="display:flex;justify-content:center"></div>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+  window.onGoogleReady = function(){
+    google.accounts.id.initialize({
+      client_id: '191646451817-ru23c6o01vobl8vh3kj2hnfmju519b36.apps.googleusercontent.com',
+      callback: async resp => {
+        try{
+          const res = await api('/auth/google', {credential: resp.credential}, 'POST');
+          sessionStorage.setItem('me', JSON.stringify(res.user));
+          boot();
+        }catch(e){ alert('Google login gagal: '+e.message); }
+      }
+    });
+    google.accounts.id.renderButton(document.getElementById('gbtn'),
+      {theme:'outline', size:'large', text:'signin_with', shape:'pill', width:260, locale:'id'});
+  };
+  window.addEventListener('load', ()=>{ if(window.google && google.accounts) onGoogleReady();
+    else document.querySelector('script[src*="gsi/client"]').addEventListener('load', onGoogleReady); });
+  </script>
 </div>
 
 <div id="app" style="display:none">
