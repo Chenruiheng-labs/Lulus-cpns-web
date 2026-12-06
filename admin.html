@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lulus CPNS</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{--navy:#0B1F4B;--blue:#2F6BFF;--gold:#F5B301;--bg:#EEF3FF;--ink:#12203A;--mut:#6B7A99;--ok:#22C55E;--bad:#FF5C5C}
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--ink);max-width:680px;margin:0 auto;padding:16px}
+h1{font-size:20px;color:var(--navy);margin-bottom:10px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 3px 10px rgba(11,31,75,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.stat{background:#F5F8FF;border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:20px;color:var(--blue)}
+.stat span{font-size:11px;color:var(--mut);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{border-bottom:1px solid #E7EDFB;padding:6px 4px;text-align:left;word-break:break-all}
+th{color:var(--navy);font-size:11px;text-transform:uppercase}
+button{border:0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer;margin:2px}
+button.ok{background:var(--ok);color:#fff}
+button.no{background:var(--bad);color:#fff}
+button.rf{background:var(--blue);color:#fff}
+#msg{font-size:13px;color:var(--navy);margin-bottom:10px;font-weight:700}
+</style>
+</head>
+<body>
+<h1>🛡️ Admin Dashboard</h1>
+<div id="msg"></div>
+<div class="card"><b>📊 Statistik</b><div class="grid" id="stats" style="margin-top:8px"></div></div>
+<div class="card"><b>💳 Pembayaran pending</b><div id="pays"></div></div>
+<div class="card"><b>👥 User terbaru (100)</b><div id="users" style="overflow-x:auto"></div></div>
+<div class="card"><b>🏁 Tryout terbaru (30)</b><div id="tryouts" style="overflow-x:auto"></div></div>
+<script>
+const API='https://api.luluscpns.biz.id/api';
+function sessTok(){try{return localStorage.getItem('sess')||''}catch(e){return ''}}
+async function api(p,body,method='GET'){
+  const r=await fetch(API+p,{method,credentials:'include',
+    headers:Object.assign(body?{'Content-Type':'application/json'}:{},sessTok()?{'X-Session':sessTok()}:{}),
+    body:body?JSON.stringify(body):undefined});
+  if(!r.ok)throw new Error(r.status===404?'404':('error '+r.status));
+  return r.json();
+}
+const esc=s=>String(s??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+function fmt(n){return 'Rp '+(+n).toLocaleString('id-ID')}
+async function loadStats(){
+  try{
+    const s=await api('/admin/stats');
+    const cells=[['Users',s.users],['Pro aktif',s.pro_now],['Join hari ini',s.joined_today],
+      ['Google users',s.google_users],['Jawaban',s.answers],['Jawaban hari ini',s.answers_today],
+      ['Tryout total',s.tryouts],['Tryout hari ini',s.tryouts_today],
+      ['Revenue approved',fmt(s.revenue_approved)],['Pending bayar',s.pending_payments],
+      ['Affiliate approved',s.affiliates],['Referrals',s.referrals],['Bank soal',s.bank]];
+    document.getElementById('stats').innerHTML=cells.map(c=>`<div class="stat"><b>${esc(c[1])}</b><span>${c[0]}</span></div>`).join('');
+    document.getElementById('msg').textContent='✅ Admin OK';
+  }catch(e){
+    document.getElementById('msg').textContent = e.message==='404' ? '404 — Not Found' : '⚠️ '+e.message+' — login dulu di beranda, lalu buka halaman ini lagi.';
+    if(e.message==='404'){ document.body.innerHTML='<h1>404 — Not Found</h1>'; }
+  }
+}
+async function loadPays(){
+  try{
+    const d=await api('/admin/payments');
+    const box=document.getElementById('pays');
+    if(!d.pending.length){box.innerHTML='<p style="font-size:13px;color:var(--mut)">Tidak ada pending. ✅</p>';return;}
+    box.innerHTML='<table><tr><th>ID</th><th>Chat ID</th><th>Bulan</th><th>Nominal</th><th>Waktu</th><th></th></tr>'+
+      d.pending.map(p=>`<tr><td>${p.id}</td><td>${p.chat_id}</td><td>${p.months}</td><td>${fmt(p.amount_idr)}</td><td>${esc(p.ts)}</td>
+      <td><button class="ok" onclick="payAct('approve',${p.chat_id},${p.months})">✓</button><button class="no" onclick="payAct('reject',${p.chat_id})">✗</button></td></tr>`).join('')+'</table>';
+  }catch(e){}
+}
+async function payAct(act,chat_id,months=1){
+  if(!confirm((act==='approve'?'Setujui ':'Tolak ')+'pembayaran user '+chat_id+'?'))return;
+  try{ await api('/admin/payments/'+act,{chat_id,months},'POST'); loadPays(); loadStats(); }
+  catch(e){ alert(e.message); }
+}
+async function loadUsers(){
+  try{
+    const d=await api('/admin/users');
+    document.getElementById('users').innerHTML='<table><tr><th>Chat ID</th><th>Username</th><th>Plan</th><th>Expired</th><th>Join</th><th>🚫</th></tr>'+
+      d.users.map(u=>`<tr><td>${u.chat_id}</td><td>${esc(u.username)}</td><td><b style="color:${u.plan==='pro'?'var(--gold)':'var(--mut)'}">${u.plan}</b></td><td>${esc(u.plan_expires||'')}</td><td>${esc((u.joined||'').slice(0,16))}</td><td>${u.blocked?'🚫':''}</td></tr>`).join('')+'</table>';
+  }catch(e){}
+}
+async function loadTryouts(){
+  try{
+    const d=await api('/admin/tryouts');
+    document.getElementById('tryouts').innerHTML='<table><tr><th>ID</th><th>Chat ID</th><th>Status</th><th>Mulai</th></tr>'+
+      d.tryouts.map(t=>`<tr><td>${t.id}</td><td>${t.chat_id}</td><td>${t.status}</td><td>${esc((t.started||'').slice(0,16))}</td></tr>`).join('')+'</table>';
+  }catch(e){}
+}
+loadStats(); loadPays(); loadUsers(); loadTryouts();
+</script>
+</body>
+</html>
