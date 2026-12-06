@@ -492,7 +492,8 @@ async function loadQ(){
   document.getElementById('nextBtn').style.display='none';
   try{
     const q = await api('/drill/next');
-    document.getElementById('q').innerHTML='<span class="cardTag">'+(q.section||'SOAL')+'</span><br>'+q.stem;
+    document.getElementById('q').innerHTML='<span class="cardTag">'+(q.section||'SOAL')+'</span><br>'+q.stem
+      +(q.figural?'<br><img src="'+API+'/figural/'+q.id+'.png" style="max-width:100%;border-radius:12px;margin-top:8px" alt="Gambar soal">':'');
     const box = document.getElementById('opts'); box.innerHTML='';
     q.options.forEach((t,i)=>{
       const b=document.createElement('button'); b.className='opt';
@@ -642,7 +643,8 @@ function renderTQ(){
   const i = T.q, q = T.questions[i];
   document.getElementById('tSec').textContent = T.sections[i];
   document.getElementById('tQnum').textContent = i+1;
-  document.getElementById('tStem').textContent = q.stem;
+  document.getElementById('tStem').innerHTML = escT(q.stem)
+    + (q.figural ? `<br><img src="${API}/figural/${q.id}.png" style="max-width:100%;border-radius:12px;margin-top:8px" alt="Gambar soal">` : '');
   const opts = document.getElementById('tOpts');
   const letters = ['A','B','C','D','E'];
   opts.innerHTML = q.options.map((t,oi)=>
