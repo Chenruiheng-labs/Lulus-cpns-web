@@ -169,6 +169,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 20px}
 <header>
   <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
   <div class="logoRow">
+    <button id="burger" onclick="toggleMenu()" aria-label="Menu" style="flex:0 0 40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer;position:relative;z-index:12">☰</button>
     <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
       <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4CC3F7"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient></defs>
       <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g)"/>
@@ -196,6 +197,43 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 20px}
   <a href="#affCard" onclick="jumpTo('affCard');return false">💼 Affiliate</a>
 </nav>
 <script>
+/* ── drawer menu (top-left hamburger) ── */
+const MENU_ITEMS = [
+  ['⚡', 'Drill cepat', 'drillCard'],
+  ['📝', 'Tryout CAT (1x gratis)', 'tryoutCard'],
+  ['🎁', 'Klaim Trial Pro 3 Hari', 'TRIAL'],
+  ['⭐', 'Upgrade Pro', 'upgradeCard'],
+  ['🎁', 'Referral', 'refCard'],
+  ['💼', 'Affiliate', 'affCard'],
+  ['🏆', 'Leaderboard', null, 'lead'],
+  ['❓', 'FAQ', 'faqCard'],
+  ['🔒', 'Kebijakan Privasi', 'LINK:/privacy'],
+];
+function toggleMenu(){
+  const d = document.getElementById('drawer');
+  d.style.display = d.style.display === 'block' ? 'none' : 'block';
+}
+function menuPick(item){
+  toggleMenu();
+  const target = item[2], altId = item[3];
+  if(target === 'TRIAL'){ claimTrial(); return; }
+  if(target && target.startsWith('LINK:')){ location.href = target.slice(5); return; }
+  const el = document.getElementById(target) || (altId ? (document.getElementById(altId)||{}).closest?.('.card') : null);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+async function claimTrial(){
+  try{
+    const r = await api('/trial/claim', {}, 'POST');
+    alert('🎉 ' + r.msg);
+    boot();
+  }catch(e){ alert(e.message); }
+}
+function buildMenu(){
+  const d = document.getElementById('drawer');
+  d.innerHTML = MENU_ITEMS.map(m =>
+    `<a href="javascript:void(0)" data-mi='${JSON.stringify(m)}' onclick="menuPick(JSON.parse(this.dataset.mi))" style="display:block;padding:10px 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:10px">${m[0]} ${m[1]}</a>`).join('')
+    + `<a href="javascript:void(0)" onclick="toggleMenu();doLogout()" style="display:block;padding:10px 12px;font-size:14px;font-weight:700;color:#FF5C5C;text-decoration:none;border-radius:10px">🚪 Keluar</a>`;
+}
 function jumpTo(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
 async function doLogout(){
   try{ await api('/logout', {}, 'POST'); }catch(e){}
@@ -203,6 +241,8 @@ async function doLogout(){
   location.reload();
 }
 </script>
+<div id="drawer" style="display:none;position:fixed;top:74px;left:16px;width:250px;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(11,31,75,.3);padding:8px;z-index:99"></div>
+<script>buildMenu();</script>
 
 <div id="guestCard" class="card">
   <span class="cardTag">COBA DULU</span>
@@ -289,7 +329,7 @@ catch(e){ gLoad(); }
     <button class="primary" id="nextBtn" style="display:none;margin-top:10px" onclick="loadQ()">Soal berikutnya →</button>
   </div>
   <div class="card"><span class="cardTag">RANKING</span><b>🏆 Leaderboard tryout</b><div id="lead" style="margin-top:8px"></div></div>
-  <div class="card faq" itemscope itemtype="https://schema.org/FAQPage">
+  <div class="card faq" id="faqCard" itemscope itemtype="https://schema.org/FAQPage">
     <span class="cardTag">FAQ</span><br><b>❓ FAQ</b>
     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-top:8px">
       <b itemprop="name">Berapa jumlah soal tryout SKD?</b>
@@ -308,9 +348,9 @@ catch(e){ gLoad(); }
     </div>
   </div>
   <div class="card" id="tryoutCard" style="text-align:center">
-    <span class="cardTag">PRO</span>
-    <b>📝 Tryout simulasi CAT</b><p style="font-size:13px;color:var(--mut);margin:6px 0">110 soal · 100 menit · maks 550 — fitur Pro</p>
-    <button class="primary gold" onclick="startTryout()">Mulai Tryout (Pro)</button>
+    <span class="cardTag">TRYOUT</span>
+    <b>📝 Tryout simulasi CAT</b><p style="font-size:13px;color:var(--mut);margin:6px 0">110 soal · 100 menit · maks 550<br><b style="color:var(--gold)">1x GRATIS untuk semua!</b> · Pro: 2 sesi/hari</p>
+    <button class="primary gold" onclick="startTryout()">Mulai Tryout</button>
   </div>
 
   <div class="card" id="affCard">
