@@ -1,12 +1,13 @@
 # Lulus CPNS Web & Bot Telegram (@Lulus_cpns_bot)
 
-> Platform latihan soal SKD CPNS 2026 (TWK, TIU, TKP) dan simulasi CAT berbasis web, Telegram Mini App, dan bot Telegram — bank soal lebih dari 7.900 butir terkurasi sesuai KepmenPANRB Nomor 674 Tahun 2026. Satu akun tersinkron antara web dan bot Telegram.
+> Platform latihan soal SKD CPNS 2026 (TWK, TIU, TKP) dan simulasi CAT berbasis web, Telegram Mini App, dan bot Telegram — bank soal lebih dari 8.600 butir terkurasi sesuai KepmenPANRB Nomor 674 Tahun 2026. Satu akun tersinkron antara web dan bot Telegram.
 
 ## Fitur Utama
 - Latihan Harian (Daily Drill): soal TWK, TIU (termasuk figural penalaran matriks), dan TKP dengan pembahasan instan serta tingkat kesulitan berjenjang (Easy 30%, Medium 45%, HOTS 20%, Extra-HOTS 5%).
 - Simulasi CAT Penuh: 110 soal (TWK 30, TIU 35, TKP 45), durasi 100 menit, skor maksimal 550, ambang batas umum TWK 65 / TIU 80 / TKP 166.
 - Sinkronisasi Lintas Platform: satu akun terhubung otomatis antara web (https://luluscpns.biz.id/) dan bot Telegram (@Lulus_cpns_bot).
 - Referral: undang 1 teman = gratis 1 hari Pro (diklaim sendiri).
+- Tryout 1x gratis untuk semua pengguna baru; trial Pro 3 hari 1x per bulan.
 
 ## Paket Harga
 - Gratis: 10 soal latihan harian dengan pembahasan.
@@ -14,6 +15,14 @@
 
 ## Halaman Penting
 - Beranda & Simulasi: https://luluscpns.biz.id/
+- Kisi-Kisi SKD 2026 (KepmenPANRB 674/2026): https://luluscpns.biz.id/kisi-kisi-skd-2026
+- Passing Grade CPNS 2026 + kalkulator: https://luluscpns.biz.id/passing-grade-cpns-2026
+- Contoh Soal SKD: https://luluscpns.biz.id/contoh-soal-skd
+- Formasi CPNS 2026: https://luluscpns.biz.id/formasi-cpns-2026
+- Jadwal CPNS 2026: https://luluscpns.biz.id/jadwal-cpns-2026
+- Latihan Soal per Subtes: https://luluscpns.biz.id/latihan-soal-skd
+- Tips Lulus SKD: https://luluscpns.biz.id/tips-lulus-skd
+- Kebijakan Privasi: https://luluscpns.biz.id/privacy
 
 ## Kontak
 - Bot Telegram: https://t.me/Lulus_cpns_bot
