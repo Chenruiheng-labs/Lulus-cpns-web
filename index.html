@@ -359,6 +359,24 @@ catch(e){ gLoad(); }
     <button class="primary gold" onclick="startTryout()">Mulai Tryout</button>
   </div>
 
+  <div class="card" id="skbCard" style="text-align:center">
+    <span class="cardTag">SKB SPESIALISASI</span>
+    <b>🏦 Latihan &amp; Try-out SKB</b>
+    <p style="font-size:13px;color:var(--mut);margin:6px 0">7 bank formasi: Kehutanan · Statistik · TI · Akuntansi · Hukum · Manajemen · Kesehatan<br>Try-out SKB: 100 soal · 90 menit (format asli SKB CAT BKN)<br><b style="color:var(--gold)">Paket Ultra 70rb/bln</b> — semua orang bisa klaim 1× SKB tryout gratis!</p>
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button class="primary" style="flex:1;font-size:13px;padding:10px" onclick="botGo('skb')">🏦 Latihan SKB</button>
+      <button class="primary gold" style="flex:1;font-size:13px;padding:10px" onclick="botGo('skbto')">🏁 Try-out SKB</button>
+    </div>
+    <p style="font-size:12px;color:var(--mut);margin:6px 0 0">Tombol membuka bot Telegram — SKB drill & try-out berjalan di bot.</p>
+  </div>
+
+  <div class="card" id="checkinCard" style="text-align:center">
+    <span class="cardTag">BONUS HARIAN</span>
+    <b>📅 Check-in Harian</b>
+    <p style="font-size:13px;color:var(--mut);margin:6px 0">Check-in tiap hari:<br>🔥 3 hari beruntun → <b>1× try-out SKD gratis</b><br>🔥 7 hari beruntun → <b>1× try-out SKB gratis</b></p>
+    <button class="primary" style="font-size:13px;padding:10px" onclick="botGo('checkin')">🎁 Check-in di Bot</button>
+  </div>
+
   <div class="card" id="affCard">
     <span class="cardTag">AFFILIATE</span><br>
     <b>💼 Komisi 10%</b>
@@ -377,11 +395,11 @@ catch(e){ gLoad(); }
 
   <div class="card" id="upgradeCard">
     <span class="cardTag">UPGRADE</span><br>
-    <b>⭐ Upgrade PRO</b><p style="font-size:13px;color:var(--mut);margin:6px 0">Drill unlimited · tryout 2×/hari · review lengkap — Rp 30.000/bulan</p>
-    <div id="planBtns" class="planBtns" style="display:flex;gap:8px;margin:10px 0">
-      <button class="primary gold" style="flex:1" onclick="pickPlan(1)">1 bln<br><small>Rp 30rb</small></button>
-      <button class="primary navy" style="flex:1" onclick="pickPlan(3)">3 bln<br><small>Rp 90rb</small></button>
-      <button class="primary navy" style="flex:1" onclick="pickPlan(6)">6 bln<br><small>Rp 180rb</small></button>
+    <b>⭐ Upgrade — pilih paketmu</b>
+    <div id="planBtns" class="planBtns" style="display:flex;flex-direction:column;gap:8px;margin:10px 0">
+      <button class="primary gold" style="width:100%" onclick="pickPlan(1,'pro')">⭐ Pro — 1 bln · Rp 30rb<br><small>Drill unlimited · tryout SKD 2×/hari</small></button>
+      <button class="primary navy" style="width:100%" onclick="pickPlan(1,'ultra')">🚀 Ultra — 1 bln · Rp 70rb<br><small>Semua Pro + bank SKB 7 formasi + SKB tryout</small></button>
+      <button class="primary navy" style="width:100%" onclick="pickPlan(1,'max')">🏆 Paket Lulus — 3 bln · Rp 150rb<br><small>Semua Ultra + tryout 4×/hari — sampai seleksi selesai</small></button>
     </div>
     <div id="pendArea" style="display:none;background:#FFF7DE;border-radius:12px;padding:12px;margin-top:8px">
       <b style="color:#B98A00">⏳ Menunggu verifikasi admin</b>
@@ -515,19 +533,24 @@ async function answer(id, chosen, btn){
   rat.style.display='block';
   document.getElementById('nextBtn').style.display='block';
 }
-let chosenMonths = 1;
-function pickPlan(m){
-  chosenMonths = m;
+let chosenMonths = 1, chosenTier = 'pro';
+const TIER_PRICE = {pro:30000, ultra:70000, max:150000};
+function pickPlan(m, tier){
+  chosenMonths = m; chosenTier = tier || 'pro';
   document.getElementById('payArea').style.display='block';
   document.getElementById('qrisImg').src = API + '/qris';
-  document.getElementById('amount').textContent = 'Rp ' + (30000*m).toLocaleString('id-ID');
+  document.getElementById('amount').textContent = 'Rp ' + (TIER_PRICE[chosenTier]*chosenMonths).toLocaleString('id-ID')
+    + (chosenTier==='max' ? ' (paket 3 bulan)' : chosenTier==='ultra' ? ' (Ultra · 1 bln)' : ' (Pro · 1 bln)');
   document.getElementById('payArea').scrollIntoView({behavior:'smooth'});
+}
+function botGo(payload){
+  window.open('https://t.me/Lulus_cpns_bot?start=' + payload, '_blank');
 }
 async function sendProof(){
   const f = document.getElementById('proofFile').files[0];
   if(!f){ document.getElementById('payMsg').textContent='Pilih foto bukti dulu ya.'; return; }
   const fd = new FormData();
-  fd.append('months', chosenMonths); fd.append('photo', f);
+  fd.append('months', chosenMonths); fd.append('tier', chosenTier); fd.append('photo', f);
   const r = await fetch(API + '/upgrade/photo', {method:'POST', credentials:'include', body: fd});
   const j = await r.json().catch(()=>({detail:'error'}));
   document.getElementById('payMsg').innerHTML = r.ok ? '✅ '+j.msg : '⚠️ '+(j.detail||'gagal');
