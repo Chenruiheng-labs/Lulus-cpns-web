@@ -69,6 +69,11 @@ nav.chips a:active{background:#EAF1FF}
 .opt.wrong{border-color:var(--bad);background:#FDEEEE}.opt.wrong .letter{background:var(--bad);color:#fff}
 button.primary{background:linear-gradient(180deg,#3F7BFF,var(--blue));color:#fff;border:0;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:800;width:100%;cursor:pointer;box-shadow:0 4px 12px rgba(47,107,255,.35);font-family:'Baloo 2',sans-serif}
 button.primary:active{transform:translateY(1px)}
+.tOpt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#F5F8FF;border:2px solid transparent;border-radius:12px;padding:10px 12px;font-weight:400;cursor:pointer;font-size:14px;margin:0}
+.tOpt b{color:var(--blue);flex:0 0 auto}
+.tOpt span{flex:1;line-height:1.4}
+.tOpt.picked{background:#E4EDFF;border-color:var(--blue)}
+button:disabled{opacity:.4;cursor:default}
 button.gold{background:linear-gradient(180deg,#FFD34D,var(--gold));color:var(--navy);box-shadow:0 4px 12px rgba(245,179,1,.35)}
 button.navy{background:linear-gradient(180deg,#16409E,var(--navy));box-shadow:0 4px 12px rgba(11,31,75,.3)}
 #login{text-align:center;padding:26px}
@@ -408,6 +413,29 @@ catch(e){ gLoad(); }
 
 <footer><a href="/privacy" style="color:var(--mut)">Kebijakan Privasi</a> · Lulus CPNS · @Lulus_cpns_bot · KepmenPANRB 674/2026</footer>
 
+<!-- full-screen tryout overlay -->
+<div id="tryoutOverlay" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:50;flex-direction:column;max-width:680px;margin:0 auto;padding:14px;overflow-y:auto">
+  <div id="tQuiz">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b style="color:var(--navy)">📝 Tryout CAT</b>
+      <b id="tClock" style="color:var(--blue);font-size:18px">100:00</b>
+    </div>
+    <div style="font-size:12px;color:var(--mut);margin-bottom:10px">
+      Soal <b id="tQnum">1</b>/<span id="tTotal">110</span> · <span id="tSec">TWK</span> · <span id="tProg">0/110 terjawab</span>
+    </div>
+    <div class="card">
+      <p id="tStem" style="font-size:15px;line-height:1.5;white-space:pre-wrap"></p>
+      <div id="tOpts" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="primary" style="flex:1" id="tPrev" onclick="tNav(-1)">← Kembali</button>
+      <button class="primary gold" style="flex:1" id="tNext" onclick="tNav(0)">Selesai ✓</button>
+      <button class="primary" style="flex:1" onclick="tNav(1)">Lanjut →</button>
+    </div>
+  </div>
+  <div id="tScore" class="card" style="display:none;text-align:center"></div>
+</div>
+
 <script>
 const API = 'https://api.luluscpns.biz.id/api';
 function sessTok(){ try{ return localStorage.getItem('sess')||''; }catch(e){ return ''; } }
@@ -582,8 +610,93 @@ async function startTryout(){
   try{
     const s = await api('/tryout/start', {}, 'POST');
     sessionStorage.setItem('tryout', JSON.stringify(s));
-    alert('Tryout dimulai! '+s.questions.length+' soal — antarmuka tryout penuh menyusul di deploy berikutnya. Sesi #'+s.session+' tercatat di dashboard bot.');
+    openTryout(s);
   }catch(e){ alert(e.message) }
+}
+
+/* ── full in-page CAT tryout ─────────────────────────────────────── */
+let T = null;   // {session, questions, sections, answers[], deadline, timer}
+
+function openTryout(s){
+  T = {session: s.session, questions: s.questions, sections: s.sections,
+       answers: new Array(s.questions.length).fill(null),
+       deadline: Date.now() + 100*60*1000, q: 0, timer: null};
+  const ov = document.getElementById('tryoutOverlay');
+  ov.style.display = 'flex';
+  document.getElementById('tTotal').textContent = s.questions.length;
+  document.getElementById('tSec').textContent = s.sections[0];
+  document.getElementById('tQnum').textContent = 1;
+  document.getElementById('tScore').style.display = 'none';
+  document.getElementById('tQuiz').style.display = 'block';
+  renderTQ();
+  T.timer = setInterval(tTick, 1000); tTick();
+}
+function tTick(){
+  const left = Math.max(0, T.deadline - Date.now());
+  const m = Math.floor(left/60000), s = Math.floor(left%60000/1000);
+  document.getElementById('tClock').textContent = m+':'+String(s).padStart(2,'0');
+  if(left <= 0) finishTryout();
+}
+function renderTQ(){
+  const i = T.q, q = T.questions[i];
+  document.getElementById('tSec').textContent = T.sections[i];
+  document.getElementById('tQnum').textContent = i+1;
+  document.getElementById('tStem').textContent = q.stem;
+  const opts = document.getElementById('tOpts');
+  const letters = ['A','B','C','D','E'];
+  opts.innerHTML = q.options.map((t,oi)=>
+    `<button class="tOpt${T.answers[i]===oi?' picked':''}" onclick="pickT(${oi})">
+       <b>${letters[oi]}</b><span>${esc(t)}</span></button>`).join('');
+  document.getElementById('tPrev').disabled = i===0;
+  document.getElementById('tNext').textContent = i===T.questions.length-1 ? 'Selesai ✓' : 'Lanjut →';
+  const done = T.answers.filter(a=>a!==null).length;
+  document.getElementById('tProg').textContent = done+'/'+T.questions.length+' terjawab';
+}
+function pickT(oi){
+  const i = T.q;
+  if(T.answers[i]!==null && T.answers[i]!==oi) return;   // CAT: one shot per question
+  T.answers[i] = oi;
+  api('/tryout/answer', {session: T.session, qnum: i+1,
+      item_id: T.questions[i].id, chosen: oi}, 'POST').catch(()=>{});
+  renderTQ();
+}
+function tNav(d){
+  if(d===0) return finishTryout();
+  const ni = T.q + d;
+  if(ni < 0 || ni >= T.questions.length) return;
+  T.q = ni; renderTQ();
+}
+async function finishTryout(){
+  if(T.timer) clearInterval(T.timer);
+  const un = T.answers.filter(a=>a===null).length;
+  if(un > 0 && !confirm(un+' soal belum dijawab. Kumpulkan sekarang?')) {
+    T.timer = setInterval(tTick, 1000); return;
+  }
+  try{
+    const res = await api('/tryout/finish/'+T.session);
+    document.getElementById('tQuiz').style.display='none';
+    const box = document.getElementById('tScore');
+    box.style.display='block';
+    const total = res.total;
+    const pass = res.twk + res.tiu >= 325 && total >= 350;   // SKD lulus rule of thumb
+    box.innerHTML = `<b style="font-size:18px;color:var(--navy)">🏁 Hasil Tryout</b>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
+        <div class="stat" style="background:#F5F8FF;border-radius:12px;padding:10px"><b>${res.twk}</b><span>TWK</span></div>
+        <div class="stat" style="background:#F5F8FF;border-radius:12px;padding:10px"><b>${res.tiu}</b><span>TIU</span></div>
+        <div class="stat" style="background:#F5F8FF;border-radius:12px;padding:10px"><b>${res.tkp}</b><span>TKP</span></div>
+        <div class="stat" style="background:#FFF7DE;border-radius:12px;padding:10px"><b style="color:var(--gold)">${total}</b><span>TOTAL</span></div>
+      </div>
+      <p style="font-size:14px;font-weight:800;color:${pass?'var(--ok)':'var(--bad)'}">
+        ${pass?'🎉 Lolos ambang SKD!':'⚠️ Belum lolos ambang — gas latihan lagi!'}</p>
+      <p style="font-size:12px;color:var(--mut)">Skor tersimpan di dashboard & leaderboard.</p>
+      <button class="primary gold" onclick="closeTryout()">Tutup</button>`;
+    sessionStorage.removeItem('tryout');
+  }catch(e){ alert(e.message); closeTryout(); }
+}
+function closeTryout(){
+  if(T && T.timer) clearInterval(T.timer);
+  document.getElementById('tryoutOverlay').style.display='none';
+  T = null; boot();
 }
 
 /* auto-login on page load: check existing session (cookie or localStorage token) */
