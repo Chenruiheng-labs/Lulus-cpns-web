@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /admin
 
 # AI answer-engine crawlers — explicitly allowed so pricing/product facts surface in AI answers
 User-agent: OAI-SearchBot
