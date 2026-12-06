@@ -377,6 +377,10 @@ catch(e){ gLoad(); }
       <button class="primary navy" style="flex:1" onclick="pickPlan(3)">3 bln<br><small>Rp 90rb</small></button>
       <button class="primary navy" style="flex:1" onclick="pickPlan(6)">6 bln<br><small>Rp 180rb</small></button>
     </div>
+    <div id="pendArea" style="display:none;background:#FFF7DE;border-radius:12px;padding:12px;margin-top:8px">
+      <b style="color:#B98A00">⏳ Menunggu verifikasi admin</b>
+      <p style="font-size:13px;color:#8A6D1A;margin:4px 0 0">Bukti pembayaranmu sudah masuk — biasanya diverifikasi &lt;24 jam. Setelah disetujui, akunmu otomatis jadi PRO. 🙏</p>
+    </div>
     <div id="payArea" style="display:none">
       <img id="qrisImg" style="width:100%;border-radius:14px" alt="QRIS">
       <p style="font-size:13px;margin:8px 0">Scan & transfer <b id="amount"></b>, lalu upload bukti:</p>
@@ -435,6 +439,11 @@ async function boot(pre){
     trackWebRef();
     loadQ(); loadLeaderboard(); loadReferral(); loadAffiliate();
     if(me.plan==='pro') document.getElementById('upgradeCard').style.display='none';
+    else if(me.pending_payment){
+      document.getElementById('planBtns').style.display='none';
+      document.getElementById('payArea').style.display='none';
+      document.getElementById('pendArea').style.display='block';
+    }
   }catch(e){}
 }
 /* referral ?ref= capture: store on landing, credit after login (first touch) */
