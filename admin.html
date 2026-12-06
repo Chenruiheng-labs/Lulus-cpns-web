@@ -51,7 +51,7 @@ async function loadStats(){
     const cells=[['Users',s.users],['Pro aktif',s.pro_now],['Join hari ini',s.joined_today],
       ['Google users',s.google_users],['Jawaban',s.answers],['Jawaban hari ini',s.answers_today],
       ['Tryout total',s.tryouts],['Tryout hari ini',s.tryouts_today],
-      ['Revenue approved',fmt(s.revenue_approved)],['Pending bayar',s.pending_payments],
+      ['Revenue (bukti asli)',fmt(s.revenue_approved)+' · '+s.payers+' pembayar'],['Pending bayar',s.pending_payments],
       ['Affiliate approved',s.affiliates],['Referrals',s.referrals],['Bank soal',s.bank]];
     document.getElementById('stats').innerHTML=cells.map(c=>`<div class="stat"><b>${esc(c[1])}</b><span>${c[0]}</span></div>`).join('');
     document.getElementById('msg').textContent='✅ Admin OK';
