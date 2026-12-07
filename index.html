@@ -17,7 +17,7 @@
 <meta name="google-site-verification" content="googleb6c1a9c5a870192e">
 <link rel="canonical" href="https://luluscpns.biz.id/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta property="og:title" content="Lulus CPNS — Tryout SKD Gratis">
+<meta property="og:title" content="Lulus CPNS — Latihan & Tryout SKD TWK TIU TKP Gratis">
 <meta property="og:description" content="Simulasi CAT CPNS 110 soal + drill harian. Login pakai Telegram, Pro & streak tersambung otomatis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://luluscpns.biz.id/">
@@ -190,11 +190,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 20px}
   <div style="margin-top:10px;display:flex;align-items:center;gap:8px"><span id="planBadge" class="badge">FREE</span>
   <button id="logoutBtn" onclick="doLogout()" style="display:none;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer">Keluar</button></div>
 </header>
-<nav class="chips">
-  <a href="/kisi-kisi-skd-2026">📚 Kisi-Kisi 2026</a>
-  <a href="/passing-grade-cpns-2026">🎯 Passing Grade</a>
-  <a href="/contoh-soal-skd">✏️ Contoh Soal</a>
-</nav>
+<nav class="chips"></nav>
 <nav id="appNav" class="chips" style="display:none;position:sticky;top:0;z-index:9;background:var(--bg);padding:8px 0">
   <a href="/#drillCard">⚡ Drill</a>
   <a href="/#tryoutCard">📝 Tryout</a>
@@ -249,7 +245,7 @@ async function doLogout(){
 <div id="drawer" style="display:none;position:fixed;top:74px;left:16px;width:250px;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(11,31,75,.3);padding:8px;z-index:99"></div>
 <script>buildMenu();</script>
 
-<div id="guestCard" class="card">
+<div id="guestCard" class="card" style="display:none">
   <span class="cardTag">COBA DULU</span>
   <b>🎮 3 soal gratis — tanpa login</b>
   <p style="font-size:13px;color:var(--mut);margin:4px 0">Rasain soal asli dari bank kami: 1 TWK, 1 TIU, 1 TKP.</p>
@@ -333,7 +329,8 @@ catch(e){ gLoad(); }
     <div id="rat" class="rationale" style="display:none"></div>
     <button class="primary" id="nextBtn" style="display:none;margin-top:10px" onclick="loadQ()">Soal berikutnya →</button>
   </div>
-    <div class="card faq" id="faqCard" itemscope itemtype="https://schema.org/FAQPage">
+  
+  <div class="card faq" id="faqCard" itemscope itemtype="https://schema.org/FAQPage">
     <span class="cardTag">FAQ</span><br><b>❓ FAQ</b>
     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-top:8px">
       <b itemprop="name">Berapa jumlah soal tryout SKD?</b>
@@ -357,53 +354,15 @@ catch(e){ gLoad(); }
     <button class="primary gold" onclick="startTryout()">Mulai Tryout</button>
   </div>
 
-
-  <div class="card" style="text-align:center">
-    <span class="cardTag">MENU LAINNYA</span>
-    <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
-      <a class="primary gold" style="flex:1;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:800" href="/upgrade">⭐ Upgrade</a>
-      <a class="primary" style="flex:1;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:800" href="/skb">🏦 SKB</a>
-      <a class="primary" style="flex:1;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:800" href="/bonus">🎁 Bonus</a>
-    </div>
-    <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Paket & pembayaran, latihan SKB spesialisasi, check-in harian, referral & affiliate — masing-masing punya halaman sendiri biar rapi.</p>
-  </div>
-
+  
 
   
+
   
-      <div id="affBody" style="font-size:13px"></div>
-    <div id="affForm" style="display:none">
-      <input type="number" id="affFoll" placeholder="Jumlah followers (min 1000)">
-      <input type="url" id="affLink" placeholder="Link sosmed (https://tiktok.com/@kamu)">
-      <select id="affWallet">
-        <option value="DANA">DANA</option><option value="Shopeepay">ShopeePay</option>
-      </select>
-      <input type="number" id="affWalletNo" placeholder="Nomor e-wallet">
-      <button class="primary" onclick="affSubmit()">Daftar Affiliate</button>
-    </div>
-    <div id="affMsg" style="font-size:13px;margin-top:6px"></div>
-  </div>
 
-      <div id="planBtns" class="planBtns" style="display:flex;flex-direction:column;gap:8px;margin:10px 0">
-      <button class="primary gold" style="width:100%" onclick="pickPlan(1,'pro')">⭐ Pro — 1 bln · Rp 30rb<br><small>Drill unlimited · tryout SKD 2×/hari</small></button>
-      <button class="primary navy" style="width:100%" onclick="pickPlan(1,'ultra')">🚀 Ultra — 1 bln · Rp 70rb<br><small>Semua Pro + bank SKB 7 formasi + SKB tryout</small></button>
-      <button class="primary navy" style="width:100%" onclick="pickPlan(1,'max')">🏆 Paket Lulus — 3 bln · Rp 150rb<br><small>Semua Ultra + tryout 4×/hari — sampai seleksi selesai</small></button>
-    </div>
-    <div id="pendArea" style="display:none;background:#FFF7DE;border-radius:12px;padding:12px;margin-top:8px">
-      <b style="color:#B98A00">⏳ Menunggu verifikasi admin</b>
-      <p style="font-size:13px;color:#8A6D1A;margin:4px 0 0">Bukti pembayaranmu sudah masuk — biasanya diverifikasi &lt;24 jam. Setelah disetujui, akunmu otomatis jadi PRO. 🙏</p>
-    </div>
-    <div id="payArea" style="display:none">
-      <img id="qrisImg" style="width:100%;border-radius:14px" alt="QRIS">
-      <p style="font-size:13px;margin:8px 0">Scan & transfer <b id="amount"></b>, lalu upload bukti:</p>
-      <input type="file" id="proofFile" accept="image/*" style="font-size:13px">
-      <button class="primary" style="margin-top:8px" onclick="sendProof()">Kirim bukti →</button>
-      <div id="payMsg" style="font-size:13px;margin-top:8px"></div>
-    </div>
-  </div>
+  
 
-      <div id="refMsg" style="font-size:13px;margin-top:6px"></div>
-  </div>
+  
 </div>
 
 <footer><a href="/privacy" style="color:var(--mut)">Kebijakan Privasi</a> · Lulus CPNS · @Lulus_cpns_bot · KepmenPANRB 674/2026</footer>

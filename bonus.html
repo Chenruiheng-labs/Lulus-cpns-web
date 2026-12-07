@@ -321,41 +321,24 @@ catch(e){ gLoad(); }
 </div>
 
 <div id="app" style="display:none">
-<div class="card" id="checkinCard" style="text-align:center">
+  
+  <div class="card"><span class="cardTag">RANKING</span><b>🏆 Leaderboard tryout</b><div id="lead" style="margin-top:8px"></div></div>
+  
+  
+
+  
+
+  <div class="card" id="checkinCard" style="text-align:center">
     <span class="cardTag">BONUS HARIAN</span>
     <b>📅 Check-in Harian</b>
     <p style="font-size:13px;color:var(--mut);margin:6px 0">Check-in tiap hari:<br>🔥 3 hari beruntun → <b>1× try-out SKD gratis</b><br>🔥 7 hari beruntun → <b>1× try-out SKB gratis</b></p>
     <button class="primary" style="font-size:13px;padding:10px" onclick="botGo('checkin')">🎁 Check-in di Bot</button>
   </div>
 
-<div class="card" id="refCard">
-    <span class="cardTag">REFERRAL</span><br>
-    <b>🎁 Undang 1 teman = 1 hari Pro</b>
-    <p style="font-size:13px;color:#556;margin:6px 0;word-break:break-all"><span id="refLink"></span></p>
-    <p style="font-size:13px;color:#556;margin:6px 0;word-break:break-all"><span id="refLinkWeb"></span></p>
-    <div style="display:flex;gap:8px;margin:8px 0">
-      <button class="primary" style="flex:1;font-size:13px;padding:10px" onclick="copyRef(0)">📋 Copy link Telegram</button>
-      <button class="primary gold" style="flex:1;font-size:13px;padding:10px" onclick="copyRef(1)">📋 Copy link Web</button>
-    </div>
-    <p style="font-size:12px;color:var(--mut);margin:4px 0">Link Telegram buka bot; link Web buka situs (teman bisa login Google/Telegram) — keduanya sama-sama dihitung.</p>
-    <p style="font-size:13px;color:var(--mut)">Teman terdaftar: <b id="refCount"></b> · jadi Pro: <b id="refPro"></b></p>
-    <button class="primary" id="claimBtn" style="display:none" onclick="claimDays()"></button>
-
-<div class="card" id="affCard">
+  <div class="card" id="affCard">
     <span class="cardTag">AFFILIATE</span><br>
     <b>💼 Komisi 10%</b>
-
-<div class="card"><span class="cardTag">RANKING</span><b>🏆 Leaderboard tryout</b><div id="lead" style="margin-top:8px"></div></div>
-
-      <div id="q" class="stem" style="margin-top:10px"></div>
-    <div id="opts"></div>
-    <div id="rat" class="rationale" style="display:none"></div>
-    <button class="primary" id="nextBtn" style="display:none;margin-top:10px" onclick="loadQ()">Soal berikutnya →</button>
-  </div>
-      
-  
-  
-      <div id="affBody" style="font-size:13px"></div>
+    <div id="affBody" style="font-size:13px"></div>
     <div id="affForm" style="display:none">
       <input type="number" id="affFoll" placeholder="Jumlah followers (min 1000)">
       <input type="url" id="affLink" placeholder="Link sosmed (https://tiktok.com/@kamu)">
@@ -368,25 +351,21 @@ catch(e){ gLoad(); }
     <div id="affMsg" style="font-size:13px;margin-top:6px"></div>
   </div>
 
-      <div id="planBtns" class="planBtns" style="display:flex;flex-direction:column;gap:8px;margin:10px 0">
-      <button class="primary gold" style="width:100%" onclick="pickPlan(1,'pro')">⭐ Pro — 1 bln · Rp 30rb<br><small>Drill unlimited · tryout SKD 2×/hari</small></button>
-      <button class="primary navy" style="width:100%" onclick="pickPlan(1,'ultra')">🚀 Ultra — 1 bln · Rp 70rb<br><small>Semua Pro + bank SKB 7 formasi + SKB tryout</small></button>
-      <button class="primary navy" style="width:100%" onclick="pickPlan(1,'max')">🏆 Paket Lulus — 3 bln · Rp 150rb<br><small>Semua Ultra + tryout 4×/hari — sampai seleksi selesai</small></button>
-    </div>
-    <div id="pendArea" style="display:none;background:#FFF7DE;border-radius:12px;padding:12px;margin-top:8px">
-      <b style="color:#B98A00">⏳ Menunggu verifikasi admin</b>
-      <p style="font-size:13px;color:#8A6D1A;margin:4px 0 0">Bukti pembayaranmu sudah masuk — biasanya diverifikasi &lt;24 jam. Setelah disetujui, akunmu otomatis jadi PRO. 🙏</p>
-    </div>
-    <div id="payArea" style="display:none">
-      <img id="qrisImg" style="width:100%;border-radius:14px" alt="QRIS">
-      <p style="font-size:13px;margin:8px 0">Scan & transfer <b id="amount"></b>, lalu upload bukti:</p>
-      <input type="file" id="proofFile" accept="image/*" style="font-size:13px">
-      <button class="primary" style="margin-top:8px" onclick="sendProof()">Kirim bukti →</button>
-      <div id="payMsg" style="font-size:13px;margin-top:8px"></div>
-    </div>
-  </div>
+  
 
-      <div id="refMsg" style="font-size:13px;margin-top:6px"></div>
+  <div class="card" id="refCard">
+    <span class="cardTag">REFERRAL</span><br>
+    <b>🎁 Undang 1 teman = 1 hari Pro</b>
+    <p style="font-size:13px;color:#556;margin:6px 0;word-break:break-all"><span id="refLink"></span></p>
+    <p style="font-size:13px;color:#556;margin:6px 0;word-break:break-all"><span id="refLinkWeb"></span></p>
+    <div style="display:flex;gap:8px;margin:8px 0">
+      <button class="primary" style="flex:1;font-size:13px;padding:10px" onclick="copyRef(0)">📋 Copy link Telegram</button>
+      <button class="primary gold" style="flex:1;font-size:13px;padding:10px" onclick="copyRef(1)">📋 Copy link Web</button>
+    </div>
+    <p style="font-size:12px;color:var(--mut);margin:4px 0">Link Telegram buka bot; link Web buka situs (teman bisa login Google/Telegram) — keduanya sama-sama dihitung.</p>
+    <p style="font-size:13px;color:var(--mut)">Teman terdaftar: <b id="refCount"></b> · jadi Pro: <b id="refPro"></b></p>
+    <button class="primary" id="claimBtn" style="display:none" onclick="claimDays()"></button>
+    <div id="refMsg" style="font-size:13px;margin-top:6px"></div>
   </div>
 </div>
 
