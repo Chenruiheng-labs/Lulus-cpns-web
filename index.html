@@ -196,11 +196,11 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 20px}
   <a href="/contoh-soal-skd">✏️ Contoh Soal</a>
 </nav>
 <nav id="appNav" class="chips" style="display:none;position:sticky;top:0;z-index:9;background:var(--bg);padding:8px 0">
-  <a href="#drillCard" onclick="jumpTo('drillCard');return false">⚡ Drill</a>
-  <a href="#tryoutCard" onclick="jumpTo('tryoutCard');return false">📝 Tryout</a>
-  <a href="#upgradeCard" onclick="jumpTo('upgradeCard');return false">⭐ Pro</a>
-  <a href="#refCard" onclick="jumpTo('refCard');return false">🎁 Referral</a>
-  <a href="#affCard" onclick="jumpTo('affCard');return false">💼 Affiliate</a>
+  <a href="/#drillCard">⚡ Drill</a>
+  <a href="/#tryoutCard">📝 Tryout</a>
+  <a href="/upgrade.html">⭐ Upgrade</a>
+  <a href="/skb.html">🏦 SKB</a>
+  <a href="/bonus.html">🎁 Bonus</a>
 </nav>
 <script>
 /* ── drawer menu (top-left hamburger) ── */
@@ -208,10 +208,9 @@ const MENU_ITEMS = [
   ['⚡', 'Drill cepat', 'drillCard'],
   ['📝', 'Tryout CAT (1x gratis)', 'tryoutCard'],
   ['🎁', 'Klaim Trial Pro 3 Hari', 'TRIAL'],
-  ['⭐', 'Upgrade Pro', 'upgradeCard'],
-  ['🎁', 'Referral', 'refCard'],
-  ['💼', 'Affiliate', 'affCard'],
-  ['🏆', 'Leaderboard', null, 'lead'],
+  ['⭐', 'Upgrade — pilih paket', 'LINK:/upgrade.html'],
+  ['🏦', 'Latihan SKB spesialisasi', 'LINK:/skb.html'],
+  ['🎁', 'Check-in, Referral & Affiliate', 'LINK:/bonus.html'],
   ['❓', 'FAQ', 'faqCard'],
   ['🔒', 'Kebijakan Privasi', 'LINK:/privacy'],
 ];
@@ -334,8 +333,7 @@ catch(e){ gLoad(); }
     <div id="rat" class="rationale" style="display:none"></div>
     <button class="primary" id="nextBtn" style="display:none;margin-top:10px" onclick="loadQ()">Soal berikutnya →</button>
   </div>
-  <div class="card"><span class="cardTag">RANKING</span><b>🏆 Leaderboard tryout</b><div id="lead" style="margin-top:8px"></div></div>
-  <div class="card faq" id="faqCard" itemscope itemtype="https://schema.org/FAQPage">
+    <div class="card faq" id="faqCard" itemscope itemtype="https://schema.org/FAQPage">
     <span class="cardTag">FAQ</span><br><b>❓ FAQ</b>
     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-top:8px">
       <b itemprop="name">Berapa jumlah soal tryout SKD?</b>
@@ -359,82 +357,19 @@ catch(e){ gLoad(); }
     <button class="primary gold" onclick="startTryout()">Mulai Tryout</button>
   </div>
 
-  <div class="card" id="skbCard" style="text-align:center">
-    <span class="cardTag">SKB SPESIALISASI</span>
-    <b>🏦 Latihan &amp; Try-out SKB</b>
-    <p style="font-size:13px;color:var(--mut);margin:6px 0">7 bank formasi: Kehutanan · Statistik · TI · Akuntansi · Hukum · Manajemen · Kesehatan<br>Try-out SKB: 100 soal · 90 menit (format asli SKB CAT BKN)<br><b style="color:var(--gold)">Paket Ultra 70rb/bln</b> — semua orang bisa klaim 1× SKB tryout gratis!</p>
-    <div style="display:flex;gap:8px;justify-content:center">
-      <button class="primary" style="flex:1;font-size:13px;padding:10px" onclick="botGo('skb')">🏦 Latihan SKB</button>
-      <button class="primary gold" style="flex:1;font-size:13px;padding:10px" onclick="botGo('skbto')">🏁 Try-out SKB</button>
+  <div class="card" style="text-align:center">
+    <span class="cardTag">MENU LAINNYA</span>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
+      <a class="primary gold" style="flex:1;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:800" href="/upgrade.html">⭐ Upgrade</a>
+      <a class="primary" style="flex:1;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:800" href="/skb.html">🏦 SKB</a>
+      <a class="primary" style="flex:1;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:800" href="/bonus.html">🎁 Bonus</a>
     </div>
-    <p style="font-size:12px;color:var(--mut);margin:6px 0 0">Tombol membuka bot Telegram — SKB drill & try-out berjalan di bot.</p>
+    <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Paket & pembayaran, latihan SKB spesialisasi, check-in harian, referral & affiliate — masing-masing punya halaman sendiri biar rapi.</p>
   </div>
 
-  <div class="card" id="checkinCard" style="text-align:center">
-    <span class="cardTag">BONUS HARIAN</span>
-    <b>📅 Check-in Harian</b>
-    <p style="font-size:13px;color:var(--mut);margin:6px 0">Check-in tiap hari:<br>🔥 3 hari beruntun → <b>1× try-out SKD gratis</b><br>🔥 7 hari beruntun → <b>1× try-out SKB gratis</b></p>
-    <button class="primary" style="font-size:13px;padding:10px" onclick="botGo('checkin')">🎁 Check-in di Bot</button>
-  </div>
 
-  <div class="card" id="affCard">
-    <span class="cardTag">AFFILIATE</span><br>
-    <b>💼 Komisi 10%</b>
-    <div id="affBody" style="font-size:13px"></div>
-    <div id="affForm" style="display:none">
-      <input type="number" id="affFoll" placeholder="Jumlah followers (min 1000)">
-      <input type="url" id="affLink" placeholder="Link sosmed (https://tiktok.com/@kamu)">
-      <select id="affWallet">
-        <option value="DANA">DANA</option><option value="Shopeepay">ShopeePay</option>
-      </select>
-      <input type="number" id="affWalletNo" placeholder="Nomor e-wallet">
-      <button class="primary" onclick="affSubmit()">Daftar Affiliate</button>
-    </div>
-    <div id="affMsg" style="font-size:13px;margin-top:6px"></div>
-  </div>
 
-  <div class="card" id="upgradeCard">
-    <span class="cardTag">UPGRADE</span><br>
-    <b>⭐ Upgrade — pilih paketmu</b>
-    <div id="planBtns" class="planBtns" style="display:flex;flex-direction:column;gap:8px;margin:10px 0">
-      <button class="primary gold" style="width:100%" onclick="pickPlan(1,'pro')">⭐ Pro — 1 bln · Rp 30rb<br><small>Drill unlimited · tryout SKD 2×/hari</small></button>
-      <button class="primary navy" style="width:100%" onclick="pickPlan(1,'ultra')">🚀 Ultra — 1 bln · Rp 70rb<br><small>Semua Pro + bank SKB 7 formasi + SKB tryout</small></button>
-      <button class="primary navy" style="width:100%" onclick="pickPlan(1,'max')">🏆 Paket Lulus — 3 bln · Rp 150rb<br><small>Semua Ultra + tryout 4×/hari — sampai seleksi selesai</small></button>
-    </div>
-    <div id="pendArea" style="display:none;background:#FFF7DE;border-radius:12px;padding:12px;margin-top:8px">
-      <b style="color:#B98A00">⏳ Menunggu verifikasi admin</b>
-      <p style="font-size:13px;color:#8A6D1A;margin:4px 0 0">Bukti pembayaranmu sudah masuk — biasanya diverifikasi &lt;24 jam. Setelah disetujui, akunmu otomatis jadi PRO. 🙏</p>
-    </div>
-    <div id="payArea" style="display:none">
-      <img id="qrisImg" style="width:100%;border-radius:14px" alt="QRIS">
-      <p style="font-size:13px;margin:8px 0">Scan & transfer <b id="amount"></b>, lalu upload bukti:</p>
-      <input type="file" id="proofFile" accept="image/*" style="font-size:13px">
-      <button class="primary" style="margin-top:8px" onclick="sendProof()">Kirim bukti →</button>
-      <div id="payMsg" style="font-size:13px;margin-top:8px"></div>
-    </div>
-  </div>
-
-  <div class="card" id="refCard">
-    <span class="cardTag">REFERRAL</span><br>
-    <b>🎁 Undang 1 teman = 1 hari Pro</b>
-    <p style="font-size:13px;color:#556;margin:6px 0;word-break:break-all"><span id="refLink"></span></p>
-    <p style="font-size:13px;color:#556;margin:6px 0;word-break:break-all"><span id="refLinkWeb"></span></p>
-    <div style="display:flex;gap:8px;margin:8px 0">
-      <button class="primary" style="flex:1;font-size:13px;padding:10px" onclick="copyRef(0)">📋 Copy link Telegram</button>
-      <button class="primary gold" style="flex:1;font-size:13px;padding:10px" onclick="copyRef(1)">📋 Copy link Web</button>
-    </div>
-    <p style="font-size:12px;color:var(--mut);margin:4px 0">Link Telegram buka bot; link Web buka situs (teman bisa login Google/Telegram) — keduanya sama-sama dihitung.</p>
-    <p style="font-size:13px;color:var(--mut)">Teman terdaftar: <b id="refCount"></b> · jadi Pro: <b id="refPro"></b></p>
-    <button class="primary" id="claimBtn" style="display:none" onclick="claimDays()"></button>
-    <div id="refMsg" style="font-size:13px;margin-top:6px"></div>
-  </div>
-</div>
-
-<footer><a href="/privacy" style="color:var(--mut)">Kebijakan Privasi</a> · Lulus CPNS · @Lulus_cpns_bot · KepmenPANRB 674/2026</footer>
-
-<!-- full-screen tryout overlay -->
-<div id="tryoutOverlay" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:50;flex-direction:column;max-width:680px;margin:0 auto;padding:14px;overflow-y:auto">
-  <div id="tQuiz">
+            <div id="tQuiz">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <b style="color:var(--navy)">📝 Tryout CAT</b>
       <b id="tClock" style="color:var(--blue);font-size:18px">100:00</b>
@@ -484,12 +419,18 @@ async function boot(pre){
     document.getElementById('logoutBtn').style.display='inline-block';
     document.getElementById('appNav').style.display='flex';
     trackWebRef();
-    loadQ(); loadLeaderboard(); loadReferral(); loadAffiliate();
-    if(me.plan==='pro') document.getElementById('upgradeCard').style.display='none';
-    else if(me.pending_payment){
-      document.getElementById('planBtns').style.display='none';
-      document.getElementById('payArea').style.display='none';
-      document.getElementById('pendArea').style.display='block';
+    loadQ();
+    const has = id => !!document.getElementById(id);
+    if(has('lead')) loadLeaderboard();
+    if(has('refLink')) loadReferral();
+    if(has('affBody')) loadAffiliate();
+    if(has('upgradeCard')){
+      if(me.plan!=='free') document.getElementById('upgradeCard').style.display='none';
+      else if(me.pending_payment){
+        document.getElementById('planBtns').style.display='none';
+        document.getElementById('payArea').style.display='none';
+        document.getElementById('pendArea').style.display='block';
+      }
     }
   }catch(e){}
 }
