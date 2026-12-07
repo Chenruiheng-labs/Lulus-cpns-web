@@ -214,13 +214,33 @@ function toggleMenu(){
   const d = document.getElementById('drawer');
   d.style.display = d.style.display === 'block' ? 'none' : 'block';
 }
+/* close the drawer when tapping anywhere else (incl. during tryout) */
+document.addEventListener('click', function(e){
+  const d = document.getElementById('drawer');
+  if(!d || d.style.display !== 'block') return;
+  if(!d.contains(e.target) && e.target.id !== 'burger' && !e.target.closest('#burger'))
+    d.style.display = 'none';
+});
 function menuPick(item){
-  toggleMenu();
+  const d = document.getElementById('drawer'); if(d) d.style.display = 'none';
   const target = item[2], altId = item[3];
+  /* during an active tryout, block actions that would corrupt the session */
+  if(typeof T !== 'undefined' && T){
+    if(target === 'TRIAL' || (target && (target.startsWith('LINK:../') || target === 'drillCard' || target === 'tryoutCard' || target.startsWith('LINK:/upgrade')))){
+      alert('⏳ Try-out masih berjalan — selesaikan atau tekan Selesai dulu ya!');
+      return;
+    }
+    if(target && target.startsWith('LINK:')){
+      if(!confirm('Try-out masih berjalan dan akan hangus jika kamu pindah halaman. Tetap pindah?')) return;
+      closeTryout();
+    }
+  }
   if(target === 'TRIAL'){ claimTrial(); return; }
   if(target && target.startsWith('LINK:')){ location.href = target.slice(5); return; }
-  const el = document.getElementById(target) || (altId ? (document.getElementById(altId)||{}).closest?.('.card') : null);
+  let el = document.getElementById(target);
+  if(!el && altId) el = document.getElementById(altId);
   if(el) el.scrollIntoView({behavior:'smooth'});
+  else location.href = '/#' + target;   /* card lives on another page → go home */
 }
 async function claimTrial(){
   try{
