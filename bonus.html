@@ -352,7 +352,9 @@ catch(e){ gLoad(); }
     <span class="cardTag">BONUS HARIAN</span>
     <b>📅 Check-in Harian</b>
     <p style="font-size:13px;color:var(--mut);margin:6px 0">Check-in tiap hari:<br>🔥 3 hari beruntun → <b>1× try-out SKD gratis</b><br>🔥 7 hari beruntun → <b>1× try-out SKB gratis</b></p>
-    <button class="primary" style="font-size:13px;padding:10px" onclick="botGo('checkin')">🎁 Check-in di Bot</button>
+    <button class="primary" id="ciBtn" style="font-size:13px;padding:10px" onclick="webCheckin()">🎁 Check-in Sekarang</button>
+    <div id="ciWeb" style="font-size:13px;margin-top:8px"></div>
+    <button class="primary" style="font-size:12px;padding:8px;background:#EEF3FF;color:var(--navy);margin-top:6px" onclick="botGo('checkin')">Buka di Bot juga</button>
   </div>
 
   <div class="card" id="affCard">
@@ -690,6 +692,33 @@ function closeTryout(){
   document.getElementById('tryoutOverlay').style.display='none';
   T = null; boot();
 }
+
+/* ── 📅 Check-in harian langsung di web ── */
+async function loadCheckin(){
+  const el = document.getElementById('ciWeb'), b = document.getElementById('ciBtn');
+  if(!el) return;
+  try{
+    const s = await api('/checkin');
+    el.innerHTML = `🔥 Streak: <b>${s.streak} hari</b> · kupon SKD: <b>${s.credit_skd}</b> · kupon SKB: <b>${s.credit_skb}</b>`;
+    if(s.checked_today){ b.textContent = '✅ Sudah check-in hari ini'; b.disabled = true; b.style.opacity = .6; }
+  }catch(e){
+    el.innerHTML = '<a href="#login" style="font-weight:800">Login dulu untuk check-in →</a>';
+    const lg = document.getElementById('login');
+    if(lg) lg.addEventListener('click', ()=>{}, {once:true});
+    if(b) b.disabled = true, b.style.opacity = .6;
+  }
+}
+async function webCheckin(){
+  const b = document.getElementById('ciBtn'), el = document.getElementById('ciWeb');
+  try{
+    const d = await api('/checkin', {}, 'POST');
+    el.innerHTML = `<span style="color:var(--ok);font-weight:800">${escT(d.msg)}</span><br>🔥 Streak sekarang: <b>${d.streak} hari</b>`;
+    b.textContent = '✅ Sudah check-in hari ini'; b.disabled = true; b.style.opacity = .6;
+  }catch(e){
+    el.innerHTML = `<span style="color:var(--mut)">${escT(e.message)}</span>`;
+  }
+}
+loadCheckin();
 
 /* auto-login on page load: check existing session (cookie or localStorage token) */
 boot();
