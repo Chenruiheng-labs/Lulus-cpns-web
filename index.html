@@ -354,6 +354,13 @@ catch(e){ gLoad(); }
     <button class="primary gold" onclick="startTryout()">Mulai Tryout</button>
   </div>
 
+  <div class="card" id="bankCard">
+    <span class="cardTag">BANK SOAL</span>
+    <b>📚 Kekuatan bank soal</b>
+    <div id="bankStats" style="font-size:13px;color:var(--mut);margin:8px 0">Memuat…</div>
+    <p style="font-size:12px;color:var(--mut);margin:6px 0 0">Diperbarui setiap hari — soal baru lolos 6 lapis validator masuk terus 🏗️</p>
+  </div>
+
   
 
   
@@ -666,6 +673,22 @@ function closeTryout(){
   document.getElementById('tryoutOverlay').style.display='none';
   T = null; boot();
 }
+
+/* ── 📚 Bank Soal card (live counts, updated daily by the workers) ── */
+async function loadBankStats(){
+  const el = document.getElementById('bankStats');
+  if(!el) return;
+  try{
+    const d = await fetch(API + '/bank/stats').then(r=>r.json());
+    const f = n => n.toLocaleString('id-ID');
+    const skb = Object.entries(d.skb).map(([b,n])=>`🏦 ${b}: <b>${f(n)}</b>`).join('<br>');
+    el.innerHTML = `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:6px">
+        <span class="stat" style="background:#F5F8FF;border-radius:12px;padding:8px 14px"><b>${f(d.skd)}</b><span>soal SKD</span></span>
+        <span class="stat" style="background:#FFF7DE;border-radius:12px;padding:8px 14px"><b style="color:var(--gold)">${f(d.total)}</b><span>total</span></span>
+      </div>${skb}`;
+  }catch(e){ el.textContent='—'; }
+}
+loadBankStats();
 
 /* auto-login on page load: check existing session (cookie or localStorage token) */
 boot();
