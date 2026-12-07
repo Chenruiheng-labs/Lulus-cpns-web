@@ -204,9 +204,9 @@ const MENU_ITEMS = [
   ['⚡', 'Drill cepat', 'drillCard'],
   ['📝', 'Tryout CAT (1x gratis)', 'tryoutCard'],
   ['🎁', 'Klaim Trial Pro 3 Hari', 'TRIAL'],
-  ['⭐', 'Upgrade — pilih paket', 'LINK:/upgrade.html'],
-  ['🏦', 'Latihan SKB spesialisasi', 'LINK:/skb.html'],
-  ['🎁', 'Check-in, Referral & Affiliate', 'LINK:/bonus.html'],
+  ['⭐', 'Upgrade — pilih paket', 'LINK:/upgrade'],
+  ['🏦', 'Latihan SKB spesialisasi', 'LINK:/skb'],
+  ['🎁', 'Check-in, Referral & Affiliate', 'LINK:/bonus'],
   ['❓', 'FAQ', 'faqCard'],
   ['🔒', 'Kebijakan Privasi', 'LINK:/privacy'],
 ];
@@ -321,24 +321,32 @@ catch(e){ gLoad(); }
 </div>
 
 <div id="app" style="display:none">
-  <div class="card" id="drillCard">
-    <span class="cardTag">DRILL</span>
-    <b>⚡ Drill cepat</b> <span id="quota" style="float:right;color:var(--mut);font-size:12px"></span>
-    <div id="q" class="stem" style="margin-top:10px"></div>
+<div class="card" id="upgradeCard">
+    <span class="cardTag">UPGRADE</span><br>
+    <b>⭐ Upgrade — pilih paketmu</b>
+
+      <div id="q" class="stem" style="margin-top:10px"></div>
     <div id="opts"></div>
     <div id="rat" class="rationale" style="display:none"></div>
     <button class="primary" id="nextBtn" style="display:none;margin-top:10px" onclick="loadQ()">Soal berikutnya →</button>
   </div>
-    <div class="card" id="tryoutCard" style="text-align:center">
-    <span class="cardTag">TRYOUT</span>
-    <b>📝 Tryout simulasi CAT</b><p style="font-size:13px;color:var(--mut);margin:6px 0">110 soal · 100 menit · maks 550<br><b style="color:var(--gold)">1x GRATIS untuk semua!</b> · Pro: 2 sesi/hari</p>
-    <button class="primary gold" onclick="startTryout()">Mulai Tryout</button>
+      
+  
+  
+      <div id="affBody" style="font-size:13px"></div>
+    <div id="affForm" style="display:none">
+      <input type="number" id="affFoll" placeholder="Jumlah followers (min 1000)">
+      <input type="url" id="affLink" placeholder="Link sosmed (https://tiktok.com/@kamu)">
+      <select id="affWallet">
+        <option value="DANA">DANA</option><option value="Shopeepay">ShopeePay</option>
+      </select>
+      <input type="number" id="affWalletNo" placeholder="Nomor e-wallet">
+      <button class="primary" onclick="affSubmit()">Daftar Affiliate</button>
+    </div>
+    <div id="affMsg" style="font-size:13px;margin-top:6px"></div>
   </div>
 
-<div class="card" id="upgradeCard">
-    <span class="cardTag">UPGRADE</span><br>
-    <b>⭐ Upgrade — pilih paketmu</b>
-    <div id="planBtns" class="planBtns" style="display:flex;flex-direction:column;gap:8px;margin:10px 0">
+      <div id="planBtns" class="planBtns" style="display:flex;flex-direction:column;gap:8px;margin:10px 0">
       <button class="primary gold" style="width:100%" onclick="pickPlan(1,'pro')">⭐ Pro — 1 bln · Rp 30rb<br><small>Drill unlimited · tryout SKD 2×/hari</small></button>
       <button class="primary navy" style="width:100%" onclick="pickPlan(1,'ultra')">🚀 Ultra — 1 bln · Rp 70rb<br><small>Semua Pro + bank SKB 7 formasi + SKB tryout</small></button>
       <button class="primary navy" style="width:100%" onclick="pickPlan(1,'max')">🏆 Paket Lulus — 3 bln · Rp 150rb<br><small>Semua Ultra + tryout 4×/hari — sampai seleksi selesai</small></button>
@@ -356,3 +364,315 @@ catch(e){ gLoad(); }
     </div>
   </div>
 
+      <div id="refMsg" style="font-size:13px;margin-top:6px"></div>
+  </div>
+</div>
+
+<footer><a href="/privacy" style="color:var(--mut)">Kebijakan Privasi</a> · Lulus CPNS · @Lulus_cpns_bot · KepmenPANRB 674/2026</footer>
+
+<!-- full-screen tryout overlay -->
+<div id="tryoutOverlay" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:50;flex-direction:column;max-width:680px;margin:0 auto;padding:14px;overflow-y:auto">
+  <div id="tQuiz">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b style="color:var(--navy)">📝 Tryout CAT</b>
+      <b id="tClock" style="color:var(--blue);font-size:18px">100:00</b>
+    </div>
+    <div style="font-size:12px;color:var(--mut);margin-bottom:10px">
+      Soal <b id="tQnum">1</b>/<span id="tTotal">110</span> · <span id="tSec">TWK</span> · <span id="tProg">0/110 terjawab</span>
+    </div>
+    <div class="card">
+      <p id="tStem" style="font-size:15px;line-height:1.5;white-space:pre-wrap"></p>
+      <div id="tOpts" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="primary" style="flex:1" id="tPrev" onclick="tNav(-1)">← Kembali</button>
+      <button class="primary gold" style="flex:1" id="tNext" onclick="tNav(0)">Selesai ✓</button>
+      <button class="primary" style="flex:1" onclick="tNav(1)">Lanjut →</button>
+    </div>
+  </div>
+  <div id="tScore" class="card" style="display:none;text-align:center"></div>
+</div>
+
+<script>
+const API = 'https://api.luluscpns.biz.id/api';
+function sessTok(){ try{ return localStorage.getItem('sess')||''; }catch(e){ return ''; } }
+async function api(path, body, method='GET'){
+  const r = await fetch(API + path, {method, credentials:'include',
+    headers: Object.assign(
+      body?{'Content-Type':'application/json'}:{},
+      sessTok()?{'X-Session':sessTok()}:{}
+    ),
+    body: body?JSON.stringify(body):undefined});
+  if(!r.ok){ const e = await r.json().catch(()=>({detail:r.status})); throw new Error(e.detail||e.status); }
+  return r.json();
+}
+function saveSess(tok){ try{ localStorage.setItem('sess', tok); }catch(e){} }
+window.onTelegramAuth = async user => {
+  const res = await api('/auth/telegram', user, 'POST');
+  saveSess(res.token||'');
+  sessionStorage.setItem('me', JSON.stringify(res.user));
+  boot();
+};
+async function boot(pre){
+  try{
+    const me = pre || await api('/me');
+    document.getElementById('login').style.display='none';
+    document.getElementById('app').style.display='block';
+    document.getElementById('planBadge').textContent = me.plan.toUpperCase();
+    document.getElementById('logoutBtn').style.display='inline-block';
+    document.getElementById('appNav').style.display='flex';
+    trackWebRef();
+    const has = id => !!document.getElementById(id);
+    if(has('q')) loadQ();
+    if(has('lead')) loadLeaderboard();
+    if(has('refLink')) loadReferral();
+    if(has('affBody')) loadAffiliate();
+    if(has('upgradeCard')){
+      if(me.plan!=='free') document.getElementById('upgradeCard').style.display='none';
+      else if(me.pending_payment){
+        document.getElementById('planBtns').style.display='none';
+        document.getElementById('payArea').style.display='none';
+        document.getElementById('pendArea').style.display='block';
+      }
+    }
+  }catch(e){}
+}
+/* referral ?ref= capture: store on landing, credit after login (first touch) */
+try{
+  const rp = new URLSearchParams(location.search).get('ref') || new URLSearchParams(location.search).get('start');
+  if(rp && rp.startsWith('ref')) localStorage.setItem('webref', rp.slice(0,40));
+}catch(e){}
+async function trackWebRef(){
+  try{
+    const code = localStorage.getItem('webref');
+    if(!code) return;
+    await api('/referral/track', {code}, 'POST');
+    localStorage.removeItem('webref');
+  }catch(e){}
+}
+async function loadQ(){
+  document.getElementById('rat').style.display='none';
+  document.getElementById('nextBtn').style.display='none';
+  try{
+    const q = await api('/drill/next');
+    document.getElementById('q').innerHTML='<span class="cardTag">'+(q.section||'SOAL')+'</span><br>'+q.stem
+      +(q.figural?'<br><img src="'+API+'/figural/'+q.id+'.png" style="max-width:100%;border-radius:12px;margin-top:8px" alt="Gambar soal">':'');
+    const box = document.getElementById('opts'); box.innerHTML='';
+    q.options.forEach((t,i)=>{
+      const b=document.createElement('button'); b.className='opt';
+      b.innerHTML='<span class="letter">'+LETTERS[i]+'</span><span>'+t+'</span>';
+      b.onclick=()=>answer(q.id,i,b); box.appendChild(b);
+    });
+  }catch(e){ document.getElementById('q').textContent = e.message; }
+}
+async function answer(id, chosen, btn){
+  const res = await api('/drill/answer', {item_id:id, chosen}, 'POST');
+  document.querySelectorAll('.opt').forEach((b,i)=>{
+    b.onclick=null;
+    if(i===chosen && !res.correct) b.classList.add('wrong');
+    else if(res.correct && i===chosen) b.classList.add('correct');
+  });
+  const rat=document.getElementById('rat');
+  rat.textContent = res.correct ? '✅ Benar! '+res.rationale : '❌ '+res.rationale;
+  rat.style.display='block';
+  document.getElementById('nextBtn').style.display='block';
+}
+let chosenMonths = 1, chosenTier = 'pro';
+const TIER_PRICE = {pro:30000, ultra:70000, max:150000};
+function pickPlan(m, tier){
+  chosenMonths = m; chosenTier = tier || 'pro';
+  document.getElementById('payArea').style.display='block';
+  document.getElementById('qrisImg').src = API + '/qris';
+  document.getElementById('amount').textContent = 'Rp ' + (TIER_PRICE[chosenTier]*chosenMonths).toLocaleString('id-ID')
+    + (chosenTier==='max' ? ' (paket 3 bulan)' : chosenTier==='ultra' ? ' (Ultra · 1 bln)' : ' (Pro · 1 bln)');
+  document.getElementById('payArea').scrollIntoView({behavior:'smooth'});
+}
+function botGo(payload){
+  window.open('https://t.me/Lulus_cpns_bot?start=' + payload, '_blank');
+}
+async function sendProof(){
+  const f = document.getElementById('proofFile').files[0];
+  if(!f){ document.getElementById('payMsg').textContent='Pilih foto bukti dulu ya.'; return; }
+  const fd = new FormData();
+  fd.append('months', chosenMonths); fd.append('tier', chosenTier); fd.append('photo', f);
+  const r = await fetch(API + '/upgrade/photo', {method:'POST', credentials:'include', body: fd});
+  const j = await r.json().catch(()=>({detail:'error'}));
+  document.getElementById('payMsg').innerHTML = r.ok ? '✅ '+j.msg : '⚠️ '+(j.detail||'gagal');
+}
+async function loadReferral(){
+  try{
+    const d = await api('/referral');
+    document.getElementById('refLink').textContent = d.link;
+    document.getElementById('refLinkWeb').textContent = 'https://luluscpns.biz.id/?ref=' + d.code;
+    document.getElementById('refCount').textContent = d.invited;
+    document.getElementById('refPro').textContent = d.paying;
+    const btn = document.getElementById('claimBtn');
+    if(d.claimable_days > 0){
+      btn.style.display='block'; btn.textContent = '🎁 Klaim ' + d.claimable_days + ' Hari Pro';
+    } else btn.style.display='none';
+  }catch(e){}
+}
+function copyRef(which){
+  const code = document.getElementById('refLinkWeb').textContent.split('?ref=')[1] || '';
+  const url = which ? ('https://luluscpns.biz.id/?ref=' + code)
+                    : document.getElementById('refLink').textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+    .then(()=>alert('Link dikopi! Tinggal share ke teman. 🚀'))
+    .catch(()=>{ /* fallback for browsers without clipboard API */
+      const t=document.createElement('textarea'); t.value=url; document.body.appendChild(t);
+      t.select(); try{document.execCommand('copy'); alert('Link dikopi! 🚀');}catch(e){prompt('Copy manual:', url);}
+      document.body.removeChild(t); });
+}
+async function claimDays(){
+  try{
+    const d = await api('/referral/claim', {}, 'POST');
+    document.getElementById('refMsg').innerHTML = '🎉 <b>'+d.claimed+' hari PRO aktif!</b> Sampai '+d.expires;
+    boot();
+  }catch(e){ document.getElementById('refMsg').textContent = e.message; }
+}
+async function loadAffiliate(){
+  const body = document.getElementById('affBody');
+  try{
+    const a = await api('/affiliate');
+    if(a.status === 'none'){
+      body.innerHTML = '<p style="color:var(--mut);margin:6px 0">Belum terdaftar. Syarat: min 1.000 followers. Komisi 10% dari setiap orang yang Pro lewat kodemu!</p>';
+      document.getElementById('affForm').style.display='block';
+      return;
+    }
+    document.getElementById('affForm').style.display='none';
+    let html = `<p>Status: <b>${a.status}</b> · Kode: <code>${a.code}</code></p>
+      <p>Saldo: <b>Rp ${a.balance.toLocaleString('id-ID')}</b> · Dibayar: Rp ${a.paid.toLocaleString('id-ID')} · ${a.ewallet||''}</p>`;
+    if(a.commissions.length) html += '<p style="color:var(--mut)">Komisi terakhir: ' + a.commissions.map(c=>`Rp ${c.amount.toLocaleString('id-ID')} (${c.ts})`).join(', ') + '</p>';
+    if(a.status === 'approved'){
+      html += `<button class="primary gold" style="margin-top:6px" onclick="affPayout()">💸 Tarik komisi (min Rp 50rb, ≤24 jam)</button>`;
+    } else if(a.status === 'pending'){
+      html += '<p style="color:var(--mut)">⏳ Menunggu verifikasi admin — kirim screenshot profilmu ke bot ya!</p>';
+    }
+    body.innerHTML = html;
+  }catch(e){ body.innerHTML = '<p style="color:var(--mut)">Login untuk lihat.</p>' }
+}
+async function affSubmit(){
+  try{
+    const d = await api('/affiliate/signup', {
+      followers: parseInt(document.getElementById('affFoll').value||'0'),
+      social_link: document.getElementById('affLink').value,
+      wallet_kind: document.getElementById('affWallet').value,
+      wallet_number: document.getElementById('affWalletNo').value}, 'POST');
+    document.getElementById('affMsg').innerHTML = '✅ '+d.msg;
+    loadAffiliate();
+  }catch(e){ document.getElementById('affMsg').textContent = e.message }
+}
+async function affPayout(){
+  try{
+    const d = await api('/affiliate/payout', {}, 'POST');
+    document.getElementById('affMsg').innerHTML = '💸 '+d.msg; loadAffiliate();
+  }catch(e){ document.getElementById('affMsg').textContent = e.message }
+}
+async function loadLeaderboard(){
+  try{
+    const d = await api('/leaderboard');
+    document.getElementById('lead').innerHTML = d.leaders.map(l=>
+      `<div class="lead"><span>#${l.pos} ${l.id.slice(0,4)}···</span><b>${l.score}/550</b></div>`).join('') || 'Belum ada skor — jadi yang pertama!';
+  }catch(e){ document.getElementById('lead').textContent='Login untuk lihat.' }
+}
+async function startTryout(){
+  try{
+    const s = await api('/tryout/start', {}, 'POST');
+    sessionStorage.setItem('tryout', JSON.stringify(s));
+    openTryout(s);
+  }catch(e){ alert(e.message) }
+}
+
+/* ── full in-page CAT tryout ─────────────────────────────────────── */
+const escT = s => String(s??'').replace(/[<>&"]/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+let T = null;   // {session, questions, sections, answers[], deadline, timer}
+
+function openTryout(s){
+  T = {session: s.session, questions: s.questions, sections: s.sections,
+       answers: new Array(s.questions.length).fill(null),
+       deadline: Date.now() + 100*60*1000, q: 0, timer: null};
+  const ov = document.getElementById('tryoutOverlay');
+  ov.style.display = 'flex';
+  document.getElementById('tTotal').textContent = s.questions.length;
+  document.getElementById('tSec').textContent = s.sections[0];
+  document.getElementById('tQnum').textContent = 1;
+  document.getElementById('tScore').style.display = 'none';
+  document.getElementById('tQuiz').style.display = 'block';
+  renderTQ();
+  T.timer = setInterval(tTick, 1000); tTick();
+}
+function tTick(){
+  const left = Math.max(0, T.deadline - Date.now());
+  const m = Math.floor(left/60000), s = Math.floor(left%60000/1000);
+  document.getElementById('tClock').textContent = m+':'+String(s).padStart(2,'0');
+  if(left <= 0) finishTryout();
+}
+function renderTQ(){
+  const i = T.q, q = T.questions[i];
+  document.getElementById('tSec').textContent = T.sections[i];
+  document.getElementById('tQnum').textContent = i+1;
+  document.getElementById('tStem').innerHTML = escT(q.stem)
+    + (q.figural ? `<br><img src="${API}/figural/${q.id}.png" style="max-width:100%;border-radius:12px;margin-top:8px" alt="Gambar soal">` : '');
+  const opts = document.getElementById('tOpts');
+  const letters = ['A','B','C','D','E'];
+  opts.innerHTML = q.options.map((t,oi)=>
+    `<button class="tOpt${T.answers[i]===oi?' picked':''}" onclick="pickT(${oi})">
+       <b>${letters[oi]}</b><span>${escT(t)}</span></button>`).join('');
+  document.getElementById('tPrev').disabled = i===0;
+  document.getElementById('tNext').textContent = i===T.questions.length-1 ? 'Selesai ✓' : 'Lanjut →';
+  const done = T.answers.filter(a=>a!==null).length;
+  document.getElementById('tProg').textContent = done+'/'+T.questions.length+' terjawab';
+}
+function pickT(oi){
+  const i = T.q;
+  if(T.answers[i]!==null && T.answers[i]!==oi) return;   // CAT: one shot per question
+  T.answers[i] = oi;
+  api('/tryout/answer', {session: T.session, qnum: i+1,
+      item_id: T.questions[i].id, chosen: oi}, 'POST').catch(()=>{});
+  renderTQ();
+}
+function tNav(d){
+  if(d===0) return finishTryout();
+  const ni = T.q + d;
+  if(ni < 0 || ni >= T.questions.length) return;
+  T.q = ni; renderTQ();
+}
+async function finishTryout(){
+  if(T.timer) clearInterval(T.timer);
+  const un = T.answers.filter(a=>a===null).length;
+  if(un > 0 && !confirm(un+' soal belum dijawab. Kumpulkan sekarang?')) {
+    T.timer = setInterval(tTick, 1000); return;
+  }
+  try{
+    const res = await api('/tryout/finish/'+T.session);
+    document.getElementById('tQuiz').style.display='none';
+    const box = document.getElementById('tScore');
+    box.style.display='block';
+    const total = res.total;
+    const pass = res.twk + res.tiu >= 325 && total >= 350;   // SKD lulus rule of thumb
+    box.innerHTML = `<b style="font-size:18px;color:var(--navy)">🏁 Hasil Tryout</b>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
+        <div class="stat" style="background:#F5F8FF;border-radius:12px;padding:10px"><b>${res.twk}</b><span>TWK</span></div>
+        <div class="stat" style="background:#F5F8FF;border-radius:12px;padding:10px"><b>${res.tiu}</b><span>TIU</span></div>
+        <div class="stat" style="background:#F5F8FF;border-radius:12px;padding:10px"><b>${res.tkp}</b><span>TKP</span></div>
+        <div class="stat" style="background:#FFF7DE;border-radius:12px;padding:10px"><b style="color:var(--gold)">${total}</b><span>TOTAL</span></div>
+      </div>
+      <p style="font-size:14px;font-weight:800;color:${pass?'var(--ok)':'var(--bad)'}">
+        ${pass?'🎉 Lolos ambang SKD!':'⚠️ Belum lolos ambang — gas latihan lagi!'}</p>
+      <p style="font-size:12px;color:var(--mut)">Skor tersimpan di dashboard & leaderboard.</p>
+      <button class="primary gold" onclick="closeTryout()">Tutup</button>`;
+    sessionStorage.removeItem('tryout');
+  }catch(e){ alert(e.message); closeTryout(); }
+}
+function closeTryout(){
+  if(T && T.timer) clearInterval(T.timer);
+  document.getElementById('tryoutOverlay').style.display='none';
+  T = null; boot();
+}
+
+/* auto-login on page load: check existing session (cookie or localStorage token) */
+boot();
+
+</script>
+</body>
+</html>
