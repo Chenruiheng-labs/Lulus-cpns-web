@@ -206,7 +206,7 @@ const MENU_ITEMS = [
   ['🎁', 'Klaim Trial Pro 3 Hari', 'TRIAL'],
   ['⭐', 'Upgrade — pilih paket', 'LINK:/upgrade'],
   ['🏦', 'Latihan SKB spesialisasi', 'LINK:/skb'],
-  ['🎁', 'Check-in, Referral & Affiliate', 'LINK:/bonus'],
+  ['🎁', 'Bonus — check-in, klaim & komisi', 'LINK:/bonus'],
   ['❓', 'FAQ', 'faqCard'],
   ['🔒', 'Kebijakan Privasi', 'LINK:/privacy'],
 ];
@@ -372,14 +372,6 @@ catch(e){ gLoad(); }
     <span class="cardTag">TRYOUT</span>
     <b>📝 Tryout simulasi CAT</b><p style="font-size:13px;color:var(--mut);margin:6px 0">110 soal · 100 menit · maks 550<br><b style="color:var(--gold)">1x GRATIS untuk semua!</b> · Pro: 2 sesi/hari</p>
     <button class="primary gold" onclick="startTryout()">Mulai Tryout</button>
-  </div>
-
-  <div class="card" id="claimCard">
-    <span class="cardTag">GRATIS</span>
-    <b>🎁 Akses Ultra 1 hari — klaim bulanan</b>
-    <p style="font-size:13px;color:var(--mut);margin:6px 0">Semua pengguna terdaftar bisa klaim <b>Ultra gratis 1 hari setiap bulan</b> — SKB 7 formasi + try-out SKB terbuka penuh selama 24 jam.</p>
-    <button class="primary gold" id="claimBtn" onclick="claimDay()">🎁 Klaim Sekarang</button>
-    <div id="claimMsg" style="font-size:13px;margin-top:6px"></div>
   </div>
 
   <div class="card" id="bankCard">
@@ -700,24 +692,6 @@ function closeTryout(){
   if(T && T.timer) clearInterval(T.timer);
   document.getElementById('tryoutOverlay').style.display='none';
   T = null; boot();
-}
-
-/* ── 🎁 Klaim Ultra 1 hari (bulanan) ── */
-async function claimDay(){
-  const b = document.getElementById('claimBtn'), m = document.getElementById('claimMsg');
-  try{
-    const d = await api('/claim/day', {}, 'POST');
-    m.innerHTML = `<span style="color:var(--ok);font-weight:800">${d.msg}</span>`;
-    b.textContent = '✅ Terklaim';
-    setTimeout(()=>boot(), 500);
-  }catch(e){
-    if(e.message === 'not logged in'){
-      m.innerHTML = '<a href="#login" style="font-weight:800">Login dulu untuk klaim →</a>';
-      const lg = document.getElementById('login');
-      if(lg) lg.scrollIntoView({behavior:'smooth'});
-    }
-    else m.innerHTML = `<span style="color:var(--mut)">${escT(e.message)}</span>`;
-  }
 }
 
 /* ── 📚 Bank Soal card (live counts, updated daily by the workers) ── */

@@ -348,6 +348,14 @@ catch(e){ gLoad(); }
 
   
 
+  <div class="card" id="dayCard" style="text-align:center">
+    <span class="cardTag">GRATIS</span>
+    <b>🎁 Akses Ultra 1 hari — klaim bulanan</b>
+    <p style="font-size:13px;color:var(--mut);margin:6px 0">Semua pengguna terdaftar bisa klaim <b>Ultra gratis 1 hari setiap bulan</b> — SKB 7 formasi + try-out SKB terbuka penuh selama 24 jam.</p>
+    <button class="primary gold" id="dayBtn" onclick="claimDay()">🎁 Klaim Sekarang</button>
+    <div id="dayMsg" style="font-size:13px;margin-top:6px"></div>
+  </div>
+
   <div class="card" id="checkinCard" style="text-align:center">
     <span class="cardTag">BONUS HARIAN</span>
     <b>📅 Check-in Harian</b>
@@ -708,6 +716,23 @@ async function loadCheckin(){
     if(b) b.disabled = true, b.style.opacity = .6;
   }
 }
+/* ── 🎁 Klaim Ultra 1 hari (bulanan) ── */
+async function claimDay(){
+  const b = document.getElementById('dayBtn'), m = document.getElementById('dayMsg');
+  try{
+    const d = await api('/claim/day', {}, 'POST');
+    m.innerHTML = `<span style="color:var(--ok);font-weight:800">${d.msg}</span>`;
+    b.textContent = '✅ Terklaim';
+  }catch(e){
+    if(e.message === 'not logged in'){
+      m.innerHTML = '<a href="#login" style="font-weight:800">Login dulu untuk klaim →</a>';
+      const lg = document.getElementById('login');
+      if(lg) lg.scrollIntoView({behavior:'smooth'});
+    }
+    else m.innerHTML = `<span style="color:var(--mut)">${escT(e.message)}</span>`;
+  }
+}
+
 async function webCheckin(){
   const b = document.getElementById('ciBtn'), el = document.getElementById('ciWeb');
   try{
