@@ -331,10 +331,12 @@ catch(e){ gLoad(); }
     <b>🏦 Latihan &amp; Try-out SKB</b>
     <p style="font-size:13px;color:var(--mut);margin:6px 0">7 bank formasi: Kehutanan · Statistik · TI · Akuntansi · Hukum · Manajemen · Kesehatan<br>Try-out SKB: 100 soal · 90 menit (format asli SKB CAT BKN)<br><b style="color:var(--gold)">Paket Ultra 70rb/bln</b> — semua orang bisa klaim 1× SKB tryout gratis!</p>
     <div style="display:flex;gap:8px;justify-content:center">
-      <button class="primary" style="flex:1;font-size:13px;padding:10px" onclick="botGo('skb')">🏦 Latihan SKB</button>
-      <button class="primary gold" style="flex:1;font-size:13px;padding:10px" onclick="botGo('skbto')">🏁 Try-out SKB</button>
+      <button class="primary" style="flex:1;font-size:13px;padding:10px" onclick="skbDrill()">🏦 Latihan SKB</button>
+      <button class="primary gold" style="flex:1;font-size:13px;padding:10px" onclick="startSkbTryout()">🏁 Try-out SKB</button>
     </div>
-    <p style="font-size:12px;color:var(--mut);margin:6px 0 0">Tombol membuka bot Telegram — SKB drill & try-out berjalan di bot.</p>
+    <select id="skbBranch" onchange="saveBranch()" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--border);font-size:14px"></select>
+    <div id="skbDrillBox" style="display:none;margin-top:10px"></div>
+    <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Latihan & try-out SKB berjalan langsung di sini — hasil tersambung ke bot.</p>
   </div>
 
   
@@ -568,7 +570,7 @@ let T = null;   // {session, questions, sections, answers[], deadline, timer}
 function openTryout(s){
   T = {session: s.session, questions: s.questions, sections: s.sections,
        answers: new Array(s.questions.length).fill(null),
-       deadline: Date.now() + 100*60*1000, q: 0, timer: null};
+       deadline: Date.now() + (s.minutes || 100)*60*1000, q: 0, timer: null};
   const ov = document.getElementById('tryoutOverlay');
   ov.style.display = 'flex';
   document.getElementById('tTotal').textContent = s.questions.length;
@@ -648,7 +650,72 @@ function closeTryout(){
   T = null; boot();
 }
 
+/* ── SKB in-page: branch picker, drill, tryout ───────────────────── */
+let skbBranchSel = localStorage.getItem('skbBranch') || '';
+async function loadSkbBranches(){
+  const sel = document.getElementById('skbBranch');
+  if(!sel) return;
+  try{
+    const d = await fetch(API + '/skb/branches').then(r=>r.json());
+    sel.innerHTML = d.branches.map(b =>
+      `<option value="${escT(b)}"${b===skbBranchSel?' selected':''}>${escT(b)}</option>`).join('');
+    skbBranchSel = sel.value || '';
+  }catch(e){ sel.innerHTML = '<option>—</option>'; }
+}
+function saveBranch(){
+  const sel = document.getElementById('skbBranch');
+  skbBranchSel = sel ? sel.value : '';
+  try{ localStorage.setItem('skbBranch', skbBranchSel); }catch(e){}
+}
+let SD = null;   // current SKB drill question
+async function skbDrill(){
+  const box = document.getElementById('skbDrillBox');
+  box.style.display = 'block';
+  box.innerHTML = '<p style="font-size:13px;color:var(--mut)">Memuat soal…</p>';
+  try{
+    SD = await api('/drill/next?branch=' + encodeURIComponent(skbBranchSel));
+    renderSkbDrill(null);
+  }catch(e){
+    SD = null;
+    box.innerHTML = `<p style="font-size:14px">${escT(e.message)}</p>
+      <a class="primary gold" href="/upgrade" style="display:inline-block;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:800">⭐ Lihat Paket</a>`;
+  }
+}
+function renderSkbDrill(res){
+  const box = document.getElementById('skbDrillBox');
+  const letters = ['A','B','C','D','E'];
+  box.innerHTML = `
+    <span class="cardTag">${escT(SD.section || 'SKB')} · ${escT(skbBranchSel)}</span>
+    <p style="font-size:15px;margin:8px 0">${escT(SD.stem)}</p>
+    ${SD.figural ? `<img src="${API}/figural/${SD.id}.png" style="max-width:100%;border-radius:12px" alt="Gambar soal">` : ''}
+    ${SD.options.map((t,oi)=>`
+      <button class="opt" id="skbOpt${oi}" onclick="skbPick(${oi})" style="width:100%;text-align:left;margin-top:6px">
+        <b>${letters[oi]}</b><span> ${escT(typeof t==='string'?t:t.text||'')}</span></button>`).join('')}
+    ${res ? `<div style="margin-top:8px;font-size:14px;font-weight:800;color:${res.correct?'var(--ok)':'var(--bad)'}">
+               ${res.correct?'✅ Benar!':'❌ Belum tepat'}</div>
+             <div style="font-size:13px;color:var(--mut);margin-top:4px">${escT(res.rationale||'')}</div>` : ''}
+    <button class="primary" style="margin-top:10px" onclick="skbDrill()">Soal berikutnya ▶️</button>`;
+}
+async function skbPick(oi){
+  if(!SD) return;
+  document.querySelectorAll('#skbDrillBox .opt').forEach(b=>b.disabled=true);
+  try{
+    const res = await api('/drill/answer', {item_id: SD.id, chosen: oi}, 'POST');
+    renderSkbDrill(res);
+  }catch(e){ alert(e.message); }
+}
+async function startSkbTryout(){
+  try{
+    const s = await api('/skb/tryout/start', {branch: skbBranchSel}, 'POST');
+    sessionStorage.setItem('tryout', JSON.stringify(s));
+    openTryout(s);
+  }catch(e){
+    alert(e.message + ' — buka ⭐ Upgrade untuk lihat paket.');
+  }
+}
+
 /* auto-login on page load: check existing session (cookie or localStorage token) */
+loadSkbBranches();
 boot();
 
 </script>
