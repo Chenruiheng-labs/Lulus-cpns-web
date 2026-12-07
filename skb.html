@@ -666,6 +666,8 @@ function saveBranch(){
   const sel = document.getElementById('skbBranch');
   skbBranchSel = sel ? sel.value : '';
   try{ localStorage.setItem('skbBranch', skbBranchSel); }catch(e){}
+  const box = document.getElementById('skbDrillBox');
+  if(box && getComputedStyle(box).display === 'block' && SD) skbDrill();   // reload drill with the new formation immediately
 }
 let SD = null;   // current SKB drill question
 async function skbDrill(){
