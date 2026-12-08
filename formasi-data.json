@@ -1,10 +1,29 @@
 {
   "updated": "2026-12-08",
-  "source": "Data slot & pendaftar per instansi — diperbarui berkala. Sumber: ringkasan pendaftaran CPNS 2026 (per 08-12-2026).",
+  "source": "Sumber: BKN/SSCASN — data pelamar & kuota katalog per 8 Desember 2026 (dirangkum AnalisaCPNS.com, dikonfirmasi detik.com & liputan6.com). Angka pelamar bersifat berkala, bukan real-time.",
   "instansi": [
-    {"type": "kementerian", "name": "Kementerian Kehutanan", "slot": 70000, "pendaftar": 146865, "jabatan": ["Polisi Kehutanan", "Manggala Agni"]},
-    {"type": "kementerian", "name": "Kementerian Kesehatan", "slot": 12612, "pendaftar": 20608, "jabatan": []},
-    {"type": "kementerian", "name": "Kementerian Imigrasi dan Pemasyarakatan", "slot": 10629, "pendaftar": 114674, "jabatan": []},
-    {"type": "lembaga", "name": "Badan Pusat Statistik (BPS)", "slot": 7285, "pendaftar": null, "jabatan": ["Korwas", "Ahli Statistik"]}
+    {"type": "kementerian", "name": "Kementerian Kehutanan", "slot": 70000, "pendaftar": 146865, "submit": 64802, "jabatan": ["Polisi Kehutanan", "Manggala Agni"]},
+    {"type": "kementerian", "name": "Kementerian Kesehatan", "slot": 12612, "pendaftar": 20608, "submit": 7843, "jabatan": ["Tenaga Kesehatan / Pelayanan Pemenuhan Gizi"]},
+    {"type": "kementerian", "name": "Kementerian Imigrasi dan Pemasyarakatan", "slot": 10629, "pendaftar": 114674, "submit": 48644, "jabatan": ["Pemeriksa Keimigrasian", "Pengaman Pemasyarakatan"]},
+    {"type": "kementerian", "name": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi", "slot": 10456, "pendaftar": 4698, "submit": 573, "jabatan": ["Dosen", "Tenanis Teknis Kependidikan Tinggi"]},
+    {"type": "kementerian", "name": "Kementerian Agama", "slot": 5840, "pendaftar": 15234, "submit": 6748, "jabatan": []},
+    {"type": "kementerian", "name": "Kementerian Pendidikan Dasar dan Menengah", "slot": 3187, "pendaftar": 37433, "submit": 9649, "jabatan": ["Guru", "Tenaga Kependidikan"]},
+    {"type": "kementerian", "name": "Kementerian Pertanian", "slot": 2364, "pendaftar": 47054, "submit": 20119, "jabatan": []},
+    {"type": "kementerian", "name": "Kementerian Kelautan dan Perikanan", "slot": 2132, "pendaftar": 25172, "submit": 11084, "jabatan": []},
+    {"type": "kementerian", "name": "Kementerian Keuangan", "slot": 1915, "pendaftar": 19279, "submit": 8350, "jabatan": ["Penerimaan dan Pengawasan Keuangan"]},
+    {"type": "kementerian", "name": "Kementerian Hukum", "slot": 1297, "pendaftar": 92694, "submit": 45923, "jabatan": ["Jabatan Hukum"]},
+    {"type": "kementerian", "name": "Kementerian Kependudukan dan Pembangunan Keluarga (BKKBN)", "slot": 1049, "pendaftar": 8549, "submit": 2745, "jabatan": []},
+    {"type": "kementerian", "name": "Kementerian Hak Asasi Manusia", "slot": 1000, "pendaftar": 73630, "submit": 36008, "jabatan": []},
+    {"type": "kementerian", "name": "Kementerian Koperasi", "slot": 986, "pendaftar": 34138, "submit": 16193, "jabatan": ["Pengawas Koperasi"]},
+    {"type": "kementerian", "name": "Kementerian Luar Negeri", "slot": 285, "pendaftar": 3033, "submit": 766, "jabatan": ["Diplomasi / Keamanan"]},
+    {"type": "lembaga", "name": "Badan Pusat Statistik (BPS)", "slot": 7285, "pendaftar": 59562, "submit": 24457, "jabatan": ["Korwas", "Ahli Statistik"]},
+    {"type": "lembaga", "name": "Mahkamah Agung", "slot": 4430, "pendaftar": 41532, "submit": 7781, "jabatan": []},
+    {"type": "lembaga", "name": "Badan Pengawasan Keuangan dan Pembangunan (BPKP)", "slot": 2007, "pendaftar": 41156, "submit": 18834, "jabatan": ["Audit Internal Pemerintah"]},
+    {"type": "lembaga", "name": "Kejaksaan Agung", "slot": 1660, "pendaftar": 4211, "submit": 736, "jabatan": []},
+    {"type": "lembaga", "name": "Badan Gizi Nasional (BGN)", "slot": 1618, "pendaftar": 33413, "submit": 11234, "jabatan": ["Pelayanan Pemenuhan Gizi"]},
+    {"type": "lembaga", "name": "Badan Pemeriksa Keuangan (BPK)", "slot": 952, "pendaftar": 31255, "submit": 11451, "jabatan": []},
+    {"type": "lembaga", "name": "Kepolisian Negara Republik Indonesia (Polri)", "slot": 750, "pendaftar": 10646, "submit": 2760, "jabatan": []},
+    {"type": "lembaga", "name": "Badan Intelijen Negara (BIN)", "slot": 300, "pendaftar": 3555, "submit": 399, "jabatan": []},
+    {"type": "lembaga", "name": "Badan Siber dan Sandi Negara (BSSN)", "slot": 200, "pendaftar": 18192, "submit": 2352, "jabatan": ["Tenaga Siber dan Sandi"]}
   ]
 }
