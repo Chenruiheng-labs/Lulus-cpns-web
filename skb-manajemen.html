@@ -57,8 +57,11 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 20px}
 <body>
 <header>
 <div class="logoRow">
+<button id="burger" onclick="toggleMenu()" aria-label="Menu" style="flex:0 0 40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer;position:relative;z-index:12">☰</button>
+<a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none" aria-label="Lulus CPNS — beranda">
 <svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#FFC93C"/><path d="M12 30V17l10-6 10 6v13h-6v-8h-8v8z" fill="#0B1F4B"/></svg>
 <h1><span class="lulus">Lulus</span> CPNS</h1>
+</a>
 </div>
 <div class="sub">Soal & Materi SKB Manajemen CPNS 2026 — Latihan 1.687 Soal Tervalidasi</div>
 </header>
@@ -95,5 +98,32 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 20px}
 </div>
 
 <footer><a href="/privacy" style="color:var(--mut)">Kebijakan Privasi</a> · Lulus CPNS · @Lulus_cpns_bot · KepmenPANRB 674/2026</footer>
+<div id="drawer" style="display:none;position:fixed;top:74px;left:16px;width:250px;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(11,31,75,.3);padding:8px;z-index:99"></div>
+<script>
+const MENU_ITEMS = [
+  ['\u26a1', 'Drill SKD', 'LINK:/#drillCard'],
+  ['\ud83d\udddd', 'Tryout CAT', 'LINK:/#tryoutCard'],
+  ['\u2b50', 'Upgrade', 'LINK:/upgrade'],
+  ['\ud83c\udfe6', 'Latihan SKB', 'LINK:/skb'],
+  ['\ud83c\udf81', 'Bonus & Check-in', 'LINK:/bonus'],
+  ['\ud83d\udcca', 'Analisis Formasi', 'LINK:/formasi'],
+  ['\ud83d\udd12', 'Kebijakan Privasi', 'LINK:/privacy'],
+];
+function toggleMenu(){
+  const d = document.getElementById('drawer');
+  d.style.display = d.style.display === 'block' ? 'none' : 'block';
+}
+document.addEventListener('click', function(e){
+  const d = document.getElementById('drawer');
+  if(!d || d.style.display !== 'block') return;
+  if(!d.contains(e.target) && e.target.id !== 'burger' && !e.target.closest('#burger'))
+    d.style.display = 'none';
+});
+(function buildMenu(){
+  const d = document.getElementById('drawer');
+  if(d) d.innerHTML = MENU_ITEMS.map(m =>
+    `<a href="${m[2].slice(5)}" style="display:block;padding:10px 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:10px">${m[0]} ${m[1]}</a>`).join('');
+})();
+</script>
 </body>
 </html>
