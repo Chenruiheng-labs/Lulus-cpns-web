@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-08",
+  "source": "Data slot & pendaftar per instansi — diperbarui berkala. Sumber: ringkasan pendaftaran CPNS 2026 (per 08-12-2026).",
+  "instansi": [
+    {"type": "kementerian", "name": "Kementerian Kehutanan", "slot": 70000, "pendaftar": 146865, "jabatan": ["Polisi Kehutanan", "Manggala Agni"]},
+    {"type": "kementerian", "name": "Kementerian Kesehatan", "slot": 12612, "pendaftar": 20608, "jabatan": []},
+    {"type": "kementerian", "name": "Kementerian Imigrasi dan Pemasyarakatan", "slot": 10629, "pendaftar": 114674, "jabatan": []},
+    {"type": "lembaga", "name": "Badan Pusat Statistik (BPS)", "slot": 7285, "pendaftar": null, "jabatan": ["Korwas", "Ahli Statistik"]}
+  ]
+}
