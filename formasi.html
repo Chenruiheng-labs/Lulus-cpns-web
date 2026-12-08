@@ -69,8 +69,11 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 20px}
 <body>
 <div class="fhero">
   <div class="brandRow">
-    <svg width="40" height="40" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#FFC93C"/><path d="M12 30V17l10-6 10 6v13h-6v-8h-8v8z" fill="#0B1F4B"/></svg>
-    <h1><span class="lulus">Formasi</span> CPNS</h1>
+    <button id="burger" onclick="toggleMenu()" aria-label="Menu" style="flex:0 0 40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer;position:relative;z-index:12">☰</button>
+    <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none" aria-label="Lulus CPNS — beranda">
+      <svg width="40" height="40" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#FFC93C"/><path d="M12 30V17l10-6 10 6v13h-6v-8h-8v8z" fill="#0B1F4B"/></svg>
+      <h1><span class="lulus">Formasi</span> CPNS</h1>
+    </a>
   </div>
   <p>Cari informasi formasi CPNS berdasarkan instansi dan jabatan yang tersedia. Cek jumlah formasi, kuota penerimaan, dan data seleksi CPNS dengan mudah.</p>
   <div class="searchWrap" style="margin-top:14px">
@@ -165,11 +168,42 @@ function downloadCsv(idx){
 
 fetch(API_DATA).then(r => r.json()).then(d => {
   DATA = d;
-  document.getElementById('metaNote').innerHTML = '📅 Data per <b>' + d.updated + '</b>. ' + (d.source || '') + ' Angka pendaftar bersifat berkala — bukan real-time SSCASN.';
+  document.getElementById('metaNote').innerHTML = '📅 Data per <b>' + d.updated + '</b>. ' + (d.source || '');
   render();
 }).catch(e => {
   document.getElementById('list').innerHTML = '<div class="empty">Gagal memuat data formasi — coba muat ulang 🙏</div>';
 });
+</script>
+<div id="drawer" style="display:none;position:fixed;top:74px;left:16px;width:250px;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(11,31,75,.3);padding:8px;z-index:99"></div>
+<script>
+const MENU_ITEMS = [
+  ['📊', 'Analisis Formasi', 'LINK:/formasi-cpns-2026'],
+  ['📅', 'Jadwal CPNS 2026', 'LINK:/jadwal-cpns-2026'],
+  ['🏦', 'Latihan SKB', 'LINK:/skb'],
+  ['⚡', 'Drill SKD', 'LINK:/#drillCard'],
+  ['📝', 'Tryout CAT', 'LINK:/#tryoutCard'],
+  ['🎁', 'Bonus & Check-in', 'LINK:/bonus'],
+  ['🔒', 'Kebijakan Privasi', 'LINK:/privacy'],
+];
+function toggleMenu(){
+  const d = document.getElementById('drawer');
+  d.style.display = d.style.display === 'block' ? 'none' : 'block';
+}
+document.addEventListener('click', function(e){
+  const d = document.getElementById('drawer');
+  if(!d || d.style.display !== 'block') return;
+  if(!d.contains(e.target) && e.target.id !== 'burger' && !e.target.closest('#burger'))
+    d.style.display = 'none';
+});
+function menuPick(item){
+  const d = document.getElementById('drawer'); if(d) d.style.display = 'none';
+  location.href = item[2].slice(5);
+}
+(function buildMenu(){
+  const d = document.getElementById('drawer');
+  d.innerHTML = MENU_ITEMS.map(m =>
+    `<a href="${m[2].slice(5)}" style="display:block;padding:10px 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:10px">${m[0]} ${m[1]}</a>`).join('');
+})();
 </script>
 </body>
 </html>
