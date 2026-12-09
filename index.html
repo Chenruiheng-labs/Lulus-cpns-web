@@ -674,7 +674,7 @@ async function finishTryout(){
     const box = document.getElementById('tScore');
     box.style.display='block';
     const total = res.total;
-    const pass = res.twk + res.tiu >= 325 && total >= 350;   // SKD lulus rule of thumb
+    const pass = res.twk >= 65 && res.tiu >= 80 && res.tkp >= 166;   // ambang tiap subtes
     box.innerHTML = `<b style="font-size:18px;color:var(--navy)">🏁 Hasil Tryout</b>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
         <div class="stat" style="background:#F5F8FF;border-radius:12px;padding:10px"><b>${res.twk}</b><span>TWK</span></div>
@@ -685,7 +685,10 @@ async function finishTryout(){
       <p style="font-size:14px;font-weight:800;color:${pass?'var(--ok)':'var(--bad)'}">
         ${pass?'🎉 Lolos ambang SKD!':'⚠️ Belum lolos ambang — gas latihan lagi!'}</p>
       <p style="font-size:12px;color:var(--mut)">Skor tersimpan di dashboard & leaderboard.</p>
-      <button class="primary gold" onclick="closeTryout()">Tutup</button>`;
+      <div style="display:flex;gap:8px">
+        <button class="primary gold" style="flex:1" onclick="showShareCard(${JSON.stringify(res).replace(/"/g,'&quot;')})">📤 Kartu Hasil</button>
+        <button class="primary" style="flex:1" onclick="closeTryout()">Tutup</button>
+      </div>`;
     sessionStorage.removeItem('tryout');
   }catch(e){ alert(e.message); closeTryout(); }
 }
@@ -693,6 +696,114 @@ function closeTryout(){
   if(T && T.timer) clearInterval(T.timer);
   document.getElementById('tryoutOverlay').style.display='none';
   T = null; boot();
+}
+
+/* ── 📤 Kartu Hasil — shareable 9:16 score card (canvas over branded template) ── */
+const SHARE = {bg:null};
+(function(){ const im = new Image(); im.src = '/assets/share-bg.jpg'; im.onload = () => SHARE.bg = im; })();
+
+function showShareCard(res){
+  let overlay = document.getElementById('shareOverlay');
+  if(!overlay){
+    overlay = document.createElement('div');
+    overlay.id = 'shareOverlay';
+    overlay.style.cssText = 'display:none;position:fixed;inset:0;z-index:300;background:rgba(11,31,75,.75);align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:16px;overflow:auto';
+    overlay.innerHTML = `<canvas id="shareCanvas" width="1080" height="1920" style="max-width:min(92vw,420px);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5)"></canvas>
+      <div style="display:flex;gap:8px">
+        <button class="primary gold" onclick="downloadShareCard()">⬇️ Simpan PNG</button>
+        <button class="primary" onclick="nativeShareCard()">📤 Bagikan</button>
+        <button class="primary" onclick="document.getElementById('shareOverlay').style.display='none'">✕</button>
+      </div>`;
+    document.body.appendChild(overlay);
+  }
+  SHARE.res = res;
+  overlay.style.display = 'flex';
+  drawShareCard(res);
+}
+
+function _roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+async function drawShareCard(res){
+  const cv = document.getElementById('shareCanvas'), ctx = cv.getContext('2d');
+  try{ await document.fonts.ready; }catch(e){}
+  const F = (w,s)=>`${w} ${s}px "Baloo 2","Plus Jakarta Sans",sans-serif`;
+  if(SHARE.bg) ctx.drawImage(SHARE.bg, 0, 0, 1080, 1920);
+  else { const g = ctx.createLinearGradient(0,0,0,1920); g.addColorStop(0,'#0B1F4B'); g.addColorStop(1,'#2F6BFF'); ctx.fillStyle=g; ctx.fillRect(0,0,1080,1920); }
+  const navy = '#0B1F4B', white = '#FFFFFF', gold = '#FFC93C', blue = '#2F6BFF', gray = '#E8EEF9';
+  const pass = res.twk >= 65 && res.tiu >= 80 && res.tkp >= 166;
+
+  /* speech bubble text */
+  ctx.fillStyle = navy; ctx.font = F(800,42); ctx.textAlign = 'center';
+  const msg = pass ? 'Gokil! Di atas' : 'Semangat! Gas',
+        msg2 = pass ? 'passing grade.' : 'latihan lagi!';
+  ctx.fillText(msg, 760, 335); ctx.fillText(msg2, 760, 395);
+
+  /* score block in the glow */
+  ctx.fillStyle = white; ctx.font = F(800,58); ctx.fillText('HASIL TRY OUT', 540, 762);
+  ctx.font = F(800,240);
+  ctx.save(); ctx.shadowColor = 'rgba(140,90,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 10;
+  ctx.strokeStyle = '#E0A800'; ctx.lineWidth = 14; ctx.strokeText(String(res.total), 540, 990);
+  ctx.restore();
+  ctx.fillStyle = gold; ctx.fillText(String(res.total), 540, 990);
+  ctx.fillStyle = white; ctx.font = F(600,46);
+  const tgl = new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  ctx.fillText('dari 550 · ' + tgl, 540, 1108);
+
+  /* card header row */
+  ctx.textAlign = 'left'; ctx.fillStyle = navy; ctx.font = F(800,52);
+  ctx.fillText('Simulasi Penuh', 165, 1345);
+  /* badge pill (over template's yellow pill) */
+  const badge = pass ? 'Di atas passing grade ✓' : 'Belum lolos ambang';
+  ctx.font = F(700,34);
+  const bw = ctx.measureText(badge).width + 56;
+  ctx.fillStyle = pass ? '#22C55E' : '#64748B';
+  _roundRect(ctx, 135, 1408, bw, 78, 39); ctx.fill();
+  ctx.fillStyle = white; ctx.fillText(badge, 163, 1462);
+  /* duration · soal count (right side of header row) */
+  const used = (typeof T!=='undefined' && T && T.deadline) ? Math.round((100*60*1000 - Math.max(0, T.deadline - Date.now()))/1000) : null;
+  const dur = used!==null ? `${String(Math.floor(used/3600)).padStart(2,'0')}:${String(Math.floor(used%3600/60)).padStart(2,'0')}:${String(used%60).padStart(2,'0')} · ` : '';
+  ctx.fillStyle = '#6B7280'; ctx.font = F(600,40);
+  ctx.textAlign = 'right';
+  ctx.fillText(dur + ((typeof T!=='undefined' && T && T.questions) ? T.questions.length : 110) + ' soal', 945, 1352);
+  ctx.textAlign = 'left';
+
+  /* three subtest bars (template tracks: x 135-945, y 1542/1641/1740) */
+  const subs = [['TWK', res.twk, 150, 65], ['TIU', res.tiu, 175, 80], ['TKP', res.tkp, 225, 166]];
+  const trackY = [1542, 1641, 1740], X0 = 135, W = 810, H = 26;
+  subs.forEach(([name, val, max, thr], i) => {
+    const y = trackY[i];
+    ctx.fillStyle = navy; ctx.font = F(800,42); ctx.fillText(name, 150, y - 26);
+    ctx.textAlign = 'right'; ctx.fillText(String(val), 930, y - 26); ctx.textAlign = 'left';
+    /* cover template bar, then track */
+    ctx.fillStyle = '#FFFFFF'; _roundRect(ctx, X0 - 14, y - 30, W + 28, H + 56, 20); ctx.fill();
+    ctx.fillStyle = gray; _roundRect(ctx, X0, y, W, H, 13); ctx.fill();
+    /* fill */
+    const frac = Math.min(1, val / max);
+    ctx.fillStyle = blue; if(frac > 0){ _roundRect(ctx, X0, y, Math.max(26, frac*W), H, 13); ctx.fill(); }
+    /* passing-grade tick */
+    const tx = X0 + (thr / max) * W;
+    ctx.fillStyle = gold; ctx.fillRect(tx - 5, y - 12, 10, H + 24);
+  });
+
+  /* footer */
+  ctx.textAlign = 'center';
+  ctx.fillStyle = gold; ctx.font = F(800,54); ctx.fillText('Skor kamu berapa?', 540, 1852);
+  ctx.fillStyle = white; ctx.font = F(600,42); ctx.fillText('luluscpns.biz.id', 540, 1912);
+}
+
+function downloadShareCard(){
+  const a = document.createElement('a');
+  a.download = 'kartu-hasil-luluscpns.png';
+  a.href = document.getElementById('shareCanvas').toDataURL('image/png');
+  a.click();
+}
+async function nativeShareCard(){
+  try{
+    const blob = await new Promise(r => document.getElementById('shareCanvas').toBlob(r, 'image/png'));
+    const file = new File([blob], 'kartu-hasil-luluscpns.png', {type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file], title:'Hasil Tryout — Lulus CPNS'});
+    else downloadShareCard();
+  }catch(e){ /* user cancelled */ }
 }
 
 /* ── 📚 Bank Soal card (live counts, updated daily by the workers) ── */
