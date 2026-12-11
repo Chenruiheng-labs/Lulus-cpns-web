@@ -50,9 +50,9 @@ async function loadStats(){
     const s=await api('/admin/stats');
     const cells=[['Users',s.users],['Pro aktif',s.pro_now],['Join hari ini',s.joined_today],
       ['Google users',s.google_users],['Jawaban',s.answers],['Jawaban hari ini',s.answers_today],
-      ['Tryout total',s.tryouts],['Tryout hari ini',s.tryouts_today],
-      ['Revenue (bukti asli)',fmt(s.revenue_approved)+' · '+s.payers+' pembayar'],['Pending bayar',s.pending_payments],
-      ['Affiliate approved',s.affiliates],['Referrals',s.referrals],['Bank soal',s.bank]];
+      ['Tryout total',s.tryouts],['Tryout hari ini',s.tryouts_today]];
+    if(s.owner)cells.push(['Revenue (bukti asli)',fmt(s.revenue_approved)+' · '+s.payers+' pembayar'],['Pending bayar',s.pending_payments]);
+    cells.push(['Affiliate approved',s.affiliates],['Referrals',s.referrals],['Bank soal',s.bank]);
     document.getElementById('stats').innerHTML=cells.map(c=>`<div class="stat"><b>${esc(c[1])}</b><span>${c[0]}</span></div>`).join('');
     document.getElementById('msg').textContent='✅ Admin OK';
   }catch(e){
@@ -68,7 +68,7 @@ async function loadPays(){
     box.innerHTML='<table><tr><th>ID</th><th>Chat ID</th><th>Bulan</th><th>Nominal</th><th>Waktu</th><th></th></tr>'+
       d.pending.map(p=>`<tr><td>${p.id}</td><td>${p.chat_id}</td><td>${p.months} bln · ${(p.tier||'pro').toUpperCase()}</td><td>${fmt(p.amount_idr)}</td><td>${esc(p.ts)}</td>
       <td><button class="ok" onclick="payAct('approve',${p.chat_id},${p.months},'${p.tier||'pro'}')">✓</button><button class="no" onclick="payAct('reject',${p.chat_id})">✗</button></td></tr>`).join('')+'</table>';
-  }catch(e){}
+  }catch(e){ document.getElementById('pays').innerHTML='<p style="font-size:13px;color:var(--mut)">Bagian pembayaran hanya untuk owner.</p>'; }
 }
 async function payAct(act,chat_id,months=1,tier='pro'){
   if(!confirm((act==='approve'?'Setujui ':'Tolak ')+'pembayaran user '+chat_id+'?'))return;
