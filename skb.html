@@ -64,6 +64,7 @@ nav.chips a:active{background:#EAF1FF}
 .stem{font-size:15px;line-height:1.55;white-space:pre-wrap}
 /* OPTIONS — quiz style like CAT mock */
 .opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#F5F8FF;border:2px solid #E1E9FF;border-radius:14px;padding:12px;margin:8px 0;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+.opt.picked{background:#E4EDFF;border-color:var(--blue)}
 .opt .letter{flex:0 0 26px;height:26px;border-radius:8px;background:#E1E9FF;color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 .opt:hover{border-color:var(--blue)}
 .opt.correct{border-color:var(--ok);background:#EAF9F0}.opt.correct .letter{background:var(--ok);color:#fff}
@@ -470,7 +471,10 @@ async function answer(id, chosen, btn){
   const res = await api('/drill/answer', {item_id:id, chosen}, 'POST');
   document.querySelectorAll('.opt').forEach((b,i)=>{
     b.onclick=null;
-    if(i===chosen && !res.correct) b.classList.add('wrong');
+    if(res.correct===null||res.correct===undefined){          // TKP: weighted, no right/wrong
+      if(i===chosen){ b.classList.add('picked'); if(res.weight) b.title='Bobot: '+res.weight; }
+    }
+    else if(i===chosen && !res.correct) b.classList.add('wrong');
     else if(res.correct && i===chosen) b.classList.add('correct');
   });
   const rat=document.getElementById('rat');
