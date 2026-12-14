@@ -458,6 +458,7 @@ async function boot(pre){
     if(has('q')) loadQ();
     if(has('lead')) loadLeaderboard();
     if(has('refLink')) loadReferral();
+    if(has('ciWeb')) loadCheckin();  // R3-M20: refresh check-in AFTER login (it used to stay in its signed-out state)
     if(has('affBody')) loadAffiliate();
     if(has('upgradeCard')){
       if(me.plan!=='free') document.getElementById('upgradeCard').style.display='none';
@@ -712,9 +713,9 @@ async function loadCheckin(){
     if(s.checked_today){ b.textContent = '✅ Sudah check-in hari ini'; b.disabled = true; b.style.opacity = .6; }
   }catch(e){
     el.innerHTML = '<a href="#login" style="font-weight:800">Login dulu untuk check-in →</a>';
+    if(b){ b.disabled = false; b.textContent = '🔥 Check-in hari ini'; b.style.opacity = 1; }  // R3-M20: never pre-disable while signed out
     const lg = document.getElementById('login');
     if(lg) lg.addEventListener('click', ()=>{}, {once:true});
-    if(b) b.disabled = true, b.style.opacity = .6;
   }
 }
 /* ── 🎁 Klaim Ultra 1 hari (bulanan) ── */

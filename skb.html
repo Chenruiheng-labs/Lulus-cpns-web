@@ -469,7 +469,7 @@ async function loadQ(){
 }
 async function answer(id, chosen, btn){
   const res = await api('/drill/answer', {item_id:id, chosen}, 'POST');
-  document.querySelectorAll('.opt').forEach((b,i)=>{
+  document.querySelectorAll('#opts .opt').forEach((b,i)=>{  // R3-M18: scope to the drill's own options
     b.onclick=null;
     if(res.correct===null||res.correct===undefined){          // TKP: weighted, no right/wrong
       if(i===chosen){ b.classList.add('picked'); if(res.weight) b.title='Bobot: '+res.weight; }
@@ -711,6 +711,11 @@ function saveBranch(){
 let SD = null;   // current SKB drill question
 async function skbDrill(){
   const box = document.getElementById('skbDrillBox');
+  if(!skbBranchSel){  // R3-M19: an empty branch asked /drill/next?branch= and got SKD — show Hukum under Statistik
+    box.style.display='block';
+    box.innerHTML = '<p style="font-size:13px;color:var(--mut)">Pilih formasi dulu di atas 🔼</p>';
+    return;
+  }
   box.style.display = 'block';
   box.innerHTML = '<p style="font-size:13px;color:var(--mut)">Memuat soal…</p>';
   try{
