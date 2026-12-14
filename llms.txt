@@ -10,10 +10,11 @@
 - Platform: web (luluscpns.biz.id) + bot Telegram @Lulus_cpns_bot, satu akun tersinkron.
 
 ## Paket Harga (QRIS)
-- Gratis: 10 soal latihan harian dengan pembahasan; 1 tryout SKD all-time.
-- Pro Rp 30.000/bulan: drill tanpa batas, 2x simulasi CAT per hari, SKB drill terbatas.
-- Ultra Rp 70.000/bulan: seluruh bank SKB 9 jurusan tanpa batas, 4x tryout.
-- Paket Lulus Rp 150.000/3 bulan: semua fitur Ultra, prioritas dukungan.
+- Gratis 10 soal SKD berbeda per hari di web dan Telegram. Kuota direset pukul 00.00 WIB. Tryout SKD pertama gratis 1× per akun. Sesi berikutnya bisa menggunakan kupon SKD dari check-in.
+- Pro Rp 30.000/bulan mencakup drill SKD tanpa batas dan tryout SKD 2×/hari.
+- Ultra Rp 70.000/bulan mencakup semua fitur Pro, drill SKB, dan tryout SKB 2×/hari.
+- Paket Lulus Rp 150.000/3 bulan mencakup semua fitur Ultra dengan tryout SKD 4×/hari dan SKB 4×/hari.
+- Kuota sesi baru di web dan Telegram direset pukul 00.00 WIB. Semua formasi SKB berbagi kuota SKB. Mengulang sesi lama tidak mengurangi kuota.
 
 ## Halaman Penting
 - Beranda & Simulasi: https://luluscpns.biz.id/

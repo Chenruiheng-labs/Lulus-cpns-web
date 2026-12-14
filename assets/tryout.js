@@ -130,18 +130,23 @@ function closeTryout() {
 }
 
 function skdResult(res) {
+  // The finish response gives TKP's maximum. The exam itself carries the
+  // actual section counts, including short sessions with missing sections.
+  const maxPoints = (name, fallback) => Array.isArray(T?.sections)
+    ? 5 * T.sections.filter(section => section === name).length : fallback;
   const sections = [
-    ['TWK', res.twk, 150, 65],
-    ['TIU', res.tiu, 175, 80],
-    ['TKP', res.tkp, Number(res.tkp_max) || 225, 166]
+    ['TWK', res.twk, maxPoints('TWK', 150), 65],
+    ['TIU', res.tiu, maxPoints('TIU', 175), 80],
+    ['TKP', res.tkp, maxPoints('TKP', Number(res.tkp_max ?? 225)), 166]
   ];
-  const pass = sections.every(([, points, , threshold]) => points >= threshold);
+  const short = sections.some(([, , max, threshold]) => max < threshold);
+  const pass = !short && sections.every(([, points, , threshold]) => points >= threshold);
   const maximum = sections.reduce((sum, [, , max]) => sum + max, 0);
-  return {sections, pass, maximum};
+  return {sections, pass, maximum, short};
 }
 
 function resultCount(res) {
-  const total = T?.questions?.length || (res.branch ? 100 : 110);
+  const total = T?.questions?.length ?? T?.sections?.length ?? (res.branch ? 100 : 110);
   const answered = Math.max(0, Math.min(total, Number(res.answered) || 0));
   return `${answered}/${total}`;
 }
@@ -153,13 +158,13 @@ function renderResult(box, res) {
     ? Object.entries(res.sections || {}).map(([k, v]) =>
         `<div class="stat"><span>${escT(k)}</span><b>${escT(v.ok)}/${escT(v.total)}</b></div>`).join('')
     : skd.sections.map(([k, value, max, threshold]) =>
-        `<div class="stat"><span>${k}</span><b>${escT(value)}/${max}</b><span>Ambang ${threshold}</span></div>`).join('');
+        `<div class="stat"><span>${k}</span><b>${escT(value)}/${max}</b>${max >= threshold ? `<span>Ambang ${threshold}</span>` : ''}</div>`).join('');
   const breakdown = sectionMarkup || '<p class="empty">Rincian skor belum tersedia. Coba buka hasilnya lagi nanti.</p>';
   const totalLabel = skb ? `${escT(res.score)} (${escT(res.pct)}%)` : `${escT(res.total)}/${skd.maximum}`;
   box.innerHTML = `<div class="celebrate"><h2>Hasil Tryout ${skb ? 'SKB — ' + escT(res.branch) : 'SKD'}</h2>
     <b>${totalLabel}</b></div>
     <div class="results${skb ? '' : ' skd'}">${breakdown}</div>
-    ${skb ? '' : `<p>${skd.pass ? 'Lolos ambang SKD!' : 'Belum lolos ambang — gas latihan lagi!'}</p>`}
+    ${skb ? '' : `<p>${skd.short ? 'Sesi singkat ini belum bisa dinilai dengan ambang SKD penuh.' : skd.pass ? 'Lolos ambang SKD!' : 'Belum lolos ambang — gas latihan lagi!'}</p>`}
     <p>Terjawab: <b>${resultCount(res)}</b> soal · skor tersimpan di dashboard${skb ? '' : ' &amp; leaderboard'}.</p>
     <div class="actions"><button class="primary" onclick="closeTryout()">Tutup</button></div>`;
   if (!skb && typeof showShareCard === 'function') {

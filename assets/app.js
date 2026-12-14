@@ -2,20 +2,27 @@ const API = 'https://api.luluscpns.biz.id/api';
 const byId = id => document.getElementById(id);
 const escT = s => String(s ?? '').replace(/[<>&"]/g, c => ({'<':'&lt;', '>':'&gt;', '&':'&amp;', '"':'&quot;'}[c]));
 
+// Keep the current login usable in this tab if private mode blocks storage.
+let sessionFallback = '';
 function sessTok() {
+  if (sessionFallback) return sessionFallback;
   try { return localStorage.getItem('sess') || ''; } catch { return ''; }
 }
 function saveSess(tok) {
-  try { localStorage.setItem('sess', tok); } catch { /* cookie login still works */ }
+  try { localStorage.setItem('sess', tok); sessionFallback = ''; }
+  catch { sessionFallback = tok; }
 }
-async function api(path, body, method = 'GET') {
+async function api(path, body, method = 'GET', responseType = 'json', onHeaders) {
   const headers = {};
-  if (sessTok()) headers['X-Session'] = sessTok();
+  const session = sessTok();
+  if (session) headers['X-Session'] = session;
   if (body && !(body instanceof FormData)) {
     headers['Content-Type'] = 'application/json';
     body = JSON.stringify(body);
   }
   const r = await fetch(API + path, {method, credentials: 'include', headers, body});
+  if (onHeaders) onHeaders(r.headers, r.ok);
+  if (r.ok && responseType === 'blob') return r.blob();
   const data = await r.json().catch(() => null);
   if (!r.ok || !data) {
     const detail = typeof data?.detail === 'string' ? data.detail : '';
@@ -44,6 +51,30 @@ async function api(path, body, method = 'GET') {
     throw e;
   }
   return data;
+}
+
+const imageRequests = new WeakMap();
+async function loadApiImage(img, path, status, message) {
+  const request = api(path, undefined, 'GET', 'blob');
+  imageRequests.set(img, request);
+  img.hidden = true;
+  clearNotice(status);
+  let url;
+  try {
+    const blob = await request;
+    if (!img.isConnected || imageRequests.get(img) !== request) return;
+    url = URL.createObjectURL(blob);
+    img.src = url;
+    await img.decode();
+    if (imageRequests.get(img) === request) img.hidden = false;
+  } catch (e) {
+    if (!img.isConnected || imageRequests.get(img) !== request) return;
+    showError(status, e.status === 401 ? e : new Error(message),
+      () => loadApiImage(img, path, status, message));
+  } finally {
+    if (url) URL.revokeObjectURL(url);
+    if (imageRequests.get(img) === request) imageRequests.delete(img);
+  }
 }
 
 function showError(box, error, retry) {
@@ -93,7 +124,9 @@ async function claimTrial() {
 }
 async function doLogout() {
   try { await api('/logout', {}, 'POST'); } catch {}
-  try { localStorage.removeItem('sess'); sessionStorage.removeItem('me'); } catch {}
+  sessionFallback = '';
+  try { localStorage.removeItem('sess'); } catch {}
+  try { sessionStorage.removeItem('me'); } catch {}
   location.reload();
 }
 function botGo(payload) {

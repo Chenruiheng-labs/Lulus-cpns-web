@@ -29,7 +29,7 @@
 <meta property="og:site_name" content="Lulus CPNS">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lulus CPNS 2026 — Simulasi CAT SKD & Latihan Soal TWK TIU TKP">
-<meta name="twitter:description" content="Latihan 8.600+ soal SKD CPNS 2026 sesuai KepmenPANRB 674/2026. Gratis 10 soal/hari + tryout CAT 110 soal 100 menit 1x gratis.">
+<meta name="twitter:description" content="Latihan 10.000+ soal SKD CPNS 2026 sesuai KepmenPANRB 674/2026. Gratis 10 soal/hari + tryout CAT 110 soal 100 menit 1x gratis.">
 <meta name="twitter:image" content="https://luluscpns.biz.id/og-image-v2.png">
 <link rel="alternate" hreflang="id" href="https://luluscpns.biz.id/">
 <link rel="stylesheet" href="/assets/brand.css">
@@ -68,7 +68,7 @@
       "inLanguage": "id-ID",
       "author": {"@id": "https://luluscpns.biz.id/#organization"},
       "featureList": [
-        "7.900+ bank soal SKD CPNS terkurasi (TWK, TIU, TKP)",
+        "10.000+ soal SKD CPNS terkurasi (TWK, TIU, TKP)",
         "Simulasi CAT 110 soal dalam 100 menit sesuai KepmenPANRB Nomor 674 Tahun 2026",
         "Latihan harian berjenjang (Easy, Medium, HOTS, Extra-HOTS) dengan pembahasan instan",
         "Sinkronisasi akun otomatis antara Web, Telegram Mini App, dan @Lulus_cpns_bot"
@@ -169,6 +169,7 @@
 <div id="app" hidden>
   <section class="card" id="drillCard">
     <div class="row"><h2>Drill cepat</h2><span id="quota" class="cardTag">DRILL</span></div>
+    <p id="drillRemaining" class="hint" role="status" hidden></p>
     <div id="q" class="stem" tabindex="-1" aria-live="polite"></div>
     <div id="opts" class="options"></div>
     <div id="rat" class="rationale" role="status"></div>
@@ -178,7 +179,7 @@
     <span class="cardTag">TRYOUT</span>
     <h2>Tryout simulasi CAT</h2>
     <p>110 soal · 100 menit · maks 550</p>
-    <p><strong>1x GRATIS untuk semua!</strong> · Pro: 2 sesi/hari</p>
+    <p><strong>Gratis 1× per akun.</strong> Setelah itu, gunakan kupon SKD dari check-in atau pilih Pro untuk 2 sesi/hari.</p>
     <button class="primary gold" onclick="startTryout()">Mulai Tryout</button>
     <div id="startMsg" class="notice" role="status"></div>
   </section>
@@ -239,15 +240,12 @@
 <script src="/assets/tryout.js"></script>
 <script>
 /* ── 📤 Kartu Hasil — shareable 9:16 score card (canvas over branded template) ── */
-const SHARE = {bg:null, bgReady:null};
-(function(){
+const SHARE = {drawId:0, bgReady:new Promise(resolve => {
   const im = new Image();
-  SHARE.bgReady = new Promise(resolve => {
-    im.onload = () => { SHARE.bg = im; resolve(true); };
-    im.onerror = () => resolve(false);
-  });
+  im.onload = () => resolve(im);
+  im.onerror = () => resolve(null);
   im.src = '/assets/share-bg.jpg';
-})();
+})};
 
 async function showShareCard(res){
   let overlay = document.getElementById('shareOverlay');
@@ -259,15 +257,15 @@ async function showShareCard(res){
     overlay.innerHTML = `<canvas id="shareCanvas" width="1080" height="1920" role="img"></canvas>
       <p id="shareMsg" role="status"></p>
       <div class="actions">
-        <button class="primary gold" onclick="downloadShareCard()">Simpan PNG</button>
-        <button class="primary" onclick="nativeShareCard()">Bagikan</button>
+        <button class="primary gold" data-export disabled onclick="downloadShareCard()">Simpan PNG</button>
+        <button class="primary" data-export disabled onclick="nativeShareCard()">Bagikan</button>
         <button class="primary" aria-label="Tutup kartu hasil" onclick="document.getElementById('shareOverlay').close()">×</button>
       </div>`;
     document.body.appendChild(overlay);
     overlay.addEventListener('click', e => { if(e.target === overlay) overlay.close(); });
   }
   const message = byId('shareMsg');
-  const buttons = overlay.querySelectorAll('button:not([aria-label])');
+  const buttons = overlay.querySelectorAll('[data-export]');
   buttons.forEach(button => button.disabled = true);
   message.textContent = 'Menyiapkan kartu hasil…';
   const canvas = byId('shareCanvas');
@@ -275,7 +273,7 @@ async function showShareCard(res){
   canvas.setAttribute('aria-label', `Skor SKD ${res.total}, TWK ${res.twk}, TIU ${res.tiu}, TKP ${res.tkp}. Terjawab ${resultCount(res)} soal.`);
   if (!overlay.open) overlay.showModal();
   try {
-    await drawShareCard(res);
+    if (!await drawShareCard(res)) return;
     canvas.hidden = false;
     buttons.forEach(button => button.disabled = false);
     message.textContent = '';
@@ -287,8 +285,11 @@ async function showShareCard(res){
 function _roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 
 async function drawShareCard(res){
+  const drawId = ++SHARE.drawId;
+  const [bg] = await Promise.all([SHARE.bgReady, document.fonts?.ready]);
+  // The dialog may have been closed and reopened for another result while loading.
+  if (drawId !== SHARE.drawId || !byId('shareOverlay').open) return false;
   const cv = document.getElementById('shareCanvas'), ctx = cv.getContext('2d');
-  await Promise.all([document.fonts?.ready, SHARE.bgReady]);
   const F = (w,s)=>`${w} ${s}px "Baloo 2","Plus Jakarta Sans",sans-serif`;
   const fit = (text, weight, start, min, max) => {
     let size = start;
@@ -299,13 +300,13 @@ async function drawShareCard(res){
     }
     return min;
   };
-  if(SHARE.bg) ctx.drawImage(SHARE.bg, 0, 0, 1080, 1920);
+  if(bg) ctx.drawImage(bg, 0, 0, 1080, 1920);
   else { const g = ctx.createLinearGradient(0,0,0,1920); g.addColorStop(0,'#0B1F4B'); g.addColorStop(1,'#2F6BFF'); ctx.fillStyle=g; ctx.fillRect(0,0,1080,1920); }
   const navy = '#0B1F4B', white = '#FFFFFF', gold = '#FFC93C', blue = '#2F6BFF', green = '#22C354', gray = '#E8EEF9';
-  const {pass, sections, maximum} = skdResult(res);
+  const {pass, sections, maximum, short} = skdResult(res);
 
   /* speech bubble text */
-  ctx.fillStyle = SHARE.bg ? navy : white; ctx.font = F(800,42); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = bg ? navy : white; ctx.font = F(800,42); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const msg = pass ? 'Gokil! Di atas' : 'Semangat! Gas',
         msg2 = pass ? 'passing grade.' : 'latihan lagi!';
   ctx.fillText(msg, 760, 322); ctx.fillText(msg2, 760, 382);
@@ -330,7 +331,7 @@ async function drawShareCard(res){
   ctx.fillStyle = white;
   _roundRect(ctx, 88.5, 1254, 909, 552, 45);
   ctx.fill();
-  const badge = pass ? 'Di atas passing grade' : 'Belum lolos ambang';
+  const badge = short ? 'Sesi singkat' : pass ? 'Di atas passing grade' : 'Belum lolos ambang';
   const badgeSize = fit(badge, 700, 34.5, 18, 450);
   ctx.font = F(700,badgeSize);
   const badgeWidth = ctx.measureText(badge).width;
@@ -350,7 +351,7 @@ async function drawShareCard(res){
     ctx.beginPath(); ctx.moveTo(cx,1340); ctx.lineTo(cx+8,1350); ctx.lineTo(cx+24,1326); ctx.stroke();
   }
   /* Title occupies the measured space to the left of the verdict pill. */
-  const titleX = 127.5, title = 'Simulasi Penuh';
+  const titleX = 127.5, title = short ? 'Latihan SKD' : 'Simulasi Penuh';
   const titleSize = fit(title,800,60,18,Math.max(60,bx1-bw-titleX-45));
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = navy; ctx.font = F(800,titleSize);
   ctx.fillText(title,titleX,hdrCy);
@@ -374,7 +375,7 @@ async function drawShareCard(res){
     ctx.fillStyle=navy;ctx.font=F(800,54);ctx.fillText(name,cx,1556.25);
     ctx.font=F(800,63);ctx.fillText(String(val),cx,1620);
     _roundRect(ctx,x0,barY,trackW,barH,10.5);ctx.fillStyle=gray;ctx.fill();
-    const frac = Math.max(0, Math.min(1, val / max));
+    const frac = max ? Math.max(0, Math.min(1, val / max)) : 0;
     ctx.fillStyle = blue; if(frac > 0){ _roundRect(ctx,x0,barY,Math.max(21,frac*trackW),barH,10.5);ctx.fill(); }
     if(max >= thr){
       const tx=x0+(thr/max)*trackW;
@@ -387,9 +388,11 @@ async function drawShareCard(res){
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = gold; ctx.font = F(800,48); ctx.fillText('Skor kamu berapa?', 540, 1845);
   ctx.fillStyle = white; ctx.font = F(700,36); ctx.fillText('luluscpns.biz.id', 540, 1895);
+  return true;
 }
 
 function downloadShareCard(){
+  if (byId('shareCanvas').hidden) return;
   try {
     const a = document.createElement('a');
     a.download = 'kartu-hasil-luluscpns.png';
@@ -400,6 +403,7 @@ function downloadShareCard(){
   }
 }
 async function nativeShareCard(){
+  if (byId('shareCanvas').hidden) return;
   if (!navigator.share || !navigator.canShare) return downloadShareCard();
   try{
     const blob = await new Promise(r => document.getElementById('shareCanvas').toBlob(r, 'image/png'));

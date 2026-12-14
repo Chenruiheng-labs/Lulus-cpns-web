@@ -12,16 +12,11 @@ function renderStem(box, question, label) {
   if (question.figural) {
     const img = document.createElement('img');
     img.alt = 'Gambar soal';
-    const src = `${API}/figural/${encodeURIComponent(question.id)}.png`;
     const status = document.createElement('span');
     status.setAttribute('role', 'status');
-    img.onerror = () => {
-      img.hidden = true;
-      showError(status, new Error('Gambar soal belum tampil. Cek koneksi lalu muat ulang gambarnya.'), () => { img.src = src; });
-    };
-    img.onload = () => { img.hidden = false; };
-    img.src = src;
     box.append(img, status);
+    loadApiImage(img, `/figural/${encodeURIComponent(question.id)}.png`, status,
+      'Gambar soal belum tampil. Cek koneksi lalu muat ulang gambarnya.');
   }
 }
 
@@ -82,6 +77,14 @@ function gLoad() {
   });
 }
 
+function showDrillQuota(headers, ok) {
+  const hint = byId('drillRemaining');
+  const left = headers.get('X-Drill-Remaining');
+  if (!hint || (!ok && left === null)) return;
+  hint.hidden = left === null;
+  hint.textContent = left === null ? '' : `Sisa hari ini ${left} soal SKD berbeda. Kuota direset pukul 00.00 WIB.`;
+}
+
 async function loadQ() {
   const stem = byId('q'), box = byId('opts');
   const next = !byId('nextBtn').hidden;
@@ -91,7 +94,7 @@ async function loadQ() {
   skeleton(stem);
   if (next) jumpTo('drillCard');
   try {
-    const q = await api('/drill/next');
+    const q = await api('/drill/next', undefined, 'GET', 'json', showDrillQuota);
     byId('quota').textContent = q.section || 'SOAL';
     renderStem(stem, q);
     renderOptions(box, q.options, (i, b) => answer(q.id, i, b));
@@ -107,7 +110,7 @@ async function answer(id, chosen, btn) {
   for (const b of box.children) b.disabled = true;
   btn.classList.add('picked');
   try {
-    const res = await api('/drill/answer', {item_id:id, chosen}, 'POST');
+    const res = await api('/drill/answer', {item_id:id, chosen}, 'POST', 'json', skb ? null : showDrillQuota);
     if (!btn.isConnected) return; // the user may already have switched banks
     btn.classList.remove('picked');
     if (skb) renderSkbDrill(res, chosen);
