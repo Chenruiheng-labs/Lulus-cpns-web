@@ -1,0 +1,12 @@
+.admin { max-width: 860px; }
+.admin h1 { margin: 6px 0 12px; }
+.admin .card > b { font: 800 19px var(--display); color: var(--navy); }
+.admin .grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); }
+.admin .grid .stat b { font-size: 19px; }
+.admin .scroller { max-height: 65vh; }
+.admin th { position: sticky; top: 0; }
+.admin tr:nth-child(odd) { background: var(--bg); }
+.admin button { margin: 2px 4px 5px; }
+.admin .no { border: 1px solid var(--action); background: white; }
+.admin .no:hover { color: var(--error); border-color: var(--bad); }
+#msg { font-size: 14px; margin: 8px 0 15px; font-weight: 700; color: var(--navy); }

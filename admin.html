@@ -6,33 +6,18 @@
 <title>Lulus CPNS</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<style>
-:root{--navy:#0B1F4B;--blue:#2F6BFF;--gold:#FFC93C;--bg:#F5F7FB;--ink:#12203A;--mut:#5E6B85;--ok:#22C55E;--bad:#FF5C5C}
-*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:var(--bg);color:var(--ink);max-width:680px;margin:0 auto;padding:16px}
-h1{font-size:20px;color:var(--navy);margin-bottom:10px}
-.card{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 3px 10px rgba(11,31,75,.08)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-.stat{background:#F5F8FF;border-radius:12px;padding:10px 12px}
-.stat b{display:block;font-size:20px;color:var(--blue)}
-.stat span{font-size:11px;color:var(--mut);font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{border-bottom:1px solid #E7EDFB;padding:6px 4px;text-align:left;word-break:break-all}
-th{color:var(--navy);font-size:11px;text-transform:uppercase}
-button{border:0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer;margin:2px}
-button.ok{background:var(--ok);color:#fff}
-button.no{background:var(--bad);color:#fff}
-button.rf{background:var(--blue);color:#fff}
-#msg{font-size:13px;color:var(--navy);margin-bottom:10px;font-weight:700}
-</style>
+<link rel="stylesheet" href="/assets/brand.css">
+<link rel="stylesheet" href="/assets/admin.css">
 </head>
-<body>
+<body class="admin">
+<main>
 <h1>🛡️ Admin Dashboard</h1>
-<div id="msg"></div>
+<div id="msg" role="status"></div>
 <div class="card"><b>📊 Statistik</b><div class="grid" id="stats" style="margin-top:8px"></div></div>
-<div class="card"><b>💳 Pembayaran pending</b><div id="pays"></div></div>
-<div class="card"><b>👥 User terbaru (100)</b><div id="users" style="overflow-x:auto"></div></div>
-<div class="card"><b>🏁 Tryout terbaru (30)</b><div id="tryouts" style="overflow-x:auto"></div></div>
+<div class="card"><b>💳 Pembayaran pending</b><div id="pays" class="scroller" role="region" tabindex="0" aria-label="Pembayaran pending"></div></div>
+<div class="card"><b>👥 User terbaru (100)</b><div id="users" class="scroller" role="region" tabindex="0" aria-label="User terbaru"></div></div>
+<div class="card"><b>🏁 Tryout terbaru (30)</b><div id="tryouts" class="scroller" role="region" tabindex="0" aria-label="Tryout terbaru"></div></div>
+</main>
 <script>
 const API='https://api.luluscpns.biz.id/api';
 function sessTok(){try{return localStorage.getItem('sess')||''}catch(e){return ''}}
@@ -40,11 +25,33 @@ async function api(p,body,method='GET'){
   const r=await fetch(API+p,{method,credentials:'include',
     headers:Object.assign(body?{'Content-Type':'application/json'}:{},sessTok()?{'X-Session':sessTok()}:{}),
     body:body?JSON.stringify(body):undefined});
-  if(!r.ok)throw new Error(r.status===404?'404':('error '+r.status));
-  return r.json();
+  const data=await r.json().catch(()=>null);
+  if(!r.ok||!data){
+    const error=new Error(data?.detail||'Belum bisa memuat data. Coba lagi, ya.');
+    error.status=r.status;
+    throw error;
+  }
+  return data;
 }
 const esc=s=>String(s??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 function fmt(n){return 'Rp '+(+n).toLocaleString('id-ID')}
+function adminFailure(box,error,retry,ownerOnly=false){
+  box.replaceChildren();
+  const p=document.createElement('p');
+  p.className='empty';
+  p.textContent=ownerOnly?'Rincian pembayaran hanya tersedia bagi owner. Statistik dan daftar user tetap dapat dibuka.':
+    error instanceof TypeError?'Koneksi terputus. Cek internet lalu coba lagi, ya.':
+    error.status===401||error.status===404?'Halaman admin tidak tersedia. Jika kamu admin, login dari beranda lalu coba lagi.':
+    error.status===429?'Tunggu sebentar, lalu muat ulang data.':
+    error.status===409?'Bukti sudah diproses. Muat ulang daftar pembayaran untuk melihat status terbaru.':
+    'Data belum bisa dibuka. Coba muat ulang, ya.';
+  box.append(p);
+  if(retry){
+    const b=document.createElement('button');b.className='quiet';b.textContent='Coba lagi';
+    b.onclick=retry;box.append(b);
+  }
+}
+function adminEmpty(box,text){box.innerHTML='<p class="empty">'+esc(text)+'</p>';}
 async function loadStats(){
   try{
     const s=await api('/admin/stats');
@@ -56,40 +63,41 @@ async function loadStats(){
     document.getElementById('stats').innerHTML=cells.map(c=>`<div class="stat"><b>${esc(c[1])}</b><span>${c[0]}</span></div>`).join('');
     document.getElementById('msg').textContent='✅ Admin OK';
   }catch(e){
-    document.getElementById('msg').textContent = e.message==='404' ? '404 — Not Found' : '⚠️ '+e.message+' — login dulu di beranda, lalu buka halaman ini lagi.';
-    if(e.message==='404'){ document.body.innerHTML='<h1>404 — Not Found</h1>'; }
+    adminFailure(document.getElementById('msg'),e,loadStats);
   }
 }
 async function loadPays(){
   try{
     const d=await api('/admin/payments');
     const box=document.getElementById('pays');
-    if(!d.pending.length){box.innerHTML='<p style="font-size:13px;color:var(--mut)">Tidak ada pending. ✅</p>';return;}
-    box.innerHTML='<table><tr><th>ID</th><th>Chat ID</th><th>Bulan</th><th>Nominal</th><th>Waktu</th><th></th></tr>'+
+    if(!d.pending.length){adminEmpty(box,'Tidak ada pembayaran menunggu. ✅');return;}
+    box.innerHTML='<table><tr><th>ID</th><th>Chat ID</th><th>Bulan</th><th>Nominal</th><th>Waktu</th><th>Tindakan</th></tr>'+
       d.pending.map(p=>`<tr><td>${p.id}</td><td>${esc(String(p.chat_id))}</td><td>${p.months} bln · ${(p.tier||'pro').toUpperCase()}</td><td>${fmt(p.amount_idr)}</td><td>${esc(p.ts)}</td>
-      <td><button class="ok" onclick="payAct('approve',${p.id},'${esc(String(p.chat_id))}',${p.months},'${p.tier||'pro'}')">✓</button><button class="no" onclick="payAct('reject',${p.id},'${esc(String(p.chat_id))}')">✗</button></td></tr>`).join('')+'</table>';
-  }catch(e){ document.getElementById('pays').innerHTML='<p style="font-size:13px;color:var(--mut)">Bagian pembayaran hanya untuk owner.</p>'; }
+      <td><button class="ok" aria-label="Setujui pembayaran ${p.id}" onclick="payAct('approve',${p.id},'${esc(String(p.chat_id))}',${p.months},'${p.tier||'pro'}')">Setujui</button><button class="no" aria-label="Tolak pembayaran ${p.id}" onclick="payAct('reject',${p.id},'${esc(String(p.chat_id))}')">Tolak</button></td></tr>`).join('')+'</table>';
+  }catch(e){ adminFailure(document.getElementById('pays'),e,loadPays,e.status===404); }
 }
 async function payAct(act,id,chatId,months=1,tier='pro'){
   if(!confirm((act==='approve'?'Setujui ':'Tolak ')+'pembayaran user '+chatId+'?'))return;
   // R3-H01: settle by the proof ROW ID — chat_id travels as a quoted string
   // (unquoted big IDs lose precision in JS and approve the wrong user)
   try{ await api('/admin/payments/'+act,{payment_id:id,chat_id:String(chatId),months,tier},'POST'); loadPays(); loadStats(); }
-  catch(e){ alert(e.message); }
+  catch(e){ adminFailure(document.getElementById('msg'),e,()=>{loadPays();loadStats();}); }
 }
 async function loadUsers(){
   try{
     const d=await api('/admin/users');
-    document.getElementById('users').innerHTML='<table><tr><th>Chat ID</th><th>Username</th><th>Plan</th><th>Expired</th><th>Join</th><th>🚫</th></tr>'+
-      d.users.map(u=>`<tr><td>${u.chat_id}</td><td>${esc(u.username)}</td><td><b style="color:${u.plan==='pro'?'var(--gold)':'var(--mut)'}">${u.plan}</b></td><td>${esc(u.plan_expires||'')}</td><td>${esc((u.joined||'').slice(0,16))}</td><td>${u.blocked?'🚫':''}</td></tr>`).join('')+'</table>';
-  }catch(e){}
+    if(!d.users.length){adminEmpty(document.getElementById('users'),'Belum ada akun yang bisa ditampilkan.');return;}
+    document.getElementById('users').innerHTML='<table><tr><th>Chat ID</th><th>Username</th><th>Plan</th><th>Expired</th><th>Join</th><th>Blokir</th></tr>'+
+      d.users.map(u=>`<tr><td>${u.chat_id}</td><td>${esc(u.username)}</td><td><b class="cardTag">${esc(u.plan)}</b></td><td>${esc(u.plan_expires||'')}</td><td>${esc((u.joined||'').slice(0,16))}</td><td>${u.blocked?'🚫':''}</td></tr>`).join('')+'</table>';
+  }catch(e){ adminFailure(document.getElementById('users'),e,loadUsers); }
 }
 async function loadTryouts(){
   try{
     const d=await api('/admin/tryouts');
+    if(!d.tryouts.length){adminEmpty(document.getElementById('tryouts'),'Belum ada try-out yang tercatat.');return;}
     document.getElementById('tryouts').innerHTML='<table><tr><th>ID</th><th>Chat ID</th><th>Status</th><th>Mulai</th></tr>'+
       d.tryouts.map(t=>`<tr><td>${t.id}</td><td>${t.chat_id}</td><td>${t.status}</td><td>${esc((t.started||'').slice(0,16))}</td></tr>`).join('')+'</table>';
-  }catch(e){}
+  }catch(e){ adminFailure(document.getElementById('tryouts'),e,loadTryouts); }
 }
 loadStats(); loadPays(); loadUsers(); loadTryouts();
 </script>
