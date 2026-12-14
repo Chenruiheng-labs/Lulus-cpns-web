@@ -413,8 +413,8 @@ catch(e){ gLoad(); }
     </div>
     <div style="display:flex;gap:8px;margin-top:12px">
       <button class="primary" style="flex:1" id="tPrev" onclick="tNav(-1)">← Kembali</button>
-      <button class="primary gold" style="flex:1" id="tNext" onclick="tNav(0)">Selesai ✓</button>
-      <button class="primary" style="flex:1" onclick="tNav(1)">Lanjut →</button>
+      <button class="primary gold" style="flex:1" id="tNext" onclick="tNav(0)">Kumpulkan 🏁</button>
+      <button class="primary" style="flex:1" id="tNextBtn" onclick="tNav(1)">Lanjut →</button>
     </div>
   </div>
   <div id="tScore" class="card" style="display:none;text-align:center"></div>
@@ -649,7 +649,9 @@ function renderTQ(){
     `<button class="tOpt${T.answers[i]===oi?' picked':''}" onclick="pickT(${oi})">
        <b>${letters[oi]}</b><span>${escT(t)}</span></button>`).join('');
   document.getElementById('tPrev').disabled = i===0;
-  document.getElementById('tNext').textContent = i===T.questions.length-1 ? 'Selesai ✓' : 'Lanjut →';
+  const last = i===T.questions.length-1;
+  document.getElementById('tNext').style.display = last ? '' : 'none';      // R3-H09: submit only on the last question
+  document.getElementById('tNextBtn').style.display = last ? 'none' : '';
   const done = T.answers.filter(a=>a!==null).length;
   document.getElementById('tProg').textContent = done+'/'+T.questions.length+' terjawab';
 }

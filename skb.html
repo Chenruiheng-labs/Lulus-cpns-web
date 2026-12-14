@@ -388,8 +388,8 @@ catch(e){ gLoad(); }
     </div>
     <div style="display:flex;gap:8px;margin-top:12px">
       <button class="primary" style="flex:1" id="tPrev" onclick="tNav(-1)">← Kembali</button>
-      <button class="primary gold" style="flex:1" id="tNext" onclick="tNav(0)">Selesai ✓</button>
-      <button class="primary" style="flex:1" onclick="tNav(1)">Lanjut →</button>
+      <button class="primary gold" style="flex:1" id="tNext" onclick="tNav(0)">Kumpulkan 🏁</button>
+      <button class="primary" style="flex:1" id="tNextBtn" onclick="tNav(1)">Lanjut →</button>
     </div>
   </div>
   <div id="tScore" class="card" style="display:none;text-align:center"></div>
@@ -624,7 +624,9 @@ function renderTQ(){
     `<button class="tOpt${T.answers[i]===oi?' picked':''}" onclick="pickT(${oi})">
        <b>${letters[oi]}</b><span>${escT(t)}</span></button>`).join('');
   document.getElementById('tPrev').disabled = i===0;
-  document.getElementById('tNext').textContent = i===T.questions.length-1 ? 'Selesai ✓' : 'Lanjut →';
+  const last = i===T.questions.length-1;
+  document.getElementById('tNext').style.display = last ? '' : 'none';      // R3-H09: submit only on the last question
+  document.getElementById('tNextBtn').style.display = last ? 'none' : '';
   const done = T.answers.filter(a=>a!==null).length;
   document.getElementById('tProg').textContent = done+'/'+T.questions.length+' terjawab';
 }
@@ -653,6 +655,18 @@ async function finishTryout(){
     document.getElementById('tQuiz').style.display='none';
     const box = document.getElementById('tScore');
     box.style.display='block';
+    if(res.branch){
+      // R3-H08: SKB result = per-section counts (API no longer returns twk/tiu/tkp)
+      const secs = Object.entries(res.sections||{}).map(([k,v])=>
+        `<div class="stat" style="background:#F5F8FF;border-radius:12px;padding:10px"><b>${v.ok}/${v.total}</b><span>${k}</span></div>`).join('');
+      box.innerHTML = `<b style="font-size:18px;color:var(--navy)">🏁 Hasil Tryout SKB — ${res.branch}</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">${secs}</div>
+        <p style="font-size:14px;font-weight:800;color:var(--navy)">🎯 Skor: ${res.score} (${res.pct}%)</p>
+        <p style="font-size:12px;color:var(--mut)">Skor tersimpan di dashboard.</p>
+        <button class="primary gold" onclick="closeTryout()">Tutup</button>`;
+      sessionStorage.removeItem('tryout');
+      return;
+    }
     const total = res.total;
     const pass = res.twk + res.tiu >= 325 && total >= 350;   // SKD lulus rule of thumb
     box.innerHTML = `<b style="font-size:18px;color:var(--navy)">🏁 Hasil Tryout</b>
