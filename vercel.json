@@ -35,6 +35,11 @@
       "source": "/googleb6c1a9c5a870192e.html",
       "destination": "/googleb6c1a9c5a870192e.html",
       "statusCode": 200
+    },
+    {
+      "source": "/me",
+      "destination": "/",
+      "statusCode": 301
     }
   ]
 }
