@@ -137,8 +137,10 @@ html:has(dialog[open]) { overflow: hidden; }
 #drawer nav > :last-child { color: var(--action); }
 .card, .fcard, .cta, .article main > article {
   padding: clamp(16px,4.5vw,22px); border: 1px solid var(--line); background: var(--panel);
-  box-shadow: var(--shadow); border-radius: var(--radius); margin-bottom: 16px;
+  box-shadow: var(--shadow); border-radius: var(--radius); margin-bottom: 16px; transition: transform 180ms ease;
 }
+.card:focus-visible, .card :focus-visible, .fcard:focus-visible, .fcard :focus-visible,
+.cta:focus-visible, .cta :focus-visible, .article main > article:focus-visible, .article main > article :focus-visible { outline-color: var(--blue); }
 .card p, .hint, .updated, .meta, .empty { font-size: 14px; color: var(--mut); margin: 6px 0; }
 .note, .empty { background: var(--cream); border-radius: var(--small-radius); padding: 14px; margin-bottom: 14px; }
 .stat { background: var(--ice); padding: 12px; border-radius: var(--small-radius); }
@@ -150,9 +152,30 @@ html:has(dialog[open]) { overflow: hidden; }
 footer { font-size: 12px; color: var(--mut); text-align: center; margin: 12px 0 24px; }
 footer a { display: inline-flex; min-height: 44px; align-items: center; }
 @media (hover:hover) {
+  .card:hover, .fcard:hover, .cta:hover, .article main > article:hover { transform: translateY(-3px); }
   .primary:not(:disabled):hover, .dl:hover { filter: brightness(.94); transform: translateY(-1px); }
   .chips a:hover, .filters button:hover { border-color: var(--blue); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .card:hover, .fcard:hover, .cta:hover, .article main > article:hover { transform: none !important; }
+}
+@media (min-width: 720px) {
+  body { max-width: 920px; }
+  .hero {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    column-gap: clamp(16px,3vw,28px); align-items: center;
+  }
+  .hero > .logoRow { grid-column: 1; grid-row: 1 / span 2; align-self: center; min-width: 0; }
+  .hero > .tagline { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .hero > .sub, .hero > .account { grid-column: 2; grid-row: 2; margin-top: 0; min-width: 0; }
+  .hero > .account { justify-content: flex-start; flex-wrap: wrap; }
+  .chips { flex-wrap: wrap; overflow-x: visible; }
+  footer:has(> span) {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; gap: 8px;
+  }
+  footer:has(> span) > span { min-width: 0; }
+}
+@media (min-width: 1080px) {
+  body { max-width: 1100px; }
 }

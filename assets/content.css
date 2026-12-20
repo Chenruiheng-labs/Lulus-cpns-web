@@ -34,3 +34,9 @@
 .jabatan { margin-top: 12px; }
 .meta, .cta { text-align: center; }
 .meta:not(:empty) { margin: 16px 0; }
+@media (min-width: 720px) {
+  .article main { max-width: 760px; margin-inline: auto; }
+}
+@media (min-width: 1080px) {
+  .article main { max-width: 800px; }
+}

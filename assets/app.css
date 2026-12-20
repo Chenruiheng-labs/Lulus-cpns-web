@@ -127,3 +127,31 @@ legend { color: var(--navy); font: 800 18px var(--display); margin-bottom: 6px; 
   .actions > button { padding-inline: 6px; font-size: 15px; }
   .branches label { gap: 5px; padding-inline: 6px; }
 }
+@media (min-width: 720px) {
+  #login { max-width: 560px; margin-inline: auto; }
+  #faqCard { max-width: 760px; margin-inline: auto; }
+  #payArea, #pendArea { max-width: 760px; margin-inline: auto; }
+  #app:has(#drillCard) {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px;
+    max-width: 1000px; margin-inline: auto;
+  }
+  #app:has(#drillCard) > section { min-width: 0; margin-bottom: 0; }
+  #app:has(#drillCard) > #bankCard { grid-column: 1 / -1; }
+  #planBtns {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px;
+  }
+  #planBtns > * { min-width: 0; }
+  #planBtns > h2, #planBtns > #upNote, #planBtns > .card:not(.plan) { grid-column: 1 / -1; }
+  #planBtns > .plan { margin: 0; }
+  #upgradeCard #planBtns > .plan[data-tier="max"] {
+    grid-column: 1 / -1; width: 100%; max-width: 560px; justify-self: center; text-align: center;
+  }
+  #planBtns > .plan[data-tier="max"] .row { justify-content: center; }
+}
+@media (min-width: 1080px) {
+  #planBtns { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; max-width: 1100px; margin-inline: auto; }
+  #upgradeCard #planBtns > .plan[data-tier="max"] {
+    grid-column: auto; max-width: none; justify-self: stretch; align-self: center; text-align: left;
+  }
+  #planBtns > .plan[data-tier="max"] .row { justify-content: space-between; }
+}
