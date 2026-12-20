@@ -10,7 +10,7 @@ function showPlans(me) {
   byId('payArea').hidden = true;
   const notes = {
     max:'Kamu sudah <b>Paket Lulus</b> — semua fitur terbuka!',
-    ultra:'Kamu sudah <b>Ultra</b> — naik ke Paket Lulus untuk tryout SKD 4×/hari dan SKB 4×/hari selama 3 bulan.',
+    ultra:'Kamu sudah <b>Ultra</b> — naik ke Paket Lulus untuk tryout SKD 10×/hari dan SKB 10×/hari selama 1 tahun.',
     pro:'Kamu sudah <b>Pro</b> — naik ke Ultra untuk SKB &amp; try-out SKB.'
   };
   byId('upNote').innerHTML = notes[me.plan] || '';
@@ -23,7 +23,7 @@ function pickPlan(months, tier) {
     return;
   }
   paymentDraft = {months, tier};
-  const labels = {max:'paket 3 bulan', ultra:'Ultra · 1 bln', pro:'Pro · 1 bln'};
+  const labels = {max:'paket 1 tahun', ultra:'Ultra · 1 bln', pro:'Pro · 1 bln'};
   const total = TIER_PRICE[tier] * months;
   byId('amount').textContent = `Rp ${total.toLocaleString('id-ID')} (${labels[tier]})`;
   byId('payArea').hidden = false;

@@ -65,7 +65,7 @@ questions/day; Pro Rp 30.000/month (QRIS manual approval).
   (Easy/Medium/HOTS/Extra-HOTS, 30/45/20/5 mix matching real exam prep)
 - Full CAT simulation: 110 questions (TWK 30, TIU 35, TKP 45), 100 minutes,
   max score 550, passing 65/80/166 — mirrors official KepmenPANRB 321/2024
-- Leaderboard, streaks, Pro unlimited drills, 2 tryouts/day, review mode
+- Leaderboard, streaks, Pro unlimited drills, 4 tryouts/day, review mode
 - Referral: 1 invited friend = 1 day Pro (self-claim). Affiliate: 10%
   commission, DANA/ShopeePay payout, min 1K followers, manual approval
 - Question bank: 7,900+ judged items and growing; figural/visual TIU questions
