@@ -112,7 +112,7 @@ async function loadLeaderboard() {
       box.innerHTML = '<p class="empty">Belum ada skor — jadi yang pertama! <a href="/#tryoutCard">Mulai Tryout</a></p>';
       return;
     }
-    const name = l => escT(String(l.id).slice(0,4)) + '···';
+    const name = l => escT(l.id);  // 12-20: server now sends masked ids (bot censor parity)
     const top = leaders.slice(0,3).map(l => `<div class="stat"><b>#${l.pos}</b>${name(l)}<br><span>${l.score}/550</span></div>`);
     const rest = leaders.slice(3).map(l => `<div class="lead"><span>#${l.pos} ${name(l)}</span><b>${l.score}/550</b></div>`);
     box.innerHTML = `<div class="podium">${top.join('')}</div>${rest.join('')}`;
