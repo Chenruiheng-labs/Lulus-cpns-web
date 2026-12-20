@@ -192,6 +192,12 @@
   <section class="card" id="drillCard">
     <div class="row"><h2>Drill cepat</h2><span id="quota" class="cardTag">DRILL</span></div>
     <p id="drillRemaining" class="hint" role="status" hidden></p>
+    <div id="drillSections" class="chips filters" role="tablist" aria-label="Bagian soal">
+      <button type="button" class="on" data-drill-section="" aria-pressed="true" onclick="setDrillSection('')">Semua</button>
+      <button type="button" data-drill-section="TWK" aria-pressed="false" onclick="setDrillSection('TWK')">TWK</button>
+      <button type="button" data-drill-section="TIU" aria-pressed="false" onclick="setDrillSection('TIU')">TIU</button>
+      <button type="button" data-drill-section="TKP" aria-pressed="false" onclick="setDrillSection('TKP')">TKP</button>
+    </div>
     <div id="q" class="stem" tabindex="-1" aria-live="polite"></div>
     <div id="opts" class="options"></div>
     <div id="rat" class="rationale" role="status"></div>

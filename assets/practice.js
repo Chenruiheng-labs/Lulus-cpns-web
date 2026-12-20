@@ -85,20 +85,52 @@ function showDrillQuota(headers, ok) {
   hint.textContent = left === null ? '' : `Sisa hari ini ${left} soal SKD berbeda. Kuota direset pukul 00.00 WIB.`;
 }
 
+const DRILL_SECTIONS = ['', 'TWK', 'TIU', 'TKP'];
+function getDrillSection() {
+  let section = '';
+  try { section = localStorage.getItem('drillSection') ?? ''; } catch {}
+  if (!DRILL_SECTIONS.includes(section)) {
+    section = '';
+  }
+  try { localStorage.setItem('drillSection', section); } catch {}
+  return section;
+}
+
+function renderDrillSections(section = getDrillSection()) {
+  document.querySelectorAll('#drillSections button').forEach(button => {
+    const active = button.dataset.drillSection === section;
+    button.classList.toggle('on', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function setDrillSection(section) {
+  const selected = DRILL_SECTIONS.includes(section) ? section : '';
+  try { localStorage.setItem('drillSection', selected); } catch {}
+  renderDrillSections(selected);
+  loadQ();
+}
+
 async function loadQ() {
   const stem = byId('q'), box = byId('opts');
   const next = !byId('nextBtn').hidden;
+  const section = getDrillSection();
+  renderDrillSections(section);
   byId('nextBtn').hidden = true;
   clearNotice(byId('rat'));
   box.replaceChildren();
   skeleton(stem);
   if (next) jumpTo('drillCard');
   try {
-    const q = await api('/drill/next', undefined, 'GET', 'json', showDrillQuota);
+    const path = section ? `/drill/next?section=${encodeURIComponent(section)}` : '/drill/next';
+    const q = await api(path, undefined, 'GET', 'json', showDrillQuota);
     byId('quota').textContent = q.section || 'SOAL';
     renderStem(stem, q);
     renderOptions(box, q.options, (i, b) => answer(q.id, i, b));
-  } catch (e) { showError(stem, e, loadQ); }
+  } catch (e) {
+    if (e.status === 404) showError(byId('rat'), e);
+    else showError(stem, e, loadQ);
+  }
   finally { stem.removeAttribute('aria-busy'); }
 }
 
