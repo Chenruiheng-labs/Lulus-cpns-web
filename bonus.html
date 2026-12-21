@@ -160,12 +160,20 @@
     <button class="primary" id="ciBtn" onclick="webCheckin()">Check-in Sekarang</button>
     <button class="quiet" onclick="botGo('checkin')">Buka di Bot juga</button>
   </section>
-  <section class="card" id="dayCard">
+  <section class="card" id="ultraCard">
+    <span id="dayCard" aria-hidden="true"></span>
     <span class="cardTag">GRATIS</span>
     <h2>Akses Ultra 1 hari — klaim bulanan</h2>
     <p>Semua pengguna terdaftar bisa klaim <b>Ultra gratis 1 hari setiap bulan</b> — SKB dan try-out SKB terbuka penuh selama 24 jam.</p>
     <button class="primary gold" id="dayBtn" onclick="claimDay()">Klaim Sekarang</button>
     <div id="dayMsg" class="notice" role="status"></div>
+  </section>
+  <section class="card" id="trialCard">
+    <span class="cardTag">GRATIS</span>
+    <h2>Trial PRO 3 hari — klaim gratis</h2>
+    <p>Semua fitur Pro terbuka gratis selama 3 hari.</p>
+    <button class="primary" id="trialBtn" onclick="claimTrialCard()">Klaim Sekarang</button>
+    <div id="trialMsg" class="notice" role="status"></div>
   </section>
   <section class="card" id="refCard">
     <span class="cardTag">REFERRAL</span>

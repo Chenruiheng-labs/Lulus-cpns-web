@@ -56,6 +56,54 @@ async function claimDay() {
     showError(msg, e);
   }
 }
+async function claimTrialCard() {
+  const button = byId('trialBtn'), msg = byId('trialMsg');
+  button.disabled = true;
+  let d;
+  try {
+    d = await api('/trial/claim', {}, 'POST');
+  } catch (e) {
+    button.disabled = false;
+    showError(msg, e);
+    return;
+  }
+
+  if (d.status === 'ok') {
+    try {
+      clearNotice(msg);
+      msg.textContent = `${d.msg} Berlaku 3 hari.`;
+      button.textContent = 'Terklaim';
+      const badge = byId('planBadge');
+      if (badge) badge.textContent = 'PRO';
+    } catch {}
+    try { await boot(); } catch {}
+  } else {
+    try {
+      clearNotice(msg);
+      msg.textContent = d.msg;
+      if (d.status === 'ispro') button.textContent = 'Sudah PRO';
+      else button.disabled = false;
+    } catch {}
+  }
+}
+function followBonusBookmark() {
+  const id = location.hash.slice(1);
+  const app = byId('app');
+  if (app && byId(id) && ['trialCard', 'ultraCard'].includes(id) && !app.hidden) jumpTo(id);
+}
+window.addEventListener('hashchange', followBonusBookmark);
+const bonusBookmarkApp = byId('app');
+if (bonusBookmarkApp) {
+  if (bonusBookmarkApp.hidden) {
+    const bonusBookmarkObserver = new MutationObserver(() => {
+      if (!bonusBookmarkApp.hidden) {
+        followBonusBookmark();
+        bonusBookmarkObserver.disconnect();
+      }
+    });
+    bonusBookmarkObserver.observe(bonusBookmarkApp, {attributes: true, attributeFilter: ['hidden']});
+  } else followBonusBookmark();
+}
 
 async function loadReferral() {
   try {
