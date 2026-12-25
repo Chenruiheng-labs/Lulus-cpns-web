@@ -40,6 +40,7 @@ function menuPick(item) {
 }
 
 function buildMenu() {
+  if (!drawer || !burger) return;
   const menu = drawer.querySelector('nav');
   menu.querySelectorAll('[data-destination]').forEach(el => el.remove());
   const entries = [
