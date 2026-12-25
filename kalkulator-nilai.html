@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Nilai SKD & SKB CPNS 2026 (Gabungan)</title>
+  <meta name="description" content="Hitung skor SKD (max 550), cek passing grade Umum, Cumlaude, dan Disabilitas/Papua, lalu simulasi nilai gabungan SKD+SKB (max 950 atau 1050) sesuai aturan 2026.">
+  <link rel="canonical" href="https://luluscpns.biz.id/kalkulator-nilai">
+  <meta property="og:title" content="Kalkulator Nilai SKD & SKB CPNS 2026 (Gabungan)">
+  <meta property="og:description" content="Hitung skor SKD (max 550), cek passing grade Umum, Cumlaude, dan Disabilitas/Papua, lalu simulasi nilai gabungan SKD+SKB (max 950 atau 1050) sesuai aturan 2026.">
+  <meta property="og:url" content="https://luluscpns.biz.id/kalkulator-nilai">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kalkulator Nilai SKD & SKB CPNS 2026 (Gabungan)">
+  <meta name="twitter:description" content="Hitung skor SKD (max 550), cek passing grade Umum, Cumlaude, dan Disabilitas/Papua, lalu simulasi nilai gabungan SKD+SKB (max 950 atau 1050) sesuai aturan 2026.">
+  <meta name="theme-color" content="#0B2A6B">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/brand.css">
+  <link rel="stylesheet" href="/assets/content.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Kalkulator Nilai SKD & SKB CPNS 2026 (Gabungan)",
+        "url": "https://luluscpns.biz.id/kalkulator-nilai",
+        "description": "Kalkulator online untuk menghitung skor SKD (max 550), status passing grade, dan total nilai gabungan SKD+SKB (max 950 atau 1050).",
+        "inLanguage": "id-ID"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Beranda",
+            "item": "https://luluscpns.biz.id/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Kalkulator Nilai",
+            "item": "https://luluscpns.biz.id/kalkulator-nilai"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header style="max-width:960px;margin:0 auto;padding:16px 16px 0">
+    <nav class="chips" style="flex-wrap:wrap">
+      <a href="/">Beranda</a><a href="/skb">SKB</a><a href="/latihan-soal-skd">Latihan SKD</a><a href="/formasi-cpns-2026">Formasi</a><a href="/kisi-kisi-skd-2026">Kisi-Kisi</a><a href="/passing-grade-cpns-2026">Passing Grade</a><a href="/kalkulator-nilai">Kalkulator</a><a href="/leaderboard">Leaderboard</a><a href="/gratis">Gratis</a><a href="/cek-pendaftar">Cek Pendaftar</a><a href="/analisis">Analisis</a><a href="/bonus">Bonus</a>
+    </nav>
+  </header>
+
+  <main style="max-width:960px;margin:0 auto;padding:16px">
+    <section style="margin:12px 0 20px">
+      <h1 style="margin:0 0 8px">Kalkulator Nilai SKD &amp; SKB CPNS 2026</h1>
+      <p style="margin:0">Simulasi skor SKD (max 550), cek ambang batas tiap jalur, dan hitung total nilai gabungan SKD + SKB.</p>
+    </section>
+
+    <section class="card" style="margin-bottom:16px">
+      <h2 style="margin:0 0 12px">1. Kalkulator SKD (110 Soal, Max 550)</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px">
+        <label style="display:block">
+          <span style="display:block;font-weight:600;margin-bottom:4px">Benar TWK (0–30)</span>
+          <input id="inTwk" type="number" min="0" max="30" step="1" value="20" inputmode="numeric" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c5cde0;border-radius:8px;font:inherit">
+        </label>
+        <label style="display:block">
+          <span style="display:block;font-weight:600;margin-bottom:4px">Benar TIU (0–35)</span>
+          <input id="inTiu" type="number" min="0" max="35" step="1" value="22" inputmode="numeric" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c5cde0;border-radius:8px;font:inherit">
+        </label>
+        <label style="display:block">
+          <span style="display:block;font-weight:600;margin-bottom:4px">Rata-rata TKP (1–5)</span>
+          <input id="inTkp" type="number" min="1" max="5" step="0.1" value="4.0" inputmode="decimal" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c5cde0;border-radius:8px;font:inherit">
+        </label>
+      </div>
+
+      <p id="skdErr" class="hint" style="color:#a4262c;display:none;margin:0 0 10px" role="alert"></p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px">
+        <div style="padding:10px;border:1px solid #e1e6f0;border-radius:8px">
+          <div class="hint" style="margin:0">TWK (max 150)</div>
+          <div id="outTwk" style="font-size:1.35rem;font-weight:700">100</div>
+        </div>
+        <div style="padding:10px;border:1px solid #e1e6f0;border-radius:8px">
+          <div class="hint" style="margin:0">TIU (max 175)</div>
+          <div id="outTiu" style="font-size:1.35rem;font-weight:700">110</div>
+        </div>
+        <div style="padding:10px;border:1px solid #e1e6f0;border-radius:8px">
+          <div class="hint" style="margin:0">TKP (max 225)</div>
+          <div id="outTkp" style="font-size:1.35rem;font-weight:700">180</div>
+        </div>
+        <div style="padding:10px;border:1px solid #0B2A6B;border-radius:8px">
+          <div class="hint" style="margin:0">Total SKD /550</div>
+          <div id="outSkdTotal" style="font-size:1.35rem;font-weight:700">390 / 550</div>
+        </div>
+      </div>
+
+      <h3 style="margin:12px 0 8px;font-size:1rem">Cek Passing Grade SKD</h3>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;min-width:340px">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:8px;border-bottom:2px solid #d5dbe7">Jalur / Kriteria</th>
+              <th style="text-align:left;padding:8px;border-bottom:2px solid #d5dbe7">Syarat Ambang</th>
+              <th style="text-align:right;padding:8px;border-bottom:2px solid #d5dbe7">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3">Umum — TWK</td>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3">TWK ≥ 65</td>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3;text-align:right"><span id="stUmumTwk" class="badge">Lolos</span></td>
+            </tr>
+            <tr>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3">Umum — TIU</td>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3">TIU ≥ 80</td>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3;text-align:right"><span id="stUmumTiu" class="badge">Lolos</span></td>
+            </tr>
+            <tr>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3">Umum — TKP</td>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3">TKP ≥ 166</td>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3;text-align:right"><span id="stUmumTkp" class="badge">Lolos</span></td>
+            </tr>
+            <tr>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3"><strong>Umum (Keseluruhan)</strong></td>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3">TWK 65, TIU 80, TKP 166 (kumulatif 311)</td>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3;text-align:right"><span id="stUmum" class="badge">Lolos</span></td>
+            </tr>
+            <tr>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3"><strong>Cumlaude / Diaspora</strong></td>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3">Kumulatif ≥ 311 &amp; TIU ≥ 85</td>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3;text-align:right"><span id="stCumlaude" class="badge">Lolos</span></td>
+            </tr>
+            <tr>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3"><strong>Disabilitas / Papua</strong></td>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3">Kumulatif ≥ 286 &amp; TIU ≥ 60</td>
+              <td style="padding:8px;border-bottom:1px solid #e7ebf3;text-align:right"><span id="stDisab" class="badge">Lolos</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint" style="margin:10px 0 0">Perhitungan: TWK = benar × 5, TIU = benar × 5, TKP = pembulatan dari rata-rata × 45. Setiap subtes dibulatkan lebih dulu sebelum dijumlahkan.</p>
+    </section>
+
+    <section class="card" style="margin-bottom:16px">
+      <h2 style="margin:0 0 12px">2. Nilai Gabungan SKD + SKB</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px">
+        <label style="display:block">
+          <span style="display:block;font-weight:600;margin-bottom:4px">Jenis SKB CAT</span>
+          <select id="inSkbType" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c5cde0;border-radius:8px;font:inherit">
+            <option value="500">Umum (100 soal — max 500)</option>
+            <option value="400">Perhitungan (80 soal — max 400)</option>
+          </select>
+        </label>
+        <label style="display:block">
+          <span id="lblSkb" style="display:block;font-weight:600;margin-bottom:4px">Nilai SKB mentah (0–500)</span>
+          <input id="inSkb" type="number" min="0" max="500" step="5" value="350" inputmode="numeric" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #c5cde0;border-radius:8px;font:inherit">
+        </label>
+      </div>
+
+      <p id="skbErr" class="hint" style="color:#a4262c;display:none;margin:0 0 10px" role="alert"></p>
+
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+        <strong>Total Nilai Gabungan (SKD + SKB)</strong>
+        <span id="outGabungan" style="font-size:1.35rem;font-weight:700">740 / 1050 (70,5%)</span>
+      </div>
+      <div style="width:100%;height:14px;background:#e5eaf3;border-radius:999px;overflow:hidden;margin-bottom:10px" aria-label="Persentase nilai gabungan">
+        <div id="barGabungan" style="height:100%;width:70.5%;background:#0B2A6B;border-radius:999px"></div>
+      </div>
+      <p class="hint" style="margin:0">Nilai gabungan menentukan peringkat; kelulusan tergantung kuota formasi jabatanmu.</p>
+    </section>
+
+    <div class="note" style="margin-bottom:16px">
+      <h2 style="margin:0 0 8px;font-size:1.05rem">Rumus Resmi KepmenPANRB 674/2026</h2>
+      <p style="margin:0 0 8px">SKD terdiri dari 110 soal (TWK 30, TIU 35, TKP 45) selama 100 menit dengan nilai maksimum 550. Pada TWK dan TIU, jawaban benar bernilai 5 serta salah atau kosong bernilai 0. Pada TKP, tiap opsi bernilai 1–5 dan kosong bernilai 0.</p>
+      <p style="margin:0 0 8px">SKB CAT terdiri dari 80 soal (jabatan dominan perhitungan, nilai max 400) atau 100 soal (nilai max 500) selama 90 menit, dengan setiap jawaban benar bernilai 5. Total nilai akhir (integrasi) adalah SKD (max 550) + SKB (max 400/500).</p>
+      <p style="margin:0">Perlu diingat, <strong>passing grade SKB tidak ada</strong> — kelulusan ditentukan dari peringkat nilai gabungan dalam kuota formasi jabatan. Lihat rincian lengkap ambang batas SKD di <a href="/passing-grade-cpns-2026">halaman Passing Grade CPNS 2026</a>.</p>
+    </div>
+
+    <section class="card" style="margin-bottom:16px">
+      <h2 style="margin:0 0 8px">Coba ukur skor aslimu</h2>
+      <p style="margin:0 0 12px">Kerjakan tryout SKD penuh (110 soal, 100 menit) atau latihan harian untuk melihat skor aktualmu.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn primary" href="/#tryoutCard">Mulai Tryout SKD</a>
+        <a class="btn quiet" href="/analisis">Lihat Analisis Topik Lemah</a>
+      </div>
+    </section>
+  </main>
+
+  <footer style="max-width:960px;margin:0 auto;padding:8px 16px 28px">
+    <p class="hint">LulusCPNS — latihan CPNS via Telegram <a href="https://t.me/Lulus_cpns_bot">@Lulus_cpns_bot</a> dan web. Halaman bukan situs resmi BKN.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var inTwk = document.getElementById('inTwk');
+      var inTiu = document.getElementById('inTiu');
+      var inTkp = document.getElementById('inTkp');
+      var inSkbType = document.getElementById('inSkbType');
+      var inSkb = document.getElementById('inSkb');
+      var lblSkb = document.getElementById('lblSkb');
+
+      var skdErr = document.getElementById('skdErr');
+      var skbErr = document.getElementById('skbErr');
+
+      var outTwk = document.getElementById('outTwk');
+      var outTiu = document.getElementById('outTiu');
+      var outTkp = document.getElementById('outTkp');
+      var outSkdTotal = document.getElementById('outSkdTotal');
+      var outGabungan = document.getElementById('outGabungan');
+      var barGabungan = document.getElementById('barGabungan');
+
+      var stUmumTwk = document.getElementById('stUmumTwk');
+      var stUmumTiu = document.getElementById('stUmumTiu');
+      var stUmumTkp = document.getElementById('stUmumTkp');
+      var stUmum = document.getElementById('stUmum');
+      var stCumlaude = document.getElementById('stCumlaude');
+      var stDisab = document.getElementById('stDisab');
+
+      function setBadge(el, ok) {
+        el.textContent = ok ? 'Lolos' : 'Belum';
+        if (ok) {
+          el.style.background = '#e6f4ea';
+          el.style.color = '#137333';
+        } else {
+          el.style.background = '#fce8e6';
+          el.style.color = '#a50e0e';
+        }
+      }
+
+      function setBadgeNeutral(el) {
+        el.textContent = '—';
+        el.style.background = '#eef1f6';
+        el.style.color = '#4a5568';
+      }
+
+      function parseStrict(raw) {
+        if (raw === null || raw === undefined) return NaN; raw = String(raw).trim(); if (raw === '') return NaN;
+        var v = Number(String(raw).replace(',', '.'));
+        return Number.isFinite(v) ? v : NaN;
+      }
+
+      function formatPct(pct) {
+        return pct.toFixed(1).replace('.', ',') + '%';
+      }
+
+      function update() {
+        var twkRaw = parseStrict(inTwk.value);
+        var tiuRaw = parseStrict(inTiu.value);
+        var tkpRaw = parseStrict(inTkp.value);
+
+        var skdErrors = [];
+        if (!Number.isFinite(twkRaw) || twkRaw < 0 || twkRaw > 30 || Math.floor(twkRaw) !== twkRaw) {
+          skdErrors.push('Benar TWK harus bilangan bulat 0–30.');
+        }
+        if (!Number.isFinite(tiuRaw) || tiuRaw < 0 || tiuRaw > 35 || Math.floor(tiuRaw) !== tiuRaw) {
+          skdErrors.push('Benar TIU harus bilangan bulat 0–35.');
+        }
+        if (!Number.isFinite(tkpRaw) || tkpRaw < 1 || tkpRaw > 5) {
+          skdErrors.push('Rata-rata TKP harus angka antara 1–5.');
+        }
+
+        var skdValid = skdErrors.length === 0;
+        var skdTotal = 0;
+
+        if (!skdValid) {
+          skdErr.textContent = skdErrors.join(' ');
+          skdErr.style.display = 'block';
+          outTwk.textContent = '—';
+          outTiu.textContent = '—';
+          outTkp.textContent = '—';
+          outSkdTotal.textContent = '— / 550';
+          setBadgeNeutral(stUmumTwk);
+          setBadgeNeutral(stUmumTiu);
+          setBadgeNeutral(stUmumTkp);
+          setBadgeNeutral(stUmum);
+          setBadgeNeutral(stCumlaude);
+          setBadgeNeutral(stDisab);
+        } else {
+          skdErr.style.display = 'none';
+          var twkScore = Math.round(twkRaw) * 5;
+          var tiuScore = Math.round(tiuRaw) * 5;
+          var tkpScore = Math.round(tkpRaw * 45);
+          skdTotal = twkScore + tiuScore + tkpScore;
+
+          outTwk.textContent = String(twkScore);
+          outTiu.textContent = String(tiuScore);
+          outTkp.textContent = String(tkpScore);
+          outSkdTotal.textContent = skdTotal + ' / 550';
+
+          var okUmumTwk = twkScore >= 65;
+          var okUmumTiu = tiuScore >= 80;
+          var okUmumTkp = tkpScore >= 166;
+          var okUmumAll = okUmumTwk && okUmumTiu && okUmumTkp && skdTotal >= 311;
+          var okCumlaude = skdTotal >= 311 && tiuScore >= 85;
+          var okDisab = skdTotal >= 286 && tiuScore >= 60;
+
+          setBadge(stUmumTwk, okUmumTwk);
+          setBadge(stUmumTiu, okUmumTiu);
+          setBadge(stUmumTkp, okUmumTkp);
+          setBadge(stUmum, okUmumAll);
+          setBadge(stCumlaude, okCumlaude);
+          setBadge(stDisab, okDisab);
+        }
+
+        var skbMax = Number(inSkbType.value) === 400 ? 400 : 500;
+        inSkb.max = String(skbMax);
+        lblSkb.textContent = 'Nilai SKB mentah (0–' + skbMax + ')';
+
+        var skbRaw = parseStrict(inSkb.value);
+        if (!Number.isFinite(skbRaw) || skbRaw < 0 || skbRaw > skbMax) {
+          skbErr.textContent = 'Nilai SKB harus antara 0 dan ' + skbMax + '.';
+          skbErr.style.display = 'block';
+          outGabungan.textContent = '— / ' + (550 + skbMax);
+          barGabungan.style.width = '0%';
+          return;
+        }
+        skbErr.style.display = 'none';
+
+        if (!skdValid) {
+          outGabungan.textContent = '— / ' + (550 + skbMax);
+          barGabungan.style.width = '0%';
+          return;
+        }
+
+        var skbScore = Math.round(skbRaw);
+        var maxTotal = 550 + skbMax;
+        var combined = skdTotal + skbScore;
+        var pct = maxTotal > 0 ? (combined / maxTotal) * 100 : 0;
+        var pctClamped = Math.max(0, Math.min(100, pct));
+
+        outGabungan.textContent = combined + ' / ' + maxTotal + ' (' + formatPct(pctClamped) + ')';
+        barGabungan.style.width = pctClamped.toFixed(1) + '%';
+      }
+
+      [inTwk, inTiu, inTkp, inSkb].forEach(function (el) {
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      });
+      inSkbType.addEventListener('change', function () {
+        var maxVal = Number(inSkbType.value) === 400 ? 400 : 500;
+        var cur = parseStrict(inSkb.value);
+        if (Number.isFinite(cur) && cur > maxVal) {
+          inSkb.value = String(maxVal);
+        }
+        update();
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

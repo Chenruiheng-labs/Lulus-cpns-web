@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard Tryout SKD CPNS 2026 — Peringkat Nasional</title>
+  <meta name="description" content="Pantau peringkat nasional tryout SKD CPNS 2026 di LulusCPNS. Skor terbaik dari 110 soal (max 550), alias anonim, dihitung ulang otomatis setiap sesi selesai.">
+  <link rel="canonical" href="https://luluscpns.biz.id/leaderboard">
+  <meta property="og:title" content="Leaderboard Tryout SKD CPNS 2026 — Peringkat Nasional">
+  <meta property="og:description" content="Pantau peringkat nasional tryout SKD CPNS 2026 di LulusCPNS. Skor terbaik dari 110 soal (max 550), alias anonim, dihitung ulang otomatis setiap sesi selesai.">
+  <meta property="og:url" content="https://luluscpns.biz.id/leaderboard">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Leaderboard Tryout SKD CPNS 2026 — Peringkat Nasional">
+  <meta name="twitter:description" content="Pantau peringkat nasional tryout SKD CPNS 2026 di LulusCPNS. Skor terbaik dari 110 soal (max 550), alias anonim, dihitung ulang otomatis setiap sesi selesai.">
+  <meta name="theme-color" content="#0B2A6B">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/brand.css">
+  <link rel="stylesheet" href="/assets/content.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Leaderboard Tryout SKD CPNS 2026 — Peringkat Nasional",
+        "url": "https://luluscpns.biz.id/leaderboard",
+        "description": "Skor terbaik pelajar LulusCPNS dari tryout SKD penuh (110 soal, 100 menit, max 550) dengan alias anonim.",
+        "inLanguage": "id-ID"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Beranda",
+            "item": "https://luluscpns.biz.id/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Leaderboard",
+            "item": "https://luluscpns.biz.id/leaderboard"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header style="max-width:960px;margin:0 auto;padding:16px 16px 0">
+    <nav class="chips" style="flex-wrap:wrap">
+      <a href="/">Beranda</a><a href="/skb">SKB</a><a href="/latihan-soal-skd">Latihan SKD</a><a href="/formasi-cpns-2026">Formasi</a><a href="/kisi-kisi-skd-2026">Kisi-Kisi</a><a href="/passing-grade-cpns-2026">Passing Grade</a><a href="/kalkulator-nilai">Kalkulator</a><a href="/leaderboard">Leaderboard</a><a href="/gratis">Gratis</a><a href="/cek-pendaftar">Cek Pendaftar</a><a href="/analisis">Analisis</a><a href="/bonus">Bonus</a>
+    </nav>
+  </header>
+
+  <main style="max-width:960px;margin:0 auto;padding:16px">
+    <section style="margin:12px 0 20px">
+      <h1 style="margin:0 0 8px">Leaderboard Tryout SKD</h1>
+      <p style="margin:0">Skor terbaik pelajar LulusCPNS, dinilai dengan aturan resmi SKD (max 550).</p>
+    </section>
+
+    <div class="note" style="margin-bottom:16px">
+      <strong>Cara perhitungan peringkat:</strong> Peringkat mengambil skor terbaik per pengguna dari tryout SKD penuh yang selesai (110 soal, 100 menit). Skor dihitung dari rumus resmi <strong>TWK×5 + TIU×5 + TKP bobot</strong> (TKP bernilai 1–5 per opsi, kosong 0; total max 550) dan dihitung ulang setiap sesi selesai. Semua peserta ditampilkan menggunakan alias anonim (<strong>ASN•XXXX</strong>) untuk menjaga privasi.
+    </div>
+
+    <section class="card" style="margin-bottom:16px">
+      <h2 style="margin:0 0 12px">Papan Skor Nasional</h2>
+      <div id="lbStatus" class="hint" role="status" aria-live="polite">Memuat…</div>
+      <div id="lbWrap" style="overflow-x:auto;display:none">
+        <table style="width:100%;border-collapse:collapse;min-width:420px">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:10px 8px;border-bottom:2px solid #d5dbe7">Peringkat</th>
+              <th style="text-align:left;padding:10px 8px;border-bottom:2px solid #d5dbe7">Pengguna (alias)</th>
+              <th style="text-align:right;padding:10px 8px;border-bottom:2px solid #d5dbe7">Skor /550</th>
+              <th style="text-align:right;padding:10px 8px;border-bottom:2px solid #d5dbe7">Tryout selesai</th>
+            </tr>
+          </thead>
+          <tbody id="lbBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:16px">
+      <h2 style="margin:0 0 8px">Masuk papan skor</h2>
+      <ol style="margin:0 0 16px;padding-left:20px">
+        <li style="margin-bottom:6px">Buka bot Telegram <strong>@Lulus_cpns_bot</strong>.</li>
+        <li style="margin-bottom:6px">Ketik perintah <code>/tryout</code> untuk memulai sesi SKD penuh.</li>
+        <li>Selesaikan 110 soal — skor otomatis masuk leaderboard.</li>
+      </ol>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn primary" href="https://t.me/Lulus_cpns_bot">Buka Bot Telegram</a>
+        <a class="btn quiet" href="/gratis">Lihat semua yang gratis</a>
+      </div>
+    </section>
+  </main>
+
+  <footer style="max-width:960px;margin:0 auto;padding:8px 16px 28px">
+    <p class="hint">LulusCPNS — latihan CPNS via Telegram <a href="https://t.me/Lulus_cpns_bot">@Lulus_cpns_bot</a> dan web. Halaman bukan situs resmi BKN.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var statusEl = document.getElementById('lbStatus');
+      var wrapEl = document.getElementById('lbWrap');
+      var bodyEl = document.getElementById('lbBody');
+      var EMPTY_HTML = 'Belum ada skor — jadilah yang pertama! Kerjakan tryout di <a href="/#tryoutCard">Beranda</a>.';
+
+      function showEmpty() {
+        wrapEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = EMPTY_HTML;
+      }
+
+      function showError() {
+        wrapEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.textContent = 'Papan skor sedang tidak tersedia — coba lagi sebentar.';
+      }
+
+      function extractRows(payload) {
+        if (Array.isArray(payload)) return payload;
+        if (!payload || typeof payload !== 'object') return [];
+        if (Array.isArray(payload.leaderboard)) return payload.leaderboard;
+        if (Array.isArray(payload.rows)) return payload.rows;
+        if (Array.isArray(payload.items)) return payload.items;
+        if (Array.isArray(payload.data)) return payload.data;
+        return [];
+      }
+
+      function renderRows(rows) {
+        if (rows.length < 3) {
+          showEmpty();
+          return;
+        }
+        bodyEl.textContent = '';
+        for (var i = 0; i < rows.length; i++) {
+          var row = rows[i] || {};
+          var tr = document.createElement('tr');
+
+          var tdRank = document.createElement('td');
+          tdRank.style.cssText = 'padding:10px 8px;border-bottom:1px solid #e7ebf3;font-weight:600';
+          var rankVal = row.rank !== undefined && row.rank !== null ? row.rank : (i + 1);
+          tdRank.textContent = '#' + String(rankVal);
+
+          var tdUser = document.createElement('td');
+          tdUser.style.cssText = 'padding:10px 8px;border-bottom:1px solid #e7ebf3';
+          var alias = row.alias || row.username || row.name || row.user || 'ASN•XXXX';
+          tdUser.textContent = String(alias);
+
+          var tdScore = document.createElement('td');
+          tdScore.style.cssText = 'padding:10px 8px;border-bottom:1px solid #e7ebf3;text-align:right;font-weight:700';
+          var scoreVal = row.score !== undefined ? row.score : (row.best_score !== undefined ? row.best_score : (row.nilai !== undefined ? row.nilai : 0));
+          var numScore = (scoreVal===null||scoreVal===undefined||scoreVal==="") ? NaN : Number(scoreVal);
+          tdScore.textContent = Number.isFinite(numScore) ? Math.round(numScore) + ' / 550' : '—';
+
+          var tdCount = document.createElement('td');
+          tdCount.style.cssText = 'padding:10px 8px;border-bottom:1px solid #e7ebf3;text-align:right';
+          var countVal = row.completed !== undefined ? row.completed : (row.tryout_count !== undefined ? row.tryout_count : (row.sessions !== undefined ? row.sessions : (row.count !== undefined ? row.count : 0)));
+          var numCount = (countVal===null||countVal===undefined||countVal==="") ? NaN : Number(countVal);
+          tdCount.textContent = Number.isFinite(numCount) ? String(Math.round(numCount)) : '—';
+
+          tr.appendChild(tdRank);
+          tr.appendChild(tdUser);
+          tr.appendChild(tdScore);
+          tr.appendChild(tdCount);
+          bodyEl.appendChild(tr);
+        }
+        statusEl.style.display = 'none';
+        wrapEl.style.display = 'block';
+      }
+
+      if (typeof fetch !== 'function') {
+        showError();
+        return;
+      }
+
+      fetch('/api/leaderboard', { headers: { Accept: 'application/json' } })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          var rows = extractRows(data);
+          renderRows(rows);
+        })
+        .catch(function () {
+          showError();
+        });
+    })();
+  </script>
+</body>
+</html>
