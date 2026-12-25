@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-25",
- "source": "Sumber: BKN/SSCASN (@bkngoinofficial) per 25 Desember 2026 pukul 10.30 WIB — dirangkum CNBC Indonesia & liputan6.com. Total: 3.572.881 pelamar / 3.120.245 submit. Angka bersifat berkala, bukan real-time.",
+ "source": "Sumber: BKN/SSCASN (@bkngoidofficial) per 25 Desember 2026 pukul 10.30 WIB — dirangkum CNBC Indonesia & liputan6.com. Total: 3.572.881 pelamar / 3.120.245 submit. Angka bersifat berkala, bukan real-time. Catatan: BKN/liputan6 menyebut total submit 3.120.245; jumlah per instansi (CNBC) berjumlah 3.120.545 — total halaman mengikuti jumlah per instansi.",
  "instansi": [
   {
    "type": "kementerian",
@@ -42,7 +42,7 @@
    "submit": 152365,
    "jabatan": [
     "Dosen",
-    "Tenanis Teknis Kependidikan Tinggi"
+    "Tenaga Teknis Kependidikan Tinggi"
    ]
   },
   {
@@ -220,7 +220,7 @@
  ],
  "totals": {
   "pelamar": 3572881,
-  "submit": 3120245,
+  "submit": 3120545,
   "as_of": "2026-12-25T10:30:00+07:00"
  }
 }
