@@ -3,6 +3,7 @@ const drawer = document.getElementById('drawer');
 const burger = document.getElementById('burger');
 
 function toggleMenu() {
+  if (!drawer || !burger) return;
   if (drawer.open) drawer.close();
   else {
     drawer.showModal();
@@ -71,9 +72,11 @@ function buildMenu() {
   }
 }
 
-drawer.addEventListener('close', () => burger.setAttribute('aria-expanded', 'false'));
-drawer.addEventListener('click', e => {
-  if (e.target === drawer && e.clientX < drawer.getBoundingClientRect().left) drawer.close();
-});
+if (drawer && burger) {
+  drawer.addEventListener('close', () => burger.setAttribute('aria-expanded', 'false'));
+  drawer.addEventListener('click', e => {
+    if (e.target === drawer && e.clientX < drawer.getBoundingClientRect().left) drawer.close();
+  });
+}
 buildMenu();
 window.addEventListener('hashchange', buildMenu);
