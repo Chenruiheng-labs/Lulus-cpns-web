@@ -60,15 +60,17 @@ async function drawShareCard(res){
     }
     return min;
   };
+  const tokens = getComputedStyle(cv);
+  const [navy, white, gold, blue, gray, muted, line] = ['navy','panel','gold','blue','ice','mut','line']
+    .map(name => tokens.getPropertyValue('--' + name).trim());
   if(bg) ctx.drawImage(bg, 0, 0, 1080, 1920);
-  else { const g = ctx.createLinearGradient(0,0,0,1920); g.addColorStop(0,'#0B1F4B'); g.addColorStop(1,'#2F6BFF'); ctx.fillStyle=g; ctx.fillRect(0,0,1080,1920); }
-  const navy = '#0B1F4B', white = '#FFFFFF', gold = '#FFC93C', blue = '#2F6BFF', green = '#22C354', gray = '#E8EEF9';
-  const {pass, sections, maximum, short} = skdResult(res);
+  else { const g = ctx.createLinearGradient(0,0,0,1920); g.addColorStop(0,navy); g.addColorStop(1,blue); ctx.fillStyle=g; ctx.fillRect(0,0,1080,1920); }
+  const {pass, sections, maximum, short, needed, pg} = skdResult(res);
 
   /* speech bubble text */
   ctx.fillStyle = bg ? navy : white; ctx.font = F(800,42); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const msg = pass ? 'Gokil! Di atas' : 'Semangat! Gas',
-        msg2 = pass ? 'passing grade.' : 'latihan lagi!';
+  const msg = pass ? 'Pertahankan' : 'Lanjutkan',
+        msg2 = pass ? 'progres Anda!' : 'latihan Anda!';
   ctx.fillText(msg, 760, 322); ctx.fillText(msg2, 760, 382);
 
   /* Center the visible glyphs in the glow, including on fallback fonts. */
@@ -91,14 +93,14 @@ async function drawShareCard(res){
   ctx.fillStyle = white;
   _roundRect(ctx, 88.5, 1254, 909, 552, 45);
   ctx.fill();
-  const badge = short ? 'Sesi singkat' : pass ? 'Di atas passing grade' : 'Belum lolos ambang';
+  const badge = short ? 'Sesi singkat' : pass ? (res.total > pg ? 'Di atas passing grade' : 'Tepat di passing grade') : `Tinggal ${needed} poin lagi`;
   const badgeSize = fit(badge, 700, 34.5, 18, 450);
   ctx.font = F(700,badgeSize);
   const badgeWidth = ctx.measureText(badge).width;
   const check = pass ? 25.5 : 0;
   const bw = badgeWidth + 54 + check;
   const bx1 = 958.5, hdrCy = 1338;
-  ctx.fillStyle = pass ? green : '#465975';
+  ctx.fillStyle = pass ? gold : blue;
   _roundRect(ctx, bx1 - bw, hdrCy - 39, bw, 78, 36); ctx.fill();
   ctx.fillStyle = pass ? navy : white;
   ctx.textAlign = 'center';
@@ -121,7 +123,7 @@ async function drawShareCard(res){
   const dur = usedMinutes!==null ? `${String(Math.floor(usedMinutes/60)).padStart(2,'0')}:${String(usedMinutes%60).padStart(2,'0')} · ` : '';
   const countLine = dur + resultCount(res) + ' soal terjawab';
   const countSize = fit(countLine,600,43.5,18,810);
-  ctx.fillStyle = '#465975';
+  ctx.fillStyle = muted;
   ctx.font = F(600,countSize);
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   ctx.fillText(countLine,127.5,1422);
@@ -141,12 +143,12 @@ async function drawShareCard(res){
       const tx=x0+(thr/max)*trackW;
       ctx.fillStyle=gold;ctx.fillRect(tx-5.25,barY-10.5,10.5,46.5);
     }
-    if(i<2){const dx=innerX0+colw*(i+1);ctx.beginPath();ctx.moveTo(dx,1515);ctx.lineTo(dx,1702.5);ctx.strokeStyle='#E2E8F0';ctx.lineWidth=3;ctx.stroke();}
+    if(i<2){const dx=innerX0+colw*(i+1);ctx.beginPath();ctx.moveTo(dx,1515);ctx.lineTo(dx,1702.5);ctx.strokeStyle=line;ctx.lineWidth=3;ctx.stroke();}
   });
 
   /* footer */
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = gold; ctx.font = F(800,48); ctx.fillText('Skor kamu berapa?', 540, 1845);
+  ctx.fillStyle = gold; ctx.font = F(800,48); ctx.fillText('Berapa skor Anda?', 540, 1845);
   ctx.fillStyle = white; ctx.font = F(700,36); ctx.fillText('luluscpns.biz.id', 540, 1895);
   return true;
 }

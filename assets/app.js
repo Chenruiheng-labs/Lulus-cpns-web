@@ -126,7 +126,10 @@ async function doLogout() {
   try { await api('/logout', {}, 'POST'); } catch {}
   sessionFallback = '';
   try { localStorage.removeItem('sess'); } catch {}
-  try { sessionStorage.removeItem('me'); } catch {}
+  try {
+    sessionStorage.removeItem('me');
+    sessionStorage.removeItem('skdResult');
+  } catch {}
   location.reload();
 }
 function botGo(payload) {
