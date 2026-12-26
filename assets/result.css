@@ -7,7 +7,7 @@ main.result-screen, main:has(> #analysis-content) { max-width: 520px; margin-inl
 .result-card { border: 1px solid var(--line); }
 
 .stat-trio { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; text-align: center; }
-.stat-trio .stat { display: grid; justify-items: center; gap: 5px; padding: 12px 4px; }
+.stat-trio .stat { display: grid; justify-items: center; gap: 5px; padding: 12px 4px; background: var(--ice); border-radius: var(--small-radius); }
 .stat-trio strong { font-size: clamp(14px,4vw,17px); font-variant-numeric: tabular-nums; }
 .stat-trio .stat span {
   align-self: end; padding: 4px 6px; border: 1px solid var(--blue); border-radius: var(--pill);
@@ -47,7 +47,7 @@ main.result-screen, main:has(> #analysis-content) { max-width: 520px; margin-inl
   background: var(--panel); border: 3px solid var(--navy);
 }
 .marker-track { position: relative; margin: 12px 0; height: 10px; background: var(--ice); border-radius: var(--pill); }
-.marker-fill { display: block; height: 100%; border-radius: inherit; background: var(--cta); }
+.marker-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ice), var(--blue)); }
 .marker-track i, .marker-previous { position: absolute; top: 50%; transform: translate(-50%,-50%); }
 .marker-track i { width: 2px; height: 100%; background: var(--border); }
 .marker-you {
@@ -97,5 +97,5 @@ main.result-screen, main:has(> #analysis-content) { max-width: 520px; margin-inl
   .next-action-bar { position: static; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .reco-card .primary, .next-action-bar .primary { transition: none; transform: none !important; }
+  .score-ring, .reco-card .primary, .next-action-bar .primary { transition: none; transform: none !important; }
 }

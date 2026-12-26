@@ -222,7 +222,7 @@
           }
 
           if (!response.ok) {
-            throw new Error("Gagal memuat analisis");
+            throw new Error("Analisis belum bisa dimuat");
           }
 
           return response.json();
