@@ -1,0 +1,101 @@
+main.result-screen, main:has(> #analysis-content) { max-width: 520px; margin-inline: auto; }
+#analysis-content { margin-top: 16px; }
+.result-card, .reco-card, .next-action-bar {
+  margin-bottom: 16px; padding: clamp(16px,4.5vw,22px); border-radius: var(--radius);
+  background: var(--panel); box-shadow: var(--shadow);
+}
+.result-card { border: 1px solid var(--line); }
+
+.stat-trio { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; text-align: center; }
+.stat-trio .stat { display: grid; justify-items: center; gap: 5px; padding: 12px 4px; }
+.stat-trio strong { font-size: clamp(14px,4vw,17px); font-variant-numeric: tabular-nums; }
+.stat-trio .stat span {
+  align-self: end; padding: 4px 6px; border: 1px solid var(--blue); border-radius: var(--pill);
+  color: var(--action); background: var(--ice); font-size: clamp(10px,2.8vw,12px); line-height: 1.3;
+}
+.stat-trio .stat .met {
+  position: relative; isolation: isolate; color: var(--navy); background: var(--panel); border-color: var(--ok);
+}
+.stat-trio .met::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--ok); opacity: .16;
+}
+
+.result-card figcaption { text-align: center; }
+.score-ring {
+  width: 160px; height: 160px; padding: 12px; margin: 20px auto 12px; border-radius: 50%;
+  /* A hard stop cuts the two solid brand colors at the score, without blending them. */
+  background: conic-gradient(var(--blue) calc(attr(data-score type(<number>)) * 1turn / 550), var(--ice) 0);
+}
+@supports not (width: attr(data-score px)) {
+  .score-ring[data-score="496"] { background: conic-gradient(var(--blue) calc(496turn / 550), var(--ice) 0); }
+}
+.score-ring > div {
+  height: 100%; border-radius: inherit; display: grid; place-content: center; text-align: center;
+  background: var(--panel); font-size: 12px; font-weight: 700; color: var(--mut);
+}
+.score-ring strong { font: 800 56px/.96 var(--display); color: var(--navy); }
+.score-gap, .milestone-chip {
+  display: block; width: fit-content; margin: 0 auto; text-align: center; padding: 5px 12px;
+  border-radius: var(--pill); border: 1px solid var(--gold); background: var(--cream);
+  color: var(--navy); font-size: clamp(12px,3.5vw,13px); font-weight: 800; text-wrap: balance;
+}
+
+.marker-scale { margin-top: 16px; font-variant-numeric: tabular-nums; }
+.marker-key { display: inline-flex; align-items: center; gap: 6px; color: var(--mut); font-size: 13px; font-weight: 700; }
+.marker-key::before, .marker-previous {
+  content: ''; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%;
+  background: var(--panel); border: 3px solid var(--navy);
+}
+.marker-track { position: relative; margin: 12px 0; height: 10px; background: var(--ice); border-radius: var(--pill); }
+.marker-fill { display: block; height: 100%; border-radius: inherit; background: var(--cta); }
+.marker-track i, .marker-previous { position: absolute; top: 50%; transform: translate(-50%,-50%); }
+.marker-track i { width: 2px; height: 100%; background: var(--border); }
+.marker-you {
+  position: absolute; bottom: calc(100% + 9px); transform: translateX(-70%); white-space: nowrap;
+  font-size: 13px; letter-spacing: normal; background: var(--gold); color: var(--navy);
+}
+.marker-you::after {
+  content: ''; position: absolute; top: 100%; left: 70%; transform: translateX(-50%);
+  height: 11px; width: 3px; background: var(--gold); border-radius: var(--pill);
+}
+/* The 391 and 420 ticks are close together. Space their labels independently. */
+.marker-ticks { display: grid; grid-template-columns: 1fr 1fr 1.4fr 1fr; text-align: center; font-size: 12px; color: var(--mut); }
+.marker-ticks b { display: block; font: 800 18px/1.2 var(--display); color: var(--navy); }
+
+.diag-bar-list { display: grid; gap: 16px; list-style: none; padding: 0; margin: 16px 0 0; }
+.diag-bar-list li {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 6px 8px;
+  font-size: 13px; line-height: 1.4;
+}
+.diag-bar-list strong { display: flex; align-items: center; gap: 6px; }
+.diag-bar-list .cardTag { flex: none; font-size: 11px; padding: 3px 7px; text-transform: uppercase; }
+.diag-bar-list .is-focus strong::after {
+  content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+}
+.diag-bar-list li > span { color: var(--navy); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.diag-bar-list .hint, .diag-bar { grid-column: 1 / -1; }
+.diag-bar { height: 8px; border-radius: var(--pill); background: var(--ice); }
+.diag-bar span { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
+.is-strong .diag-bar span, [data-section="TIU"] .diag-bar span { background: var(--ok); }
+[data-section="TKP"] .diag-bar span { background: var(--gold); }
+
+.reco-card { background: var(--cream); }
+.reco-card h3 { margin: 0; font: 800 19px/1.25 var(--display); color: var(--navy); }
+.reco-card .hint { margin: 4px 0; color: var(--mut); }
+.reco-card .primary { scroll-margin-bottom: 100px; }
+.card .reco-card, .diag-bar-list + .note { margin: 16px 0 0; }
+.next-action-bar {
+  position: sticky; bottom: 10px; z-index: 2; display: flex; gap: 8px; align-items: center;
+  justify-content: space-between; width: 100%; padding: 12px clamp(12px,3vw,20px); margin-top: 16px;
+  background: var(--cta); color: var(--panel); font: 800 clamp(15px,4.5vw,18px)/1.25 var(--display);
+  text-wrap: balance; box-shadow: var(--lift);
+}
+.next-action-bar .primary {
+  flex: none; width: auto; padding-inline: 12px; margin: 0; background: var(--panel); color: var(--action);
+}
+@media (max-height: 440px) {
+  .next-action-bar { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reco-card .primary, .next-action-bar .primary { transition: none; transform: none !important; }
+}

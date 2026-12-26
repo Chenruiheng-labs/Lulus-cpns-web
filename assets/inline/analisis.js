@@ -2,6 +2,18 @@
     (function () {
       const root = document.getElementById("analysis-content");
       const sections = ["TWK", "TIU", "TKP"];
+      const tiuSlugs = new Set([
+        "silogisme", "penalaran-induktif", "analitis", "berhitung", "deret-angka",
+        "deret-angka-tabel", "perbandingan-kuantitatif", "soal-cerita", "kecukupan-data",
+        "analogi-gambar", "serial-gambar", "penalaran-matriks"
+      ]);
+
+      function tiuUrl(topic) {
+        const slug = String(topic.topic_tag || "").trim().toLowerCase()
+          .replace(/[\s_-]+/g, "-").replace(/^tiu-/, "").replace(/^(verbal|numerik|figural)-/, "")
+          .replace(/^penalaran-analitis$/, "analitis").replace(/^deret-angka-bentuk-tabel$/, "deret-angka-tabel");
+        return tiuSlugs.has(slug) ? "/latihan-tiu-" + slug : "/latihan-tiu";
+      }
 
       function showLogin() {
         root.innerHTML = "";
@@ -26,15 +38,18 @@
       }
 
       function percentage(topic) {
-        const value = topic.section === "TKP"
-          ? topic.score_ratio
-          : topic.accuracy;
+        const weighted = String(topic.section).toUpperCase() === "TKP";
+        const value = weighted ? topic.score_ratio : topic.accuracy;
 
         if (typeof value !== "number" || !isFinite(value)) {
           return null;
         }
 
-        return Math.max(0, Math.min(100, value * 100));
+        // Accuracy is a percentage, TKP is a ratio. Counts also disambiguate 1% from 1/1.
+        const percent = !weighted && Number.isFinite(topic.correct) && topic.attempts > 0
+          ? 100 * topic.correct / topic.attempts
+          : value <= 1 ? value * 100 : value;
+        return Math.max(0, Math.min(100, percent));
       }
 
       function topicName(topic) {
@@ -45,63 +60,41 @@
           });
       }
 
-      function weakestTopic(topics) {
-        const qualifying = topics
-          .filter(function (topic) {
-            return Number(topic.attempts || 0) >= 5 && percentage(topic) !== null;
-          })
-          .sort(function (a, b) {
-            const scoreDifference = percentage(a) - percentage(b);
-            if (scoreDifference !== 0) {
-              return scoreDifference;
-            }
-
-            const attemptsDifference = Number(b.attempts || 0) - Number(a.attempts || 0);
-            if (attemptsDifference !== 0) {
-              return attemptsDifference;
-            }
-
-            return String(a.topic_tag || "").localeCompare(String(b.topic_tag || ""));
-          });
-
-        return qualifying.length ? qualifying[0] : null;
+      function compareTopics(a, b) {
+        return (percentage(a) ?? 101) - (percentage(b) ?? 101)
+          || Number(b.attempts || 0) - Number(a.attempts || 0)
+          || String(a.topic_tag || "").localeCompare(String(b.topic_tag || ""));
       }
 
-      function renderTopic(topic) {
-        const item = document.createElement("div");
-        item.style.marginTop = "1rem";
-
-        const heading = document.createElement("p");
-        heading.style.marginBottom = "0.35rem";
-
+      function renderTopic(section, topic, focused) {
+        const item = document.createElement("li");
+        if (focused) item.className = "is-focus";
+        const tag = document.createElement("span");
+        tag.className = "cardTag";
+        tag.textContent = section;
         const strong = document.createElement("strong");
-        strong.textContent = topicName(topic);
-        heading.appendChild(strong);
+        strong.append(tag, " " + topicName(topic));
 
         const attempts = Number(topic.attempts || 0);
         const score = percentage(topic);
+        const value = document.createElement("span");
+        item.append(strong, value);
 
-        heading.appendChild(document.createTextNode(
-          " · " + (score === null ? "—" : Math.round(score) + "%") +
-          " · " + attempts + " soal"
-        ));
-        item.appendChild(heading);
-
-        const barBackground = document.createElement("div");
-        barBackground.setAttribute("aria-hidden", "true");
-        barBackground.style.width = "100%";
-        barBackground.style.height = "8px";
-        barBackground.style.overflow = "hidden";
-        barBackground.style.borderRadius = "999px";
-        barBackground.style.background = "var(--surface-muted, #e8edf3)";
-
-        const bar = document.createElement("div");
-        bar.style.width = (score === null ? 0 : score) + "%";
-        bar.style.height = "100%";
-        bar.style.borderRadius = "999px";
-        bar.style.background = "var(--primary, #2563eb)";
-        barBackground.appendChild(bar);
-        item.appendChild(barBackground);
+        if (score === null) {
+          value.textContent = "— · " + attempts + " soal";
+        } else {
+          const total = section === "TKP" ? 5 * attempts : attempts;
+          value.textContent = Math.round(score * total / 100) + "/" + total + " · " + Math.round(score) + "%";
+          if (section === "TKP") value.title = "Poin dari " + attempts + " soal";
+          if (score >= 80) item.classList.add("is-strong");
+          const track = document.createElement("div");
+          track.className = "diag-bar";
+          track.setAttribute("aria-hidden", "true");
+          const bar = document.createElement("span");
+          bar.style.width = score + "%";
+          track.appendChild(bar);
+          item.appendChild(track);
+        }
 
         if (attempts < 5) {
           const insufficient = document.createElement("p");
@@ -111,6 +104,23 @@
         }
 
         return item;
+      }
+
+      function renderRecommendation(topic) {
+        const recommendation = document.createElement("div");
+        recommendation.className = "reco-card";
+        const heading = document.createElement("h3");
+        heading.textContent = "Fokus berikutnya: " + topicName(topic);
+        const reason = document.createElement("p");
+        reason.className = "hint";
+        reason.textContent = "Skormu " + Math.round(percentage(topic)) + "% dari " + topic.attempts + " soal.";
+        const link = document.createElement("a");
+        link.className = "primary";
+        link.href = tiuUrl(topic);
+        link.textContent = "Latihan TIU";
+        link.setAttribute("aria-label", "Latihan TIU: " + topicName(topic));
+        recommendation.append(heading, reason, link);
+        return recommendation;
       }
 
       function renderSection(section, topics) {
@@ -134,20 +144,24 @@
 
           const averageText = document.createElement("p");
           averageText.className = "hint";
-          averageText.textContent = "Rata-rata " + Math.round(average) + "%";
+          averageText.textContent = "Rata-rata " + Math.round(average) + "% · " + (section === "TKP" ? "poin" : "jawaban benar");
           card.appendChild(averageText);
         }
 
-        topics
-          .slice()
-          .sort(function (a, b) {
-            return String(a.topic_tag || "").localeCompare(String(b.topic_tag || ""));
-          })
-          .forEach(function (topic) {
-            card.appendChild(renderTopic(topic));
+        const sorted = topics.slice().sort(compareTopics);
+        const qualifying = sorted.filter(function (topic) {
+          return Number(topic.attempts || 0) >= 5 && percentage(topic) !== null;
+        });
+        const weakest = qualifying[0];
+        if (sorted.length) {
+          const list = document.createElement("ol");
+          list.className = "diag-bar-list";
+          sorted.forEach(function (topic) {
+            list.appendChild(renderTopic(section, topic, topic === weakest));
           });
+          card.appendChild(list);
+        }
 
-        const weakest = weakestTopic(topics);
         if (!weakest) {
           const empty = document.createElement("p");
           empty.className = "note";
@@ -160,6 +174,10 @@
           strong.className = "note";
           strong.textContent = "Belum ada titik lemah yang jelas — pertahankan!";
           card.appendChild(strong);
+        } else if (section === "TIU") {
+          qualifying.slice(0, 2).forEach(function (topic) {
+            if (percentage(topic) < 80) card.appendChild(renderRecommendation(topic));
+          });
         } else {
           const cta = document.createElement("p");
           cta.className = "note";
@@ -236,4 +254,3 @@
           root.appendChild(card);
         });
     }());
-  
