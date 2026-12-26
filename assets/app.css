@@ -1,3 +1,5 @@
+@import url("content.css") (min-width: 768px);
+
 .cardTag + h2, #guestCard h2, .badge + h2 { margin-top: 10px; }
 #appNav { position: sticky; top: 0; z-index: 2; background: var(--bg); scroll-padding-inline: 6px; }
 #appNav a { flex: 1 0 auto; padding: 8px clamp(8px,2.3vw,14px); }

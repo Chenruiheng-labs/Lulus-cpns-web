@@ -40,3 +40,105 @@
 @media (min-width: 1080px) {
   .article main { max-width: 800px; }
 }
+
+/* ===== DESKTOP LAYER (>=768px) — added 2026-12-26 ===== */
+@media (min-width: 768px) {
+  body {
+    --chip-gap: 10px;
+    --gap: 20px;
+    --pad: 24px;
+    --section-gap: 28px;
+    --page-width: min(860px, 100% - 2 * var(--pad));
+    max-width: none; padding: 0; font-size: 16px;
+  }
+
+  /* Size the column from available space so the band never overflows a scrollbar. */
+  body > header:not(.hero), body > .chips, main, footer {
+    width: var(--page-width); margin-inline: auto;
+  }
+  .hero {
+    z-index: 3; border-radius: 0; padding: var(--section-gap) calc((100% - var(--page-width)) / 2);
+    grid-template-columns: auto minmax(0,1fr) auto; gap: 4px var(--gap);
+  }
+  .hero > .logoRow, .hero > .account { display: contents; }
+  .hero .brand, .account > .badge, .account > a, #burger { grid-row: 1 / 3; }
+  .hero .tagline, .hero .sub { text-align: right; }
+  .hero .sub { grid-area: 2 / 2; text-wrap: balance; }
+  #burger { order: 1; }
+
+  /* TIU guides use a plain header followed by main instead of the article template. */
+  .article main, main:has(> #skbHub) { max-width: 70ch; font-size: inherit; }
+  header + main { width: min(70ch, var(--page-width)); }
+  h1, .brand h1 { font-size: 30px; }
+  h2, .article main h2 { font-size: 24px; }
+  .card p:not(.hint) { font-size: inherit; }
+  .card > h3:first-child, main > article > h3:first-child { margin-top: 0; }
+  .card > :is(p, .note):last-child { margin-bottom: 0; }
+
+  /* Only top navigation is centered. In-card links and filters keep their natural widths. */
+  .chips, .filters { flex-wrap: wrap; justify-content: flex-start; gap: var(--chip-gap); }
+  .chips { margin: 0; padding: 0; }
+  .chips a, .row > a.quiet { width: auto; margin: 0; }
+  .filters button, #appNav.chips a { flex: none; }
+  .card .chips { margin-top: 16px; }
+  .card .chips a { padding-inline: 16px; }
+  main > .chips { margin-block: var(--section-gap); }
+  body > .chips, header .chips {
+    justify-content: center; padding-block: var(--chip-gap); margin-block: var(--chip-gap);
+  }
+  body > .chips a, header .chips a { padding-inline: min(1.2vw, 14px); }
+  #appNav.chips a { padding-inline: var(--pad); }
+
+  .card, .fcard, .cta, .article main > article, main .result-card, main .reco-card {
+    padding: var(--pad); margin-bottom: var(--section-gap);
+  }
+  main > :is(.card, .note) + .card { margin-top: var(--section-gap); }
+  /* The directory grids already supply 12px of the gap inline. */
+  main > section[style] > article.card { margin-bottom: calc(var(--section-gap) - 12px); }
+  #guestCard > .quiet { display: inline-block; width: auto; margin-top: 16px; }
+  main > #login, main > #faqCard { max-width: none; }
+  #login { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: var(--gap); }
+  #login > :is(h2, p:first-of-type, .notice) { grid-column: 1 / -1; }
+  #login .tgwrap { justify-content: flex-end; margin-top: 0; }
+  #login #gbtn { justify-content: flex-start; }
+
+  /* app.css already defines the tracks and the full-row bank card. */
+  main > #app:has(#drillCard), #upgradeCard #planBtns {
+    align-items: stretch; gap: var(--section-gap) var(--gap); margin-bottom: var(--section-gap);
+  }
+  #planBtns > .card { margin-bottom: 0; }
+  #bankStats .bankCounts { gap: var(--gap); }
+  #tryoutCard, .plan:not([data-tier="max"]) { display: flex; flex-direction: column; }
+  #tryoutCard { justify-content: center; align-items: flex-start; }
+  .plan > p:last-of-type { flex: 1; }
+  #upNote:empty { display: none; }
+
+  /* result.css loads last and caps the compact screens at 520px. */
+  body main.result-screen, body main:has(> #analysis-content) {
+    width: var(--page-width); max-width: none;
+  }
+  .result-card .stat-trio { gap: var(--gap); padding-block: 4px; }
+  .result-card .stat-trio .stat { padding: 16px var(--chip-gap); }
+  .result-card .marker-scale { padding: var(--chip-gap) var(--gap); }
+  .result-card figure {
+    display: flex; align-items: center; justify-content: center;
+    gap: var(--section-gap); margin-top: var(--gap);
+  }
+  .result-card .score-ring { margin: 0; }
+  .result-screen section:has(> .reco-card) {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: var(--gap);
+  }
+  .result-screen section > h2 { grid-column: 1 / -1; }
+
+  footer {
+    font-size: 14px; border-top: 1px solid var(--line);
+    padding-top: var(--gap); margin-block: var(--section-gap);
+  }
+  footer:has(> span) { display: flex; justify-content: center; flex-wrap: wrap; }
+
+  @media (min-width: 1200px) {
+    body { --page-width: 960px; }
+    /* Keep the seven SKB links on one line at the wider measure. */
+    .card .chips a { padding-inline: var(--chip-gap); }
+  }
+}
