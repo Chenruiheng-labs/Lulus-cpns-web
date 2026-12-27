@@ -217,8 +217,8 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <div id="loginMsg" role="status" class="notice"></div>
 </section>
-<div id="app" hidden>
-  <section class="card" id="drillCard">
+<div id="app">
+  <section class="card" id="drillCard" hidden>
     <div class="row"><h2>Drill cepat</h2><span id="quota" class="cardTag">DRILL</span></div>
     <p id="drillRemaining" class="hint" role="status" hidden></p>
     <div id="drillSections" class="chips filters" role="tablist" aria-label="Bagian soal">
@@ -241,7 +241,7 @@
     <a id="lastResult" class="quiet" href="/result" hidden>Hasil tryout terakhir Anda</a>
     <div id="startMsg" class="notice" role="status"></div>
   </section>
-  <section class="card" id="bankCard">
+  <section class="card" id="bankCard" hidden>
     <span class="cardTag">BANK SOAL</span>
     <h2>Kekuatan bank soal</h2>
     <div id="bankStats" aria-live="polite"></div>
@@ -279,6 +279,8 @@
       <p class="stem" id="tStem" tabindex="-1"></p>
       <div class="options" id="tOpts"></div>
     </div>
+    <button type="button" id="qnavToggle" aria-expanded="false" aria-controls="qnav">≡ Nomor soal</button>
+    <nav id="qnav" class="qnav" aria-label="Nomor soal" hidden></nav>
     <div class="notice" id="tMsg" role="status"></div>
     <div class="actions examNav">
       <button class="primary" id="tPrev" onclick="tNav(-1)">← Kembali</button>
@@ -289,14 +291,14 @@
   <div id="tScore" class="card" tabindex="-1" hidden></div>
 </dialog>
 <script src="/assets/navigation.js?v=nx2"></script>
-<script src="/assets/app.js?v=12d3a4c-2"></script>
+<script src="/assets/app.js?v=12d3a4c-3"></script>
 <script src="/assets/google.js"></script>
 <script src="/assets/guest.js"></script>
 <script src="/assets/practice.js?v=12d3a4c"></script>
 <script src="/assets/rewards.js?v=7252588"></script>
 <script src="/assets/payments.js"></script>
 <script src="/assets/inline/result.js?v=2"></script>
-<script src="/assets/tryout.js?v=2"></script>
+<script src="/assets/tryout.js?v=3"></script>
 <script src="/assets/inline/index.js?v=2"></script>
 </body>
 </html>

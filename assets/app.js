@@ -94,6 +94,7 @@ function showError(box, error, retry) {
     button.onclick = () => { clearNotice(box); retry(); };
     box.append(button);
   }
+  box.scrollIntoView?.({block:'nearest'});
 }
 function clearNotice(box) {
   box.classList.remove('notice', 'error');
@@ -115,7 +116,7 @@ window.onTelegramAuth = async user => {
 };
 
 async function claimTrial() {
-  if (byId('app').hidden) return jumpTo('login');
+  if (!byId('login').hidden) return jumpTo('login');
   try {
     const r = await api('/trial/claim', {}, 'POST');
     alert('🎉 ' + r.msg);
@@ -175,6 +176,9 @@ async function boot(pre) {
   if (byId('guestCard')) byId('guestCard').hidden = true;
   byId('signIn').hidden = true;
   byId('app').hidden = false;
+  // The CAT start card is public; its sibling cards require login.
+  if (byId('drillCard')) byId('drillCard').hidden = byId('bankCard').hidden = false;
+  if (byId('startMsg')) clearNotice(byId('startMsg'));
   byId('planBadge').textContent = me.plan.toUpperCase();
   byId('planBadge').hidden = byId('logoutBtn').hidden = false;
   trackWebRef();
@@ -186,4 +190,5 @@ async function boot(pre) {
   if (byId('ciWeb')) loadCheckin();
   if (byId('upgradeCard')) showPlans(me);
   followBookmark();
+  if (typeof resumeTryout === 'function') resumeTryout();
 }

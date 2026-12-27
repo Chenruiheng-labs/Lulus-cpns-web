@@ -99,7 +99,16 @@ legend { color: var(--navy); font: 800 18px var(--display); margin-bottom: 6px; 
 #tClock { font: 800 23px var(--display); color: var(--gold); }
 #progress { width: 100%; height: 10px; border: none; accent-color: var(--action); display: block; margin: 8px 0 14px; }
 .examNav { position: sticky; bottom: -16px; padding-bottom: max(14px,env(safe-area-inset-bottom)); background: var(--bg); }
-#tOpts button { scroll-margin-bottom: 84px; }
+#tOpts button, #tMsg, #qnavToggle, .qnav, .qnav button { scroll-margin-bottom: 84px; }
+/* CAT question navigator: the current question takes precedence over answered. */
+#qnavToggle { width: 100%; font-size: 14px; }
+.qnav { display: grid; grid-template-columns: repeat(auto-fill, minmax(28px, 1fr)); gap: 4px; margin-top: 8px; }
+.qnav button {
+  min-width: 0; min-height: 28px; padding: 0; border-radius: 6px; font-size: 13px;
+  background: var(--ice); color: var(--navy);
+}
+.qnav .answered { background: var(--blue); color: white; }
+.qnav [aria-current="step"] { background: var(--gold); color: var(--navy); }
 #tScore { text-align: center; margin-top: 12px; }
 .celebrate { position: relative; isolation: isolate; border-radius: var(--radius); padding: 22px 16px; background: var(--hero); }
 .celebrate::before { background-size: min(30%,140px) auto; }
@@ -138,7 +147,7 @@ legend { color: var(--navy); font: 800 18px var(--display); margin-bottom: 6px; 
     max-width: 1000px; margin-inline: auto;
   }
   #app:has(#drillCard) > section { min-width: 0; margin-bottom: 0; }
-  #app:has(#drillCard) > #bankCard { grid-column: 1 / -1; }
+  #app:has(#drillCard) > #bankCard, #drillCard[hidden] + #tryoutCard { grid-column: 1 / -1; }
   #planBtns {
     display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px;
   }

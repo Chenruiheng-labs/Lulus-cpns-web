@@ -5,16 +5,52 @@ exam.addEventListener('cancel', e => {
   if (!byId('tScore').hidden) closeTryout();
 });
 
+function showTryoutLogin(msg) {
+  byId('login').hidden = byId('signIn').hidden = false;
+  msg.className = 'notice';
+  msg.textContent = msg.id === 'startMsg'
+    ? 'Masuk dulu untuk mulai tryout — lewat Telegram atau Google di pojok atas.'
+    : 'Sesi login habis — masuk lagi untuk mengirim jawaban.';
+  const login = document.createElement('button');
+  login.type = 'button';
+  login.className = 'primary gold';
+  login.textContent = 'Masuk';
+  login.addEventListener('click', () => {
+    if (exam.open) {
+      // The login widgets are inert behind a modal. Keep the answers and original deadline.
+      clearInterval(T.timer);
+      exam.close();
+    }
+    jumpTo('login');
+  });
+  msg.append(login);
+  msg.scrollIntoView?.({block:'nearest'});
+}
+
+const qnav = byId('qnav'), qnavToggle = byId('qnavToggle');
+function setQnavOpen(open) {
+  qnav.hidden = !open;
+  qnavToggle.setAttribute('aria-expanded', String(open));
+}
+qnavToggle?.addEventListener('click', () => {
+  setQnavOpen(qnav.hidden);
+  if (!qnav.hidden) qnav.scrollIntoView?.({block:'nearest'});
+});
+
 async function startTryout(branch) {
   const msg = byId('startMsg');
   clearNotice(msg);
+  if (!sessTok()) return showTryoutLogin(msg);
   const button = document.querySelector('#tryoutCard button, #skbCard .gold');
   button.disabled = true;
   try {
     const s = branch ? await api('/skb/tryout/start', {branch}, 'POST') : await api('/tryout/start', {}, 'POST');
     try { sessionStorage.setItem('tryout', JSON.stringify(s)); } catch {}
     openTryout(s);
-  } catch (e) { showError(msg, e); }
+  } catch (e) {
+    if (e.status === 401) return showTryoutLogin(msg);
+    showError(msg, e);
+  }
   finally { button.disabled = false; }
 }
 function openTryout(s) {
@@ -27,16 +63,33 @@ function openTryout(s) {
   byId('tTitle').textContent = s.branch ? 'Try-out SKB' : 'Tryout CAT';
   byId('tTotal').textContent = s.questions.length;
   byId('progress').max = s.questions.length;
+  if (qnav) {
+    setQnavOpen(window.matchMedia('(min-width: 480px)').matches);
+    qnav.replaceChildren(...s.questions.map((_, i) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.textContent = i + 1;
+      chip.addEventListener('click', () => jumpTQ(i));
+      return chip;
+    }));
+  }
+  resumeTryout();
+}
+function resumeTryout() {
+  if (!T || exam.open) return;
   clearNotice(byId('tMsg'));
-  exam.showModal();
   renderTQ();
+  exam.showModal();
   T.timer = setInterval(tTick, 1000);
   tTick();
 }
 function tTick() {
   const seconds = Math.max(0, Math.ceil((T.deadline - Date.now()) / 1000));
   byId('tClock').textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`;
-  if (!seconds) finishTryout();
+  if (!seconds) {
+    clearInterval(T.timer);
+    finishTryout();
+  }
 }
 function renderTQ() {
   const i = T.q, q = T.questions[i];
@@ -56,10 +109,17 @@ function renderTQ() {
   const done = T.answers.filter(a => a !== null).length;
   byId('progress').value = done;
   byId('tProg').textContent = `${done}/${T.questions.length} terjawab`;
+  if (qnav) T.answers.forEach((answer, n) => {
+    const chip = qnav.children[n];
+    chip.classList.toggle('answered', answer !== null);
+    chip.setAttribute('aria-current', n === i ? 'step' : 'false');
+    chip.setAttribute('aria-label', `Soal ${n + 1}, ${answer !== null ? 'terjawab' : 'belum dijawab'}`);
+  });
 }
 async function pickT(oi) {
   const i = T.q;
   if (T.answers[i] !== null || T.saving || T.finishing) return;
+  if (!sessTok()) return showTryoutLogin(byId('tMsg'));
   clearNotice(byId('tMsg'));
   T.answers[i] = oi;
   renderTQ();
@@ -70,16 +130,19 @@ async function pickT(oi) {
   try { await session.saving; }
   catch (e) {
     session.answers[i] = null;
-    showError(byId('tMsg'), e);
+    if (e.status === 401) showTryoutLogin(byId('tMsg'));
+    else showError(byId('tMsg'), e);
   } finally {
     session.saving = null;
     if (T === session && !session.finishing) renderTQ();
   }
 }
 function tNav(d) {
-  if (T.saving || T.finishing) return;
   if (!d) return finishTryout();
-  const next = T.q + d;
+  jumpTQ(T.q + d);
+}
+function jumpTQ(next) {
+  if (T.saving || T.finishing) return;
   if (next < 0 || next >= T.questions.length) return;
   T.q = next;
   clearNotice(byId('tMsg'));
@@ -90,6 +153,7 @@ function tNav(d) {
 async function finishTryout() {
   const session = T;
   if (!session || session.finishing) return;
+  if (!sessTok()) return showTryoutLogin(byId('tMsg'));
   const unanswered = session.answers.filter(a => a === null).length;
   if (Date.now() < session.deadline && unanswered && !confirm(`${unanswered} soal belum dijawab. Kumpulkan sekarang?`)) return;
   session.finishing = true;
@@ -107,7 +171,11 @@ async function finishTryout() {
     try { sessionStorage.removeItem('tryout'); } catch {}
   } catch (e) {
     session.finishing = false;
-    const ended = e.status === 404 || e.status === 401;
+    if (e.status === 401) {
+      if (Date.now() < session.deadline) session.timer = setInterval(tTick, 1000);
+      return showTryoutLogin(byId('tMsg'));
+    }
+    const ended = e.status === 404;
     if (ended || Date.now() >= session.deadline) {
       // The server may have closed the session while this tab was in the background.
       byId('tQuiz').hidden = true;
