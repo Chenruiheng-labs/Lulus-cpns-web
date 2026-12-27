@@ -379,3 +379,79 @@ legend { color: var(--navy); font: 800 18px var(--display); margin-bottom: 6px; 
 .payment-stepper .is-complete { border-style: solid; color: var(--navy); background: var(--ice); }
 #tOpts button { scroll-margin-bottom: 84px; }
 #tScore { text-align: center; margin-top: 12px; }
+
+/* Revisi 2026-12-27: login tanpa .login-overview (bonus/upgrade/skb) satu kolom,
+   urutan baca h2 -> teks -> Telegram -> atau -> Google. Grid dua kolom hanya
+   untuk index yang punya .login-overview. */
+@media (min-width: 1024px) {
+  #login:not(:has(> .login-overview)) {
+    display: block; text-align: center;
+  }
+  #login:not(:has(> .login-overview)) > h2 { margin-bottom: 8px; }
+  #login:not(:has(> .login-overview)) > p { margin: 8px auto; }
+  #login:not(:has(> .login-overview)) > .tgwrap { margin-top: 16px; }
+  /* SKB logged-out: #app tersembunyi, jangan sisakan kolom kiri kosong. */
+  .skb-page > main:has(> #app[hidden]) > #login {
+    grid-column: 1 / -1; width: 100%; max-width: 640px; justify-self: center;
+  }
+  /* Border featured 2px menggeser isi kartu harga 1px dari kartu lain. */
+  .upgrade-page .public-plan-featured { padding: 23px; }
+}
+/* Kartu harga publik tampil juga di mobile (sebelumnya display:none <1024,
+   halaman upgrade mobile langsung tabel perbandingan tanpa harga). */
+@media (max-width: 1023px) {
+  .upgrade-page .public-plans {
+    display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px;
+  }
+  .upgrade-page .public-plan {
+    display: flex; flex-direction: column; align-items: flex-start; margin: 0;
+  }
+  .upgrade-page .public-plan h2 { margin-top: 12px; }
+  .upgrade-page .public-price {
+    margin: 7px 0; color: var(--action); font: 800 27px/1.3 var(--display);
+    font-variant-numeric: tabular-nums;
+  }
+  .upgrade-page .public-price small { color: var(--mut); font: 700 12px/1.5 var(--body); }
+  .upgrade-page .public-plan > :is(.primary, .secondary) { width: 100%; margin-top: 16px; }
+  .upgrade-page .public-plan-featured { border: 2px solid var(--action); box-shadow: 0 5px 0 var(--navy); }
+  .upgrade-page .public-plan > .secondary {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 46px;
+    padding: 10px 17px; border: 1.5px solid #A8BDE3; border-radius: var(--small-radius);
+    color: var(--navy); background: white; box-shadow: 0 3px 0 #CAD6EB;
+    font: 800 15px/1.3 var(--display); text-align: center; text-decoration: none;
+  }
+}
+
+/* Revisi 2026-12-27 (verdict Gemini): label/soal Jakarta, stem 680px,
+   opsi >=48px align flex-start, CTA harga margin-top:auto, sticky nav mobile. */
+.letter, legend, .secondary { font-family: var(--body); font-variant-numeric: tabular-nums; }
+.letter { line-height: 32px; }
+.stem, .card .stem { max-width: 680px; font-family: var(--body); }
+.opt, .tOpt { min-height: 52px; align-items: flex-start; font-family: var(--body); }
+.opt .letter, .tOpt .letter { margin-top: 1px; }
+.upgrade-page .public-plan > :is(.primary, .secondary) { margin-top: auto; }
+.upgrade-page .public-plan > p:not(.public-price) { margin-bottom: 16px; }
+.tDoubtNav { display: none; }
+#tDoubt[aria-pressed="true"], .tDoubtNav[aria-pressed="true"] { color: var(--navy); }
+@media (max-width: 1023px) {
+  .examNav {
+    position: sticky; bottom: 0; z-index: 3; gap: 8px;
+    padding: 10px 0 max(12px, env(safe-area-inset-bottom));
+    background: var(--bg); border-top: 1px solid var(--line);
+  }
+  .examNav > * { flex: 1 1 0; min-height: 52px; padding-inline: 6px; }
+  .examNav > .tDoubtNav {
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--border); border-bottom: 3px solid var(--border);
+    background: white; color: var(--navy);
+  }
+  .examNav > .tDoubtNav[aria-pressed="true"] { background: var(--gold); border-color: var(--navy); }
+  .examNav > #tNext { display: none; } /* Kumpulkan tetap di toolbar atas */
+}
+@media (min-width: 1024px) {
+  .secondary { font-family: var(--body); border-bottom: 3px solid #CAD6EB; box-shadow: none; line-height: 1; }
+  /* Kartu bersarang di hero: hilangkan shadow ganda. */
+  .home-visual .preview-mini, .home-visual .preview-grid > * { box-shadow: none; }
+}
+#tQnum { margin-left: .3em; }
+#tProg { word-spacing: .12em; }

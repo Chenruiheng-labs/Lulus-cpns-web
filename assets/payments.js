@@ -4,9 +4,30 @@ const TIER_PRICE = {pro:30000, ultra:70000, max:150000};
 function showPlans(me) {
   paymentDraft = null;
   const pending = !!me.pending_payment;
-  window.PaymentStatusUI?.render(pending ? {stage: 'submitted'} : null);
+  // A rejected banner must not stick forever: dismiss is keyed by the
+  // payment id, so a newer rejection still shows.
+  let dismissed = null;
+  try { dismissed = localStorage.getItem('luluscpns.dismissedPaymentId'); } catch { /* blocked */ }
+  const rejected = !pending && me.last_payment?.status === 'rejected'
+    && String(me.last_payment.id) !== dismissed;
+  if (rejected) {
+    const note = byId('paymentStatusNote');
+    if (note && !byId('dismissRejected')) {
+      const btn = document.createElement('button');
+      btn.id = 'dismissRejected';
+      btn.type = 'button';
+      btn.textContent = 'Sembunyikan pemberitahuan ini';
+      btn.onclick = () => {
+        try { localStorage.setItem('luluscpns.dismissedPaymentId', String(me.last_payment.id)); } catch { /* blocked */ }
+        byId('pendArea').hidden = true;
+      };
+      note.after(btn);
+    }
+  }
+  window.PaymentStatusUI?.render(pending ? {stage: 'submitted'}
+    : rejected ? {stage: 'rejected'} : null);
   byId('proofFile').value = '';
-  byId('pendArea').hidden = !pending;
+  byId('pendArea').hidden = !(pending || rejected);
   byId('planBtns').hidden = pending;
   byId('payArea').hidden = true;
   const comparisonLink = byId('planComparisonCta');

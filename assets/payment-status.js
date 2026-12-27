@@ -1,5 +1,5 @@
-// UI contract only. The current /me response exposes pending_payment, which
-// establishes submission but does not establish a review or payment decision.
+// /me exposes pending_payment plus last_payment (any status), so a rejected
+// proof renders as 'rejected' instead of disappearing.
 window.PaymentStatusUI = (() => {
   const stages = ['submitted', 'reviewing', 'active', 'rejected'];
   const messages = {

@@ -62,7 +62,7 @@
   }
   .hero > .logoRow, .hero > .account { display: contents; }
   .hero .brand, .account > .badge, .account > a, #burger { grid-row: 1 / 3; }
-  .hero .tagline, .hero .sub { text-align: right; }
+  .hero .tagline, .hero .sub { text-align: left; }
   .hero .sub { grid-area: 2 / 2; text-wrap: balance; }
   #burger { order: 1; }
 

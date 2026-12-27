@@ -66,22 +66,83 @@ function updateTryoutSaveStatus() {
   byId('tSaveStatus').textContent = (navigator.onLine === false ? 'Offline. ' : '')
     + (T.locallySaved ? 'Tersimpan di perangkat ini.' : 'Penyimpanan perangkat tidak tersedia. Salinan lokal belum tersimpan.')
     + (pending ? ` ${pending} jawaban belum dikonfirmasi server.` : '')
-    + ' Salinan lokal tidak tersinkron antarperangkat.';
+    + ' Jawaban dan tanda ragu-ragu tersimpan di server.';
+}
+
+let serverResume = null;
+
+async function fetchServerResume() {
+  const a = await api('/tryout/active');
+  if (!a?.active) return a;
+  const count = a.questions.length;
+  const answers = new Array(count).fill(null);
+  const acknowledged = new Array(count).fill(false);
+  for (const [qnum, chosen] of Object.entries(a.answers || {})) {
+    answers[Number(qnum)] = chosen;
+    acknowledged[Number(qnum)] = true;
+  }
+  const doubts = new Array(count).fill(false);
+  for (const qnum of a.uncertain || []) doubts[qnum] = true;
+  // Server is authoritative for time left; never parse its naive deadline
+  // in the browser timezone.
+  // Time contract: remaining = deadline_ms - server_now_ms (epoch math,
+  // timezone-free), ticked locally from receipt. remaining_seconds is the
+  // same value for older clients. Never parse the naive deadline string.
+  const remaining = Number.isFinite(a.deadline_ms) && Number.isFinite(a.server_now_ms)
+    ? Math.max(0, a.deadline_ms - a.server_now_ms)
+    : Number.isFinite(a.remaining_seconds) ? a.remaining_seconds * 1000 : 0;
+  const deadline = Date.now() + remaining;
+  const minutes = a.duration_minutes || (a.branch ? 90 : 100);
+  return {...a, minutes, saved: {answers, doubts, acknowledged, q: 0,
+    startedAt: deadline - minutes * 60000, deadline}};
 }
 
 async function resumeLocalTryout(me) {
   tryoutOwner = await localTryoutOwner(me).catch(() => null);
   if (T) return;
   const saved = readLocalTryout();
-  if (!saved) return;
-  openTryout(saved, saved);
-  byId('tMsg').textContent = 'Sesi dilanjutkan dari perangkat ini. Waktu tetap dihitung sejak sesi dimulai.';
-  if (navigator.onLine !== false) {
-    try { await sendPendingTryoutAnswers(T); }
-    catch (error) { showTryoutAnswerError(error); }
+  // Server is the source of truth. A local copy only wins when the server
+  // cannot be asked (offline / older backend 404-405); a 409 BANK_CHANGED
+  // or 401/500 must surface, never silently split into a fresh session.
+  let a = null, serverError = null;
+  try { a = await fetchServerResume(); }
+  catch (error) { serverError = error; }
+  const olderBackend = serverError && (serverError.status === 404 || serverError.status === 405);
+  if (saved && (olderBackend || serverError?.status === undefined
+      || (a && !a.active))) {
+    if (a && !a.active) {
+      // Server says no live session (finished/expired elsewhere): the
+      // local copy is stale, discard it instead of resurrecting it.
+      try { localStorage.removeItem(LOCAL_TRYOUT); } catch { /* blocked */ }
+    } else {
+      openTryout(saved, saved);
+      byId('tMsg').textContent = 'Sesi dilanjutkan dari perangkat ini. Waktu tetap dihitung sejak sesi dimulai.';
+      if (navigator.onLine !== false) {
+        try { await sendPendingTryoutAnswers(T); }
+        catch (error) { showTryoutAnswerError(error); }
+      }
+      return;
+    }
+  }
+  if (serverError?.status === 401) return;  // logged out: public card stays clean
+  if (serverError && !olderBackend) {
+    const msg = byId('startMsg');
+    if (msg) msg.textContent = serverError.status === 409
+      ? 'Bank soal berubah di tengah sesi. Sesi kamu tidak bisa dilanjutkan otomatis — hubungi admin, jangan mulai sesi baru dulu.'
+      : 'Status sesi tryout belum bisa dicek ke server. Coba muat ulang halaman.';
+    return;
+  }
+  if (a?.active && !T) {
+    // Do not force the exam overlay open at boot. Offer it; the explicit
+    // Mulai click resumes instead of burning fresh quota.
+    serverResume = a;
+    const msg = byId('startMsg');
+    if (msg) msg.textContent = 'Ada tryout yang masih berjalan. Klik Mulai Tryout untuk melanjutkan sesi yang sama.';
+  } else if (a?.expired) {
+    const msg = byId('startMsg');
+    if (msg) msg.textContent = 'Sesi tryout sebelumnya sudah lewat deadline dan akan ditutup otomatis saat kamu mulai sesi baru.';
   }
 }
-
 
 function showTryoutLogin(msg) {
   byId('login').hidden = byId('signIn').hidden = false;
@@ -112,6 +173,24 @@ async function startTryout(branch) {
   try {
     const saved = readLocalTryout();
     if (saved) return openTryout(saved, saved);
+    if (!serverResume) {
+      try {
+        const a = await fetchServerResume();
+        if (a?.active) serverResume = a;
+      } catch (error) {
+        // Only an older backend (404/405) may fall through to fresh start.
+        // 409 BANK_CHANGED / 401 / 500 abort here: starting fresh would
+        // burn quota and split the session state.
+        if (error.status !== 404 && error.status !== 405) throw error;
+      }
+    }
+    if (serverResume) {
+      const a = serverResume;
+      serverResume = null;
+      openTryout(a, a.saved);
+      byId('tMsg').textContent = 'Sesi dilanjutkan dari server. Jawaban dan tanda ragu-ragu kamu tersimpan.';
+      return;
+    }
     const s = branch ? await api('/skb/tryout/start', {branch}, 'POST') : await api('/tryout/start', {}, 'POST');
     openTryout(s);
   } catch (error) {
@@ -128,7 +207,11 @@ function openTryout(s, saved) {
     doubts: saved?.doubts ?? new Array(s.questions.length).fill(false),
     acknowledged: saved?.acknowledged ?? new Array(s.questions.length).fill(false),
     startedAt, q: saved?.q ?? 0, timer: null, minutes: s.minutes || 100,
-    deadline: saved?.deadline ?? startedAt + (s.minutes || 100) * 60000};
+    deadline: saved?.deadline ?? startedAt + (Number.isFinite(s.deadline_ms)
+        && Number.isFinite(s.server_now_ms)
+      ? Math.max(0, s.deadline_ms - s.server_now_ms)
+      : Number.isFinite(s.remaining_seconds)
+        ? s.remaining_seconds * 1000 : (s.minutes || 100) * 60000)};
   byId('tScore').hidden = true;
   byId('tQuiz').hidden = false;
   byId('tTitle').textContent = s.branch ? 'Tryout SKB' : 'Tryout CAT';
@@ -169,6 +252,11 @@ function updateTryoutOverview() {
   mark.setAttribute('aria-pressed', String(T.doubts[T.q]));
   mark.textContent = T.doubts[T.q] ? 'Hapus Tanda Ragu-ragu' : 'Tandai Ragu-ragu';
   mark.disabled = !!T.finishing || Date.now() >= T.deadline;
+  document.querySelectorAll('.tDoubtNav').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(T.doubts[T.q]));
+    btn.textContent = T.doubts[T.q] ? 'Hapus ragu' : 'Ragu-ragu';
+    btn.disabled = mark.disabled;
+  });
   if (byId('tQuestionPanel').open) renderQuestionGrid();
   if (byId('tSubmitDialog').open) updateTryoutSummary();
   updateTryoutSaveStatus();
@@ -199,8 +287,11 @@ async function sendPendingTryoutAnswers(session) {
     while ((i = session.answers.findIndex((answer, index) => answer !== null && !session.acknowledged[index])) !== -1) {
       if (Date.now() >= session.deadline) return;
       if (navigator.onLine === false) throw new TypeError('Offline');
-      await api('/tryout/answer', {session: session.session, qnum: i + 1, item_id: session.questions[i].id,
+      const ack = await api('/tryout/answer', {session: session.session, qnum: i + 1, item_id: session.questions[i].id,
         chosen: session.answers[i]}, 'POST');
+      // First answer wins server-side: adopt what the server actually
+      // holds if this send was a replay of a different choice.
+      if (Number.isInteger(ack?.saved_choice)) session.answers[i] = ack.saved_choice;
       session.acknowledged[i] = true;
       if (T === session) saveLocalTryout();
     }
@@ -258,6 +349,19 @@ function toggleTryoutDoubt() {
   T.doubts[T.q] = !T.doubts[T.q];
   saveLocalTryout();
   updateTryoutOverview();
+  // Persist server-side too, serialized so rapid toggles cannot land out
+  // of order; one retry, then say so instead of pretending it saved.
+  const session = T, qnum = T.q + 1, uncertain = T.doubts[T.q];
+  session.flagQueue = (session.flagQueue || Promise.resolve()).then(async () => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        await api('/tryout/flag', {session: session.session, qnum, uncertain}, 'POST');
+        return;
+      } catch { if (attempt === 1 && T === session && !session.complete) {
+        byId('tMsg').textContent = 'Tanda ragu-ragu tersimpan di perangkat ini, belum terkonfirmasi server.';
+      } }
+    }
+  });
 }
 
 function tryoutReturnFocus() {
@@ -334,7 +438,13 @@ async function finishTryout() {
     catch (error) { if (Date.now() < session.deadline) throw error; }
     finishingOnServer = true;
     session.finishedAt = Math.min(Date.now(), session.deadline);
-    const res = await api('/tryout/finish/' + session.session);
+    let res;
+    try {
+      res = await api('/tryout/finish/' + session.session, {}, 'POST');
+    } catch (error) {
+      if (error.status !== 404 && error.status !== 405) throw error;
+      res = await api('/tryout/finish/' + session.session);  // older backend
+    }
     clearInterval(session.timer);
     session.complete = true;
     forgetLocalTryout(session);

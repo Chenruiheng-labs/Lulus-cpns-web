@@ -143,3 +143,6 @@ main.result-screen, main:has(> #analysis-content) { max-width: var(--column); ma
 @media (prefers-reduced-motion: reduce) {
   .score-ring, .drill-links a, .next-action-bar .primary { transition: none; transform: none !important; }
 }
+
+/* Revisi 2026-12-27: tombol/link aksi Jakarta, Baloo hanya angka skor. */
+.drill-links a, .next-action-bar { font-family: var(--body); font-variant-numeric: tabular-nums; line-height: 1.15; }

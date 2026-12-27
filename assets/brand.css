@@ -172,11 +172,11 @@ footer a { display: inline-flex; min-height: 44px; align-items: center; }
   .hero > .sub, .hero > .account { grid-column: 2; grid-row: 2; margin-top: 0; min-width: 0; }
   .hero > .account { justify-content: flex-start; flex-wrap: wrap; }
   .chips { flex-wrap: wrap; overflow-x: visible; }
-  footer:has(> span), footer:has(> .footer-original) {
+  footer:not(.site-footer):has(> span), footer:not(.site-footer):has(> .footer-original) {
     display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; gap: 8px;
   }
-  footer:has(> span) > span { min-width: 0; }
-  footer:has(> .footer-original) > .footer-original { display: contents; }
+  footer:not(.site-footer):has(> span) > span { min-width: 0; }
+  footer:not(.site-footer):has(> .footer-original) > .footer-original { display: contents; }
 }
 @media (min-width: 1080px) {
   body { max-width: 1100px; }
@@ -229,8 +229,8 @@ html body :is(.price, .price-summary, .quota-copy, .score, .score-total, .score-
   .hero .brand img { width: 46px; }
   .hero .brand h1 { font-size: 29px; }
   .hero #burger { display: none; }
-  .hero > .tagline { grid-column: 2; grid-row: 1; margin: 0; font-size: 19px; }
-  .hero > .sub, .hero .account > .sub { grid-column: 2; grid-row: 2; margin: 2px 0 0; color: #E4EBFF; font-size: 13px; text-align: left; }
+  .hero > .tagline { grid-column: 2; grid-row: 1; align-self: end; margin: 0; font-size: 19px; text-align: left; }
+  .hero > .sub, .hero .account > .sub { grid-column: 2; grid-row: 2; align-self: start; margin: 2px 0 0; color: #E4EBFF; font-size: 13px; text-align: left; text-wrap: balance; }
   .hero > .account { display: contents; }
   .hero .account > .badge { grid-column: 3; grid-row: 1 / span 2; }
   .hero #signIn, .hero > .header-login {
@@ -266,7 +266,7 @@ html body :is(.price, .price-summary, .quota-copy, .score, .score-total, .score-
     width: min(1280px, calc(100% - 80px)); max-width: none; margin: 36px auto 0;
     border-top: 1px solid var(--line); padding: 30px 0 24px; text-align: left;
   }
-  .footer-original { display: none; }
+  body > footer.site-footer > .footer-original { display: none; }
   .footer-columns { display: grid; grid-template-columns: minmax(250px,1.35fr) repeat(3,minmax(145px,.8fr)); gap: 36px; }
   .footer-brand { max-width: 330px; }
   .footer-logo { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; color: var(--navy); font: 800 23px/1.2 var(--display); text-decoration: none; }
@@ -292,4 +292,23 @@ html body :is(.price, .price-summary, .quota-copy, .score, .score-total, .score-
 
 @media (max-width: 1023px) {
   .footer-columns, .footer-bottom { display: none; }
+}
+
+/* Revisi 2026-12-27 (verdict Gemini): Baloo 2 hanya H1/H2/H3/angka skor.
+   Tombol/label/chip = Plus Jakarta Sans tabular-nums, inline-flex center,
+   line-height 1, tepi bawah 3px, active turun 2px. Teks di atas kuning navy. */
+button, .primary, .chips a, .filters button, #burger, .account button,
+.account a, .header-login, .badge, .cardTag, label {
+  font-family: var(--body); font-variant-numeric: tabular-nums; line-height: 1;
+}
+button, .primary, .chips a { display: inline-flex; align-items: center; justify-content: center; }
+.primary, .dl, .ok, .rf { border-bottom: 3px solid var(--navy); box-shadow: var(--shadow); }
+.gold { color: var(--navy); border-bottom: 3px solid #DBA21C; }
+.badge { color: var(--navy); }
+button:active:not(:disabled), .primary:active:not(:disabled) {
+  transform: translateY(2px); border-bottom-width: 1px;
+}
+@media (min-width: 1024px) {
+  .hero #signIn, .hero > .header-login { font-family: var(--body); border-bottom: 3px solid #DBA21C; }
+  body > #appNav.chips a[href$="upgrade"] { color: var(--navy); border-bottom: 3px solid #DBA21C; box-shadow: none; }
 }
