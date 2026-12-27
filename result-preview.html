@@ -19,50 +19,9 @@
 <meta name="twitter:description" content="Contoh tampilan hasil tryout SKD dengan skor TWK, TIU, dan TKP, progres per materi, serta rekomendasi latihan berikutnya.">
 <meta name="twitter:image" content="https://luluscpns.biz.id/og-image-v2.png">
 <meta name="robots" content="noindex, nofollow">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "name": "LulusCPNS Bot",
-      "url": "https://luluscpns.biz.id/",
-      "sameAs": ["https://t.me/Lulus_cpns_bot"],
-      "description": "Platform latihan soal CPNS: SKD (TWK/TIU/TKP) dan SKB per jurusan, simulasi CAT, bot Telegram @Lulus_cpns_bot.",
-      "@id": "https://luluscpns.biz.id/#org"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://luluscpns.biz.id/#site",
-      "url": "https://luluscpns.biz.id/",
-      "name": "Lulus CPNS",
-      "publisher": {"@id": "https://luluscpns.biz.id/#org"},
-      "inLanguage": "id-ID"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://luluscpns.biz.id/result-preview#page",
-      "url": "https://luluscpns.biz.id/result-preview",
-      "name": "Contoh Hasil Tryout SKD | LulusCPNS Bot",
-      "isPartOf": {"@id": "https://luluscpns.biz.id/#site"},
-      "inLanguage": "id-ID",
-      "datePublished": "2026-12-26",
-      "dateModified": "2026-12-26"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://luluscpns.biz.id/result-preview#breadcrumb",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://luluscpns.biz.id/"},
-        {"@type": "ListItem", "position": 2, "name": "Contoh Hasil Tryout SKD", "item": "https://luluscpns.biz.id/result-preview"}
-      ]
-    }
-  ]
-}
-</script>
 <link rel="stylesheet" href="/assets/brand.css">
 <link rel="stylesheet" href="/assets/content.css">
-<link rel="stylesheet" href="/assets/result.css?v=1">
+<link rel="stylesheet" href="/assets/result.css?v=2">
 </head>
 <body class="article">
 <a class="skip" href="#main">Langsung ke konten</a>
@@ -72,7 +31,7 @@
       <img src="/favicon.svg" width="58" height="58" alt="">
       <h1><span class="lulus">LULUS</span> CPNS</h1>
     </a>
-    <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer" aria-haspopup="dialog" onclick="toggleMenu()">
+    <button id="burger" aria-label="Menu" aria-haspopup="dialog" commandfor="drawer" command="show-modal">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
     </button>
   </div>
@@ -80,7 +39,7 @@
   <div class="sub">Contoh tampilan — data demo</div>
 </header>
 <dialog id="drawer" aria-labelledby="menuTitle">
-  <div class="row"><h2 id="menuTitle">Menu</h2><button aria-label="Tutup menu" onclick="toggleMenu()">✕</button></div>
+  <div class="row"><h2 id="menuTitle">Menu</h2><button aria-label="Tutup menu" commandfor="drawer" command="close">✕</button></div>
   <nav aria-label="Menu utama">
     <a data-channel href="https://t.me/lulus_cpns">Channel Telegram</a>
   </nav>
@@ -91,110 +50,136 @@
     <h2 id="hasil-tryout">Hasil tryout SKD</h2>
     <span>26 Desember 2026</span>
   </div>
-  <section class="result-card" aria-labelledby="hasil-tryout">
+  <section class="score-hero" aria-labelledby="hasil-tryout">
+    <h2 class="score-label">Skor Anda</h2>
+    <span class="score-status">Di atas passing grade ✨</span>
+    <div class="score-total">496 <small>/ 550</small></div>
+    <div class="score-history"><strong>+20 poin</strong> dari tryout sebelumnya (476)</div>
+    <div class="score-history">108/110 soal dijawab · Durasi <time datetime="PT47M12S">47 mnt 12 dtk</time></div>
+  </section>
+
+  <section class="result-card pg-card" aria-label="Jarak ke passing grade">
+    <div class="pg-heading"><strong>Jarak ke PG</strong><span class="score-gap">+185 poin di atas PG</span></div>
+    <div class="marker-scale" style="--pg:56.55%">
+      <div class="marker-track" aria-hidden="true">
+        <span class="marker-fill" style="width:90.18%"><span class="marker-you"></span></span><i></i>
+      </div>
+      <div class="marker-ticks"><b>Anda 496</b><span class="marker-key">PG 311</span><span>Maks 550</span></div>
+    </div>
+    <div class="marker-scale" style="--pg:43.33%">
+      <div class="marker-track" aria-hidden="true">
+        <span class="marker-fill" style="width:90%"><span class="marker-you"></span></span><i></i>
+      </div>
+      <div class="marker-ticks"><b>TWK 135/150</b><span class="marker-key">PG 65</span><span>+70</span></div>
+    </div>
+    <div class="marker-scale" style="--pg:45.71%">
+      <div class="marker-track" aria-hidden="true">
+        <span class="marker-fill" style="width:85.71%"><span class="marker-you"></span></span><i></i>
+      </div>
+      <div class="marker-ticks"><b>TIU 150/175</b><span class="marker-key">PG 80</span><span>+70</span></div>
+    </div>
+    <div class="marker-scale" style="--pg:73.78%">
+      <div class="marker-track" aria-hidden="true">
+        <span class="marker-fill" style="width:93.78%"><span class="marker-you"></span></span><i></i>
+      </div>
+      <div class="marker-ticks"><b>TKP 211/225</b><span class="marker-key">PG 166</span><span>+45</span></div>
+    </div>
+  </section>
+
+  <section class="result-card accuracy-card" aria-label="Ringkasan latihan TIU">
+    <div class="accuracy-summary">
+      <div class="score-ring">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44"/>
+          <circle cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="98 100"/>
+        </svg>
+        <strong>98%</strong>Akurasi
+      </div>
+      <div>
+        <strong>Riwayat latihan TIU</strong>
+        <p class="hint">Akurasi dihitung dari jawaban Anda di seluruh sesi latihan TIU.</p>
+      </div>
+    </div>
     <div class="stat-trio">
-      <div class="stat"><b>TWK</b><strong>135/150</strong><span class="met">Memenuhi NAB</span></div>
-      <div class="stat"><b>TIU</b><strong>150/175</strong><span class="met">Memenuhi NAB</span></div>
-      <div class="stat"><b>TKP</b><strong>211/225</strong><span class="met">Memenuhi NAB</span></div>
-    </div>
-    <figure>
-      <div class="score-ring" data-score="496">
-        <div><span>90% Total Skor</span><strong>496</strong><span>dari 550</span></div>
+      <div class="stat stat-correct">
+        <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>108</strong>
+        <span>Benar</span>
       </div>
-      <figcaption>
-        <span class="score-gap">Dulu (396): +24 lagi ke Zona Aman 420</span>
-        <p><strong>Keren, kamu sudah masuk Zona Aman!</strong><br>Tinggal 54 poin lagi ke skor maksimal.</p>
-      </figcaption>
-    </figure>
-  </section>
-
-  <section class="result-card">
-    <h2>Posisi kompetitif</h2>
-    <p>Skormu naik <strong>20 poin</strong> dari tryout lalu.</p>
-    <div class="marker-scale">
-      <span class="marker-key">Sebelumnya 476</span>
-      <div class="marker-track">
-        <span class="marker-fill" style="width:90.18%"></span>
-        <i style="left:56.55%"></i><i style="left:71.09%"></i><i style="left:76.36%"></i><i style="left:100%"></i>
-        <span class="marker-previous" style="left:86.55%" aria-hidden="true"></span>
-        <span class="marker-you badge" style="left:90.18%">Anda 496</span>
+      <div class="stat stat-opportunity">
+        <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9m-7 0h7v7"/></svg>2</strong>
+        <span>Peluang meningkat</span>
       </div>
-      <div class="marker-ticks">
-        <span>NAB <b>311</b></span><span>Median <b>391</b></span><span>Zona Aman <b>420+</b></span><span>Maks <b>550</b></span>
+      <div class="stat">
+        <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z M9 9h6m-6 5h6"/></svg>110</strong>
+        <span>Soal latihan TIU</span>
       </div>
     </div>
   </section>
 
   <section class="result-card">
-    <h2>Hasil per materi</h2>
-    <p class="hint">TWK dan TIU dihitung dari jawaban benar, TKP dari poin.</p>
+    <h2>Hasil per subtes TIU</h2>
+    <p class="hint">Biru menunjukkan jawaban benar, emas menunjukkan peluang meningkat.</p>
     <ol class="diag-bar-list">
-      <li data-section="TIU" class="is-focus">
-        <strong><span class="cardTag">TIU</span> Berhitung</strong><span>3/5 · 60%</span>
-        <div class="diag-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="capaian 60 persen"><span style="width:60%"></span></div>
+      <li data-section="TIU" class="is-focus is-strong">
+        <strong><span class="cardTag">TIU</span> Berhitung</strong><span>4 benar · 1 peluang meningkat</span>
+        <div class="diag-bar in-view" aria-hidden="true"><span style="width:80%"></span></div>
       </li>
-      <li data-section="TIU">
-        <strong><span class="cardTag">TIU</span> Deret angka</strong><span>6/8 · 75%</span>
-        <div class="diag-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-label="capaian 75 persen"><span style="width:75%"></span></div>
+      <li data-section="TIU" class="is-focus is-strong">
+        <strong><span class="cardTag">TIU</span> Deret Angka</strong><span>5 benar · 1 peluang meningkat</span>
+        <div class="diag-bar in-view" aria-hidden="true"><span style="width:83.33%"></span></div>
       </li>
-      <li data-section="TWK">
-        <strong><span class="cardTag">TWK</span> Bahasa negara</strong><span>8/10 · 80%</span>
-        <div class="diag-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-label="capaian 80 persen"><span style="width:80%"></span></div>
+      <li data-section="TIU" class="is-strong">
+        <strong><span class="cardTag">TIU</span> Silogisme</strong><span>12 benar · 0 peluang meningkat</span>
+        <div class="diag-bar in-view" aria-hidden="true"><span style="width:100%"></span></div>
       </li>
-      <li data-section="TKP">
-        <strong><span class="cardTag">TKP</span> Pelayanan publik</strong><span>66/75 · 88%</span>
-        <div class="diag-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88" aria-label="capaian 88 persen"><span style="width:88%"></span></div>
+      <li data-section="TIU" class="is-strong">
+        <strong><span class="cardTag">TIU</span> Penalaran Analitis</strong><span>11 benar · 0 peluang meningkat</span>
+        <div class="diag-bar in-view" aria-hidden="true"><span style="width:100%"></span></div>
       </li>
-      <li data-section="TWK">
-        <strong><span class="cardTag">TWK</span> Pilar negara</strong><span>9/10 · 90%</span>
-        <div class="diag-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" aria-label="capaian 90 persen"><span style="width:90%"></span></div>
+      <li data-section="TIU" class="is-strong">
+        <strong><span class="cardTag">TIU</span> Penalaran Induktif</strong><span>11 benar · 0 peluang meningkat</span>
+        <div class="diag-bar in-view" aria-hidden="true"><span style="width:100%"></span></div>
       </li>
-      <li data-section="TIU">
-        <strong><span class="cardTag">TIU</span> Silogisme</strong><span>10/11 · 91%</span>
-        <div class="diag-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="91" aria-label="capaian 91 persen"><span style="width:91%"></span></div>
+      <li data-section="TIU" class="is-strong">
+        <strong><span class="cardTag">TIU</span> Analogi Gambar</strong><span>10 benar · 0 peluang meningkat</span>
+        <div class="diag-bar in-view" aria-hidden="true"><span style="width:100%"></span></div>
       </li>
-      <li data-section="TKP">
-        <strong><span class="cardTag">TKP</span> Sosial budaya</strong><span>71/75 · 95%</span>
-        <div class="diag-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95" aria-label="capaian 95 persen"><span style="width:95%"></span></div>
+      <li data-section="TIU" class="is-strong">
+        <strong><span class="cardTag">TIU</span> Deret Angka Tabel</strong><span>10 benar · 0 peluang meningkat</span>
+        <div class="diag-bar in-view" aria-hidden="true"><span style="width:100%"></span></div>
       </li>
-      <li data-section="TKP">
-        <strong><span class="cardTag">TKP</span> Profesionalisme</strong><span>74/75 · 99%</span>
-        <div class="diag-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="99" aria-label="capaian 99 persen"><span style="width:99%"></span></div>
+      <li data-section="TIU" class="is-strong">
+        <strong><span class="cardTag">TIU</span> Perbandingan Kuantitatif</strong><span>10 benar · 0 peluang meningkat</span>
+        <div class="diag-bar in-view" aria-hidden="true"><span style="width:100%"></span></div>
       </li>
-      <li data-section="TIU">
-        <strong><span class="cardTag">TIU</span> Analogi gambar</strong><span>11/11 · 100%</span>
-        <div class="diag-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="capaian 100 persen"><span style="width:100%"></span></div>
+      <li data-section="TIU" class="is-strong">
+        <strong><span class="cardTag">TIU</span> Soal Cerita</strong><span>10 benar · 0 peluang meningkat</span>
+        <div class="diag-bar in-view" aria-hidden="true"><span style="width:100%"></span></div>
       </li>
-      <li data-section="TWK">
-        <strong><span class="cardTag">TWK</span> Nasionalisme</strong><span>10/10 · 100%</span>
-        <div class="diag-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="capaian 100 persen"><span style="width:100%"></span></div>
+      <li data-section="TIU" class="is-strong">
+        <strong><span class="cardTag">TIU</span> Kecukupan Data</strong><span>9 benar · 0 peluang meningkat</span>
+        <div class="diag-bar in-view" aria-hidden="true"><span style="width:100%"></span></div>
+      </li>
+      <li data-section="TIU" class="is-strong">
+        <strong><span class="cardTag">TIU</span> Penalaran Matriks</strong><span>8 benar · 0 peluang meningkat</span>
+        <div class="diag-bar in-view" aria-hidden="true"><span style="width:100%"></span></div>
+      </li>
+      <li data-section="TIU" class="is-strong">
+        <strong><span class="cardTag">TIU</span> Serial Gambar</strong><span>8 benar · 0 peluang meningkat</span>
+        <div class="diag-bar in-view" aria-hidden="true"><span style="width:100%"></span></div>
       </li>
     </ol>
   </section>
 
-  <section>
-    <h2>Latihan berikutnya</h2>
-    <div class="reco-card">
-      <h3>Berhitung: mulai dari pecahan</h3>
-      <p class="hint">Kamu sudah benar di 3 dari 5 soal.</p>
-      <a class="primary" href="/latihan-tiu-berhitung" aria-label="Latihan TIU: berhitung">Latihan TIU</a>
-    </div>
-    <div class="reco-card">
-      <h3>Deret angka: cek selisihnya</h3>
-      <p class="hint">Kamu sudah mengenali 6 dari 8 pola.</p>
-      <a class="primary" href="/latihan-tiu-deret-angka" aria-label="Latihan TIU: deret angka">Latihan TIU</a>
+  <section class="reco-card">
+    <h2>Tingkatkan area ini</h2>
+    <p class="hint">Prioritas TIU berdasarkan riwayat jawaban Anda.</p>
+    <div class="drill-links">
+      <a href="/latihan-tiu-berhitung.html">Berhitung</a>
+      <a href="/latihan-tiu-deret-angka.html">Deret Angka</a>
     </div>
   </section>
-  <aside class="meta">
-    <span class="milestone-chip">🏆 3× tryout berturut-turut</span>
-    <p>2 tryout lagi menuju lencana Konsisten.</p>
-  </aside>
-  <div class="next-action-bar">
-    <strong>Lanjut: Latihan TIU · 10 menit</strong>
-    <a class="primary" href="/latihan-tiu-berhitung">Mulai</a>
-  </div>
 </main>
 <footer><span><a href="/privacy" style="color:var(--mut)">Kebijakan Privasi</a> · </span><span>Lulus CPNS · @Lulus_cpns_bot · </span><span>KepmenPANRB 674/2026</span></footer>
-<script src="/assets/navigation.js"></script>
 </body>
 </html>
