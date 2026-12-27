@@ -1,4 +1,4 @@
-.admin { max-width: 860px; }
+.admin { max-width: var(--column); }
 .admin h1 { margin: 6px 0 12px; }
 .admin .card > b { font: 800 19px var(--display); color: var(--navy); }
 .admin .grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); }
@@ -10,3 +10,8 @@
 .admin .no { border: 1px solid var(--action); background: white; }
 .admin .no:hover { color: var(--error); border-color: var(--bad); }
 #msg { font-size: 14px; margin: 8px 0 15px; font-weight: 700; color: var(--navy); }
+.admin table { white-space: nowrap; }
+.payment-details { margin-block: 16px; }
+.payment-details > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; padding-block: 8px; border-bottom: 1px solid var(--line); }
+.payment-details dt { color: var(--mut); font-size: 13px; }
+.payment-details dd { font-weight: 800; font-variant-numeric: tabular-nums; }

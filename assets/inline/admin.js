@@ -14,7 +14,12 @@ async function api(p,body,method='GET'){
   return data;
 }
 const esc=s=>String(s??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
-function fmt(n){return 'Rp '+(+n).toLocaleString('id-ID')}
+function fmt(n){return Number.isFinite(Number(n))?'Rp '+Number(n).toLocaleString('id-ID'):'Nominal tidak tersedia'}
+function paymentTierLabel(tier,months){
+  return ({pro:'Pro · 1 bulan',ultra:'Ultra · 1 bulan',max:'Paket Lulus · 1 tahun'})[tier]
+    || `${String(tier||'Pro')} · ${months} bulan`;
+}
+let selectedPaymentAction = null;
 function adminFailure(box,error,retry,ownerOnly=false){
   box.replaceChildren();
   const p=document.createElement('p');
@@ -41,7 +46,7 @@ async function loadStats(){
     if(s.owner)cells.push(['Revenue (bukti asli)',fmt(s.revenue_approved)+' · '+s.payers+' pembayar'],['Pending bayar',s.pending_payments]);
     cells.push(['Affiliate approved',s.affiliates],['Referrals',s.referrals],['Bank soal',s.bank]);
     document.getElementById('stats').innerHTML=cells.map(c=>`<div class="stat"><b>${esc(c[1])}</b><span>${c[0]}</span></div>`).join('');
-    document.getElementById('msg').textContent='✅ Admin OK';
+    document.getElementById('msg').textContent='Admin siap digunakan.';
   }catch(e){
     adminFailure(document.getElementById('msg'),e,loadStats);
   }
@@ -50,25 +55,74 @@ async function loadPays(){
   try{
     const d=await api('/admin/payments');
     const box=document.getElementById('pays');
-    if(!d.pending.length){adminEmpty(box,'Tidak ada pembayaran menunggu. ✅');return;}
-    box.innerHTML='<table><tr><th>ID</th><th>Chat ID</th><th>Bulan</th><th>Nominal</th><th>Waktu</th><th>Tindakan</th></tr>'+
-      d.pending.map(p=>`<tr><td>${p.id}</td><td>${esc(String(p.chat_id))}</td><td>${p.months} bln · ${(p.tier||'pro').toUpperCase()}</td><td>${fmt(p.amount_idr)}</td><td>${esc(p.ts)}</td>
-      <td><button class="ok" aria-label="Setujui pembayaran ${p.id}" onclick="payAct('approve',${p.id},'${esc(String(p.chat_id))}',${p.months},'${p.tier||'pro'}')">Setujui</button><button class="no" aria-label="Tolak pembayaran ${p.id}" onclick="payAct('reject',${p.id},'${esc(String(p.chat_id))}')">Tolak</button></td></tr>`).join('')+'</table>';
+    if(!d.pending.length){adminEmpty(box,'Tidak ada pembayaran yang menunggu.');return;}
+    const table=document.createElement('table');
+    table.innerHTML='<thead><tr><th>ID</th><th>ID pengguna</th><th>Paket</th><th>Nominal</th><th>Waktu</th><th>Status</th><th>Tindakan</th></tr></thead>';
+    const tbody=document.createElement('tbody');
+    for(const payment of d.pending){
+      const row=document.createElement('tr');
+      const cells=[payment.id,String(payment.chat_id),paymentTierLabel(payment.tier||'pro',payment.months),fmt(payment.amount_idr),payment.ts,'Menunggu'];
+      for(const value of cells){const cell=document.createElement('td');cell.textContent=String(value??'');row.append(cell);}
+      const actions=document.createElement('td');
+      for(const action of ['approve','reject']){
+        const button=document.createElement('button');
+        button.className=action==='approve'?'ok':'no';
+        button.textContent=action==='approve'?'Setujui':'Tolak';
+        button.setAttribute('aria-label',`${button.textContent} pembayaran ${payment.id}`);
+        button.addEventListener('click',()=>payAct(action,payment.id,String(payment.chat_id),payment.months,payment.tier||'pro',payment.amount_idr));
+        actions.append(button);
+      }
+      row.append(actions);tbody.append(row);
+    }
+    table.append(tbody);box.replaceChildren(table);
   }catch(e){ adminFailure(document.getElementById('pays'),e,loadPays,e.status===404); }
 }
-async function payAct(act,id,chatId,months=1,tier='pro'){
-  if(!confirm((act==='approve'?'Setujui ':'Tolak ')+'pembayaran user '+chatId+'?'))return;
+function payAct(act,id,chatId,months=1,tier='pro',amount=0){
+  if(!['approve','reject'].includes(act))return;
+  selectedPaymentAction={act,id,chatId:String(chatId),months,tier,amount};
+  document.getElementById('paymentActionTitle').textContent=act==='approve'?'Setujui pembayaran?':'Tolak pembayaran?';
+  document.getElementById('paymentActionHelp').textContent=act==='approve'
+    ?'Paket akan diaktifkan setelah keputusan pembayaran diterima.'
+    :'Pembayaran ini akan ditandai ditolak setelah keputusan diterima.';
+  document.getElementById('paymentActionId').textContent=String(id);
+  document.getElementById('paymentActionUser').textContent=String(chatId);
+  document.getElementById('paymentActionPlan').textContent=paymentTierLabel(tier,months);
+  document.getElementById('paymentActionAmount').textContent=fmt(amount);
+  document.getElementById('paymentActionStatus').textContent='Menunggu verifikasi';
+  document.getElementById('paymentActionConfirm').textContent=act==='approve'?'Setujui pembayaran':'Tolak pembayaran';
+  document.getElementById('paymentActionConfirm').className='primary '+(act==='approve'?'gold':'');
+  const notice=document.getElementById('paymentActionMsg');notice.replaceChildren();notice.className='notice';
+  UiDialog.open(document.getElementById('paymentActionDialog'));
+}
+async function confirmPaymentAction(){
+  const selected=selectedPaymentAction;
+  if(!selected)return;
+  const button=document.getElementById('paymentActionConfirm'),dialog=document.getElementById('paymentActionDialog');
+  dialog.setAttribute('aria-busy','true');
+  dialog.querySelectorAll('button').forEach(item=>item.disabled=true);
+  const notice=document.getElementById('paymentActionMsg');notice.textContent='Mengirim keputusan…';
   // R3-H01: settle by the proof ROW ID — chat_id travels as a quoted string
   // (unquoted big IDs lose precision in JS and approve the wrong user)
-  try{ await api('/admin/payments/'+act,{payment_id:id,chat_id:String(chatId),months,tier},'POST'); loadPays(); loadStats(); }
-  catch(e){ adminFailure(document.getElementById('msg'),e,()=>{loadPays();loadStats();}); }
+  try{
+    await api('/admin/payments/'+selected.act,{payment_id:selected.id,chat_id:selected.chatId,months:selected.months,tier:selected.tier},'POST');
+    selectedPaymentAction=null;
+    UiDialog.close(dialog);
+    loadPays(); loadStats();
+  }catch(e){
+    notice.replaceChildren();notice.className='notice error';
+    notice.textContent=e instanceof TypeError?'Koneksi terputus. Keputusan belum dikonfirmasi. Coba lagi.':'Keputusan belum dikonfirmasi. '+(e.message||'Coba lagi.');
+  }finally{
+    dialog.setAttribute('aria-busy','false');
+    dialog.querySelectorAll('button').forEach(item=>item.disabled=false);
+    if(dialog.open) button.focus({preventScroll:true});
+  }
 }
 async function loadUsers(){
   try{
     const d=await api('/admin/users');
     if(!d.users.length){adminEmpty(document.getElementById('users'),'Belum ada akun yang bisa ditampilkan.');return;}
     document.getElementById('users').innerHTML='<table><tr><th>Chat ID</th><th>Username</th><th>Plan</th><th>Expired</th><th>Join</th><th>Blokir</th></tr>'+
-      d.users.map(u=>`<tr><td>${u.chat_id}</td><td>${esc(u.username)}</td><td><b class="cardTag">${esc(u.plan)}</b></td><td>${esc(u.plan_expires||'')}</td><td>${esc((u.joined||'').slice(0,16))}</td><td>${u.blocked?'🚫':''}</td></tr>`).join('')+'</table>';
+      d.users.map(u=>`<tr><td>${esc(String(u.chat_id))}</td><td>${esc(u.username)}</td><td><b class="cardTag">${esc(u.plan)}</b></td><td>${esc(u.plan_expires||'')}</td><td>${esc((u.joined||'').slice(0,16))}</td><td>${u.blocked?'Diblokir':'Aktif'}</td></tr>`).join('')+'</table>';
   }catch(e){ adminFailure(document.getElementById('users'),e,loadUsers); }
 }
 async function loadTryouts(){
@@ -76,7 +130,7 @@ async function loadTryouts(){
     const d=await api('/admin/tryouts');
     if(!d.tryouts.length){adminEmpty(document.getElementById('tryouts'),'Belum ada try-out yang tercatat.');return;}
     document.getElementById('tryouts').innerHTML='<table><tr><th>ID</th><th>Chat ID</th><th>Status</th><th>Mulai</th></tr>'+
-      d.tryouts.map(t=>`<tr><td>${t.id}</td><td>${t.chat_id}</td><td>${t.status}</td><td>${esc((t.started||'').slice(0,16))}</td></tr>`).join('')+'</table>';
+      d.tryouts.map(t=>`<tr><td>${esc(String(t.id))}</td><td>${esc(String(t.chat_id))}</td><td>${esc(t.status)}</td><td>${esc((t.started||'').slice(0,16))}</td></tr>`).join('')+'</table>';
   }catch(e){ adminFailure(document.getElementById('tryouts'),e,loadTryouts); }
 }
 loadStats(); loadPays(); loadUsers(); loadTryouts();

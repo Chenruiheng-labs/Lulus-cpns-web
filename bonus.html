@@ -109,7 +109,7 @@
 }
 </script>
 </head>
-<body>
+<body class="bonus-page">
 <a class="skip" href="#main">Langsung ke konten</a>
 <header class="hero">
   <div class="logoRow">
@@ -129,7 +129,8 @@
   </div>
 </header>
 <dialog id="drawer" aria-labelledby="menuTitle">
-  <div class="row"><h2 id="menuTitle">Menu</h2><button aria-label="Tutup menu" onclick="toggleMenu()">✕</button></div>
+  <div class="row"><h2 id="menuTitle">Menu</h2><button aria-label="Tutup menu" onclick="toggleMenu()">Tutup</button></div>
+  <a class="primary drawer-login" data-auth-link href="#login" onclick="toggleMenu()">Masuk / Daftar</a>
   <nav aria-label="Menu utama">
     <a data-channel href="https://t.me/lulus_cpns">Channel Telegram</a>
     <button id="logoutBtn" hidden onclick="toggleMenu();doLogout()">Keluar</button>
@@ -139,9 +140,21 @@
   <a href="/#drillCard">Drill</a><a href="/#tryoutCard">Tryout</a><a href="/skb">SKB</a><a href="/bonus">Bonus</a><a href="/upgrade">Upgrade</a>
 </nav>
 <main id="main">
+<section class="card" id="bonusPreview" aria-labelledby="bonusPreviewTitle">
+  <span class="cardTag">BONUS &amp; SYARAT</span>
+  <h2 id="bonusPreviewTitle">Kenali bonus sebelum masuk</h2>
+  <ul class="preview-list">
+    <li><strong>Trial Pro 3 hari.</strong> Semua fitur Pro terbuka selama 3 hari. Cek kelayakan klaim setelah masuk.</li>
+    <li><strong>Ultra gratis 1 hari setiap bulan.</strong> Tersedia untuk pengguna terdaftar, termasuk akses SKB dan tryout SKB selama 24 jam.</li>
+    <li><strong>Check-in beruntun.</strong> 3 hari mendapat 1× tryout SKD, 7 hari mendapat 1× tryout SKB.</li>
+    <li><strong>Undang 1 teman, dapatkan 1 hari Pro.</strong> Undangan melalui link Telegram dan Web sama-sama dihitung.</li>
+  </ul>
+  <details><summary>Program afiliasi</summary><p>Komisi 10% untuk pembelian Pro melalui kodemu. Syarat pendaftaran minimal 1.000 pengikut. Ajukan setelah masuk untuk diverifikasi admin.</p></details>
+  <a class="primary gold" href="#login">Masuk / Daftar untuk melihat bonusmu</a>
+</section>
 <section id="login" class="card">
   <h2>Masuk &amp; lanjut latihan</h2>
-  <p>Login pakai Telegram atau Google — akunmu langsung kepakai di sini.<br>Pro, streak, dan skor kamu tersambung otomatis.</p>
+  <p>Masuk dengan Telegram atau Google sekaligus mendaftarkan akunmu. Progres, streak, dan skor latihan tersimpan di akun setelah diterima server.</p>
   <div class="tgwrap"><script async src="https://telegram.org/js/telegram-widget.js?22"
     data-telegram-login="Lulus_cpns_bot" data-size="large" data-radius="12"
     data-onauth="onTelegramAuth(user)" data-request-access="write"></script></div>
@@ -170,7 +183,7 @@
   </section>
   <section class="card" id="trialCard">
     <span class="cardTag">GRATIS</span>
-    <h2>Trial PRO 3 hari — klaim gratis</h2>
+    <h2>Trial Pro 3 hari — klaim gratis</h2>
     <p>Semua fitur Pro terbuka gratis selama 3 hari.</p>
     <button class="primary" id="trialBtn" onclick="claimTrialCard()">Klaim Sekarang</button>
     <div id="trialMsg" class="notice" role="status"></div>
@@ -181,9 +194,9 @@
     <p>Link Telegram buka bot; link Web buka situs (teman bisa login Google/Telegram) — keduanya sama-sama dihitung.</p>
     <div class="links">
       <span id="refLink"></span>
-      <div class="actions"><button onclick="copyRef(0)" disabled>Copy link Telegram</button><button aria-label="Bagikan link Telegram" onclick="shareRef(0)" disabled>Bagikan</button></div>
+      <div class="actions"><button onclick="copyRef(0)" disabled>Salin link Telegram</button><button aria-label="Bagikan link Telegram" onclick="shareRef(0)" disabled>Bagikan</button></div>
       <span id="refLinkWeb"></span>
-      <div class="actions"><button onclick="copyRef(1)" disabled>Copy link Web</button><button aria-label="Bagikan link Web" onclick="shareRef(1)" disabled>Bagikan</button></div>
+      <div class="actions"><button onclick="copyRef(1)" disabled>Salin link Web</button><button aria-label="Bagikan link Web" onclick="shareRef(1)" disabled>Bagikan</button></div>
     </div>
     <p>Teman terdaftar: <b id="refCount">—</b> · jadi Pro: <b id="refPro">—</b></p>
     <button class="primary" id="claimBtn" hidden onclick="claimDays()"></button>
@@ -206,12 +219,30 @@
 </div>
 <nav class="chips" aria-label="Panduan"><a href="/panduan-cpns-2026">Panduan</a><a href="/rangkuman-materi-skd">Rangkuman</a><a href="/cara-belajar-cpns-pemula">Cara Belajar</a><a href="/cek-hasil-skd">Hasil SKD</a></nav>
 </main>
-<footer><span><a href="/privacy">Kebijakan Privasi</a> · </span><span>Lulus CPNS · @Lulus_cpns_bot · </span><span>KepmenPANRB 674/2026</span></footer>
+<footer class="site-footer">
+  <div class="footer-original"><span><a href="/privacy">Kebijakan Privasi</a> · </span><span>Lulus CPNS · @Lulus_cpns_bot · </span><span>KepmenPANRB 674/2026</span></div>
+  <div class="footer-columns" aria-label="Tautan situs">
+    <div class="footer-brand">
+      <a class="footer-logo" href="/" aria-label="Lulus CPNS — beranda"><img src="/favicon.svg" width="34" height="34" alt=""><span>LULUS CPNS</span></a>
+      <p>Teman latihan SKD dan SKB CPNS melalui web dan bot Telegram.</p>
+    </div>
+    <div class="footer-group"><h2>Menu</h2><a href="/">Beranda</a><a href="/latihan-soal-skd.html">Latihan SKD</a><a href="/skb.html">Latihan SKB</a><a href="/upgrade.html">Upgrade</a></div>
+    <div class="footer-group"><h2>Bantuan</h2><a href="/panduan-cpns-2026.html">Panduan CPNS</a><a href="/rangkuman-materi-skd.html">Rangkuman SKD</a><a href="/cara-belajar-cpns-pemula.html">Cara belajar</a><a href="/cek-hasil-skd.html">Cek hasil SKD</a></div>
+    <div class="footer-group"><h2>Legal</h2><a href="/privacy.html">Kebijakan privasi</a><a href="https://t.me/Lulus_cpns_bot">@Lulus_cpns_bot</a><span>KepmenPANRB 674/2026</span></div>
+  </div>
+  <p class="footer-bottom">Lulus CPNS · latihan berbasis soal dan simulasi CAT</p>
+</footer>
 <dialog id="tryoutOverlay" aria-label="Tryout CAT">
   <div id="tQuiz">
     <div class="clockRow row"><h2 id="tTitle">Tryout CAT</h2><b id="tClock" role="timer"></b></div>
     <div class="row hint"><span>Soal <b id="tQnum"></b>/<span id="tTotal"></span></span><span id="tProg"></span></div>
     <progress id="progress" aria-label="Soal terjawab"></progress>
+    <p id="tSaveStatus" class="save-status" role="status" aria-live="polite"></p>
+    <div class="tryout-tools">
+      <button type="button" id="tQuestionOpen" aria-haspopup="dialog" aria-controls="tQuestionPanel" onclick="showTryoutQuestions()">Daftar Soal</button>
+      <button type="button" id="tDoubt" aria-pressed="false" onclick="toggleTryoutDoubt()">Tandai Ragu-ragu</button>
+      <button type="button" id="tSubmitOpen" aria-haspopup="dialog" aria-controls="tSubmitDialog" onclick="showTryoutSubmit()">Kumpulkan</button>
+    </div>
     <div class="card">
       <span class="cardTag" id="tSec"></span>
       <p class="stem" id="tStem" tabindex="-1"></p>
@@ -226,7 +257,27 @@
   </div>
   <div id="tScore" class="card" tabindex="-1" hidden></div>
 </dialog>
-<script src="/assets/navigation.js?v=nx2"></script>
+<dialog id="tQuestionPanel" class="ui-dialog" aria-labelledby="tQuestionTitle" aria-describedby="tQuestionHelp" tabindex="-1">
+  <div class="row"><h2 id="tQuestionTitle">Daftar Soal</h2><button type="button" autofocus aria-label="Tutup daftar soal" onclick="UiDialog.close(byId('tQuestionPanel'))">Tutup</button></div>
+  <p id="tQuestionHelp" class="hint">Pilih nomor untuk membuka soal. Setiap nomor menunjukkan status kosong, dijawab, atau ragu-ragu. Soal saat ini berlabel Aktif.</p>
+  <div id="tQuestionGrid" class="question-grid" role="group" aria-label="Nomor dan status soal"></div>
+</dialog>
+<dialog id="tSubmitDialog" class="ui-dialog" aria-labelledby="tSubmitTitle" aria-describedby="tSubmitHelp" tabindex="-1">
+  <h2 id="tSubmitTitle">Kumpulkan tryout?</h2>
+  <p id="tSubmitHelp" class="hint">Periksa kembali jawabanmu. Soal ragu-ragu dapat termasuk soal dijawab maupun kosong. Setelah dikumpulkan, sesi berakhir.</p>
+  <dl class="submit-summary">
+    <div><dt>Terjawab</dt><dd id="tSubmitAnswered">0</dd></div>
+    <div><dt>Kosong</dt><dd id="tSubmitEmpty">0</dd></div>
+    <div><dt>Ragu-ragu</dt><dd id="tSubmitDoubts">0</dd></div>
+    <div><dt>Waktu tersisa</dt><dd id="tSubmitTime" role="timer">—</dd></div>
+  </dl>
+  <div id="tSubmitMsg" class="notice" role="status"></div>
+  <button type="button" id="tCheckEmpty" class="quiet" onclick="checkFirstEmptyTryout()">Periksa Soal Kosong</button>
+  <button type="button" class="quiet" autofocus onclick="UiDialog.close(byId('tSubmitDialog'))">Kembali Mengerjakan</button>
+  <button type="button" id="tSubmitConfirm" class="primary gold" onclick="finishTryout()">Kumpulkan Sekarang</button>
+</dialog>
+<script src="/assets/dialogs.js"></script>
+<script src="/assets/navigation.js?v=nx3"></script>
 <script src="/assets/app.js"></script>
 <script src="/assets/google.js"></script>
 <script src="/assets/guest.js"></script>

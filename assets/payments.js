@@ -4,10 +4,16 @@ const TIER_PRICE = {pro:30000, ultra:70000, max:150000};
 function showPlans(me) {
   paymentDraft = null;
   const pending = !!me.pending_payment;
+  window.PaymentStatusUI?.render(pending ? {stage: 'submitted'} : null);
   byId('proofFile').value = '';
   byId('pendArea').hidden = !pending;
   byId('planBtns').hidden = pending;
   byId('payArea').hidden = true;
+  const comparisonLink = byId('planComparisonCta');
+  if (comparisonLink) {
+    comparisonLink.href = pending ? '#pendArea' : '#planBtns';
+    comparisonLink.textContent = pending ? 'Lihat status pembayaran' : 'Pilih paket Pro atau Ultra';
+  }
   const notes = {
     max:'Kamu sudah <b>Paket Lulus</b> — semua fitur terbuka!',
     ultra:'Kamu sudah <b>Ultra</b> — naik ke Paket Lulus untuk tryout SKD 10×/hari dan SKB 10×/hari selama 1 tahun.',
@@ -55,6 +61,7 @@ async function sendProof() {
     byId('proofFile').value = '';
     byId('planBtns').hidden = byId('payArea').hidden = true;
     byId('pendArea').hidden = false;
+    window.PaymentStatusUI?.render({stage: 'submitted'});
     jumpTo('pendArea');
   } catch (e) { showError(msg, e, sendProof); }
   finally { buttons.forEach(b => b.disabled = false); }

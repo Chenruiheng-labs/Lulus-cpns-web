@@ -1,24 +1,100 @@
 let T = null;
+let tryoutOwner = null;
+const LOCAL_TRYOUT = 'luluscpns.tryout.v1';
 const exam = byId('tryoutOverlay');
-exam.addEventListener('cancel', e => {
-  e.preventDefault();
+exam.addEventListener('cancel', event => {
+  event.preventDefault();
   if (!byId('tScore').hidden) closeTryout();
+  else showTryoutSubmit();
 });
+
+async function localTryoutOwner(me) {
+  const id = me?.chat_id ?? me?.id;
+  if (id != null) return 'account:' + String(id);
+  // Scope the local copy to this login without duplicating its credential.
+  const token = sessTok();
+  if (!token || !window.crypto?.subtle) return 'browser';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+  return 'login:' + [...new Uint8Array(digest)].map(n => n.toString(16).padStart(2, '0')).join('');
+}
+
+function readLocalTryout() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LOCAL_TRYOUT));
+    if (!saved || saved.version !== 1 || !tryoutOwner || saved.owner !== tryoutOwner) return null;
+    const count = saved.questions?.length;
+    if (!count || !saved.session || !Array.isArray(saved.sections) || saved.sections.length !== count
+        || !saved.questions.every(q => q && typeof q.stem === 'string' && Array.isArray(q.options))
+        || !Array.isArray(saved.answers) || saved.answers.length !== count
+        || !saved.answers.every((a, i) => a === null || (Number.isInteger(a) && a >= 0 && a < saved.questions[i].options.length))
+        || !Array.isArray(saved.doubts) || saved.doubts.length !== count || !saved.doubts.every(v => typeof v === 'boolean')
+        || !Array.isArray(saved.acknowledged) || saved.acknowledged.length !== count || !saved.acknowledged.every(v => typeof v === 'boolean')
+        || !Number.isInteger(saved.q) || saved.q < 0 || saved.q >= count
+        || !Number.isFinite(saved.startedAt) || !Number.isFinite(saved.deadline)
+        || saved.deadline <= saved.startedAt) return null;
+    if (saved.deadline <= Date.now()) {
+      localStorage.removeItem(LOCAL_TRYOUT);
+      return null;
+    }
+    return saved;
+  } catch { return null; }
+}
+
+function forgetLocalTryout(session) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LOCAL_TRYOUT));
+    if (saved?.session === session.session && saved.owner === session.owner) localStorage.removeItem(LOCAL_TRYOUT);
+    sessionStorage.removeItem('tryout');
+  } catch { /* Storage can be blocked. */ }
+}
+
+function saveLocalTryout() {
+  if (!T || T.complete) return;
+  const {session, owner, questions, sections, branch, answers, doubts, acknowledged, q, startedAt, deadline, minutes} = T;
+  try {
+    if (!owner) throw new Error('Local owner unavailable');
+    localStorage.setItem(LOCAL_TRYOUT, JSON.stringify({version: 1, session, owner, questions, sections, branch,
+      answers, doubts, acknowledged, q, startedAt, deadline, minutes}));
+    T.locallySaved = true;
+  } catch { T.locallySaved = false; }
+  updateTryoutSaveStatus();
+}
+
+function updateTryoutSaveStatus() {
+  if (!T) return;
+  const pending = T.answers.filter((answer, i) => answer !== null && !T.acknowledged[i]).length;
+  byId('tSaveStatus').textContent = (navigator.onLine === false ? 'Offline. ' : '')
+    + (T.locallySaved ? 'Tersimpan di perangkat ini.' : 'Penyimpanan perangkat tidak tersedia. Salinan lokal belum tersimpan.')
+    + (pending ? ` ${pending} jawaban belum dikonfirmasi server.` : '')
+    + ' Salinan lokal tidak tersinkron antarperangkat.';
+}
+
+async function resumeLocalTryout(me) {
+  tryoutOwner = await localTryoutOwner(me).catch(() => null);
+  if (T) return;
+  const saved = readLocalTryout();
+  if (!saved) return;
+  openTryout(saved, saved);
+  byId('tMsg').textContent = 'Sesi dilanjutkan dari perangkat ini. Waktu tetap dihitung sejak sesi dimulai.';
+  if (navigator.onLine !== false) {
+    try { await sendPendingTryoutAnswers(T); }
+    catch (error) { showTryoutAnswerError(error); }
+  }
+}
+
 
 function showTryoutLogin(msg) {
   byId('login').hidden = byId('signIn').hidden = false;
   msg.className = 'notice';
-  msg.textContent = msg.id === 'startMsg'
-    ? 'Masuk dulu untuk mulai tryout — lewat Telegram atau Google di pojok atas.'
-    : 'Sesi login habis — masuk lagi untuk mengirim jawaban.';
+  msg.textContent = 'Masuk dulu untuk mulai tryout — lewat Telegram atau Google di pojok atas.';
   const login = document.createElement('button');
   login.type = 'button';
   login.className = 'primary gold';
   login.textContent = 'Masuk';
   login.addEventListener('click', () => {
     if (exam.open) {
-      // The login widgets are inert behind a modal. Keep the answers and original deadline.
-      clearInterval(T.timer);
+      // Keep answers, local copy and the original deadline while logging in.
+      if (T?.timer) clearInterval(T.timer);
       exam.close();
     }
     jumpTo('login');
@@ -27,175 +103,302 @@ function showTryoutLogin(msg) {
   msg.scrollIntoView?.({block:'nearest'});
 }
 
-const qnav = byId('qnav'), qnavToggle = byId('qnavToggle');
-function setQnavOpen(open) {
-  qnav.hidden = !open;
-  qnavToggle.setAttribute('aria-expanded', String(open));
-}
-qnavToggle?.addEventListener('click', () => {
-  setQnavOpen(qnav.hidden);
-  if (!qnav.hidden) qnav.scrollIntoView?.({block:'nearest'});
-});
-
 async function startTryout(branch) {
   const msg = byId('startMsg');
   clearNotice(msg);
-  if (!sessTok()) return showTryoutLogin(msg);
   const button = document.querySelector('#tryoutCard button, #skbCard .gold');
-  button.disabled = true;
+  if (T || button?.disabled) return;
+  if (button) button.disabled = true;
   try {
+    const saved = readLocalTryout();
+    if (saved) return openTryout(saved, saved);
     const s = branch ? await api('/skb/tryout/start', {branch}, 'POST') : await api('/tryout/start', {}, 'POST');
-    try { sessionStorage.setItem('tryout', JSON.stringify(s)); } catch {}
     openTryout(s);
-  } catch (e) {
-    if (e.status === 401) return showTryoutLogin(msg);
-    showError(msg, e);
+  } catch (error) {
+    if (error.status === 401) { showTryoutLogin(msg); return; }
+    showError(msg, error);
   }
-  finally { button.disabled = false; }
+  finally { if (button) button.disabled = false; }
 }
-function openTryout(s) {
-  const startedAt = Date.now();
-  T = {session:s.session, questions:s.questions, sections:s.sections, branch:s.branch,
-    answers:new Array(s.questions.length).fill(null), startedAt, q:0, timer:null, minutes:s.minutes || 100,
-    deadline:startedAt + (s.minutes || 100) * 60000};
+
+function openTryout(s, saved) {
+  const startedAt = saved?.startedAt ?? Date.now();
+  T = {session: s.session, owner: tryoutOwner, questions: s.questions, sections: s.sections, branch: s.branch,
+    answers: saved?.answers ?? new Array(s.questions.length).fill(null),
+    doubts: saved?.doubts ?? new Array(s.questions.length).fill(false),
+    acknowledged: saved?.acknowledged ?? new Array(s.questions.length).fill(false),
+    startedAt, q: saved?.q ?? 0, timer: null, minutes: s.minutes || 100,
+    deadline: saved?.deadline ?? startedAt + (s.minutes || 100) * 60000};
   byId('tScore').hidden = true;
   byId('tQuiz').hidden = false;
-  byId('tTitle').textContent = s.branch ? 'Try-out SKB' : 'Tryout CAT';
+  byId('tTitle').textContent = s.branch ? 'Tryout SKB' : 'Tryout CAT';
   byId('tTotal').textContent = s.questions.length;
   byId('progress').max = s.questions.length;
-  if (qnav) {
-    setQnavOpen(window.matchMedia('(min-width: 480px)').matches);
-    qnav.replaceChildren(...s.questions.map((_, i) => {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.textContent = i + 1;
-      chip.addEventListener('click', () => jumpTQ(i));
-      return chip;
-    }));
-  }
-  resumeTryout();
-}
-function resumeTryout() {
-  if (!T || exam.open) return;
   clearNotice(byId('tMsg'));
-  renderTQ();
+  clearNotice(byId('tSubmitMsg'));
   exam.showModal();
+  renderTQ();
+  saveLocalTryout();
   T.timer = setInterval(tTick, 1000);
   tTick();
+  byId('tStem').focus({preventScroll: true});
 }
-function tTick() {
+
+function tryoutTimeLeft() {
   const seconds = Math.max(0, Math.ceil((T.deadline - Date.now()) / 1000));
-  byId('tClock').textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`;
-  if (!seconds) {
-    clearInterval(T.timer);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
+function tTick() {
+  if (!T || T.complete) return;
+  byId('tClock').textContent = tryoutTimeLeft();
+  if (byId('tSubmitDialog').open) byId('tSubmitTime').textContent = tryoutTimeLeft();
+  if (Date.now() >= T.deadline && !T.expiryHandled) {
+    T.expiryHandled = true;
     finishTryout();
   }
 }
+
+function updateTryoutOverview() {
+  if (!T) return;
+  const done = T.answers.filter(answer => answer !== null).length;
+  const doubts = T.doubts.filter(Boolean).length;
+  byId('progress').value = done;
+  byId('tProg').textContent = `${done}/${T.questions.length} terjawab · ${doubts} ragu-ragu`;
+  const mark = byId('tDoubt');
+  mark.setAttribute('aria-pressed', String(T.doubts[T.q]));
+  mark.textContent = T.doubts[T.q] ? 'Hapus Tanda Ragu-ragu' : 'Tandai Ragu-ragu';
+  mark.disabled = !!T.finishing || Date.now() >= T.deadline;
+  if (byId('tQuestionPanel').open) renderQuestionGrid();
+  if (byId('tSubmitDialog').open) updateTryoutSummary();
+  updateTryoutSaveStatus();
+}
+
 function renderTQ() {
   const i = T.q, q = T.questions[i];
   byId('tSec').textContent = T.sections[i];
   byId('tQnum').textContent = i + 1;
   renderStem(byId('tStem'), q);
   renderOptions(byId('tOpts'), q.options, pickT, 'tOpt');
-  if (T.answers[i] !== null) {
-    for (const b of byId('tOpts').children) b.disabled = true;
-    markOption(byId('tOpts').children[T.answers[i]], 'picked');
-  }
+  const locked = T.answers[i] !== null || T.finishing || Date.now() >= T.deadline;
+  for (const button of byId('tOpts').children) button.disabled = !!locked;
+  if (T.answers[i] !== null) markOption(byId('tOpts').children[T.answers[i]], 'picked');
   const last = i === T.questions.length - 1;
-  byId('tPrev').disabled = i === 0;
-  byId('tNext').disabled = byId('tNextBtn').disabled = false;
+  byId('tPrev').disabled = i === 0 || !!T.finishing;
+  byId('tNext').disabled = byId('tNextBtn').disabled = !!T.finishing;
   byId('tNext').hidden = !last;
   byId('tNextBtn').hidden = last;
-  const done = T.answers.filter(a => a !== null).length;
-  byId('progress').value = done;
-  byId('tProg').textContent = `${done}/${T.questions.length} terjawab`;
-  if (qnav) T.answers.forEach((answer, n) => {
-    const chip = qnav.children[n];
-    chip.classList.toggle('answered', answer !== null);
-    chip.setAttribute('aria-current', n === i ? 'step' : 'false');
-    chip.setAttribute('aria-label', `Soal ${n + 1}, ${answer !== null ? 'terjawab' : 'belum dijawab'}`);
-  });
+  byId('tSubmitOpen').disabled = !!T.finishing;
+  updateTryoutOverview();
 }
-async function pickT(oi) {
-  const i = T.q;
-  if (T.answers[i] !== null || T.saving || T.finishing) return;
-  if (!sessTok()) return showTryoutLogin(byId('tMsg'));
-  clearNotice(byId('tMsg'));
-  T.answers[i] = oi;
-  renderTQ();
-  // Finish must wait for the last answer. Allow a retry only if saving failed.
-  const session = T;
-  for (const b of exam.querySelectorAll('.examNav button')) b.disabled = true;
-  session.saving = api('/tryout/answer', {session:T.session, qnum:i + 1, item_id:T.questions[i].id, chosen:oi}, 'POST');
+
+async function sendPendingTryoutAnswers(session) {
+  if (session.saving) return session.saving;
+  session.saving = (async () => {
+    let i;
+    while ((i = session.answers.findIndex((answer, index) => answer !== null && !session.acknowledged[index])) !== -1) {
+      if (Date.now() >= session.deadline) return;
+      if (navigator.onLine === false) throw new TypeError('Offline');
+      await api('/tryout/answer', {session: session.session, qnum: i + 1, item_id: session.questions[i].id,
+        chosen: session.answers[i]}, 'POST');
+      session.acknowledged[i] = true;
+      if (T === session) saveLocalTryout();
+    }
+  })();
   try { await session.saving; }
-  catch (e) {
-    session.answers[i] = null;
-    if (e.status === 401) showTryoutLogin(byId('tMsg'));
-    else showError(byId('tMsg'), e);
-  } finally {
+  finally {
     session.saving = null;
-    if (T === session && !session.finishing) renderTQ();
+    if (T === session) updateTryoutOverview();
   }
 }
-function tNav(d) {
-  if (!d) return finishTryout();
-  jumpTQ(T.q + d);
+
+function showTryoutAnswerError(error) {
+  if (!T || T.complete) return;
+  const message = new Error('Jawaban belum dikonfirmasi server. '
+    + (T.locallySaved ? 'Salinan jawaban tetap tersimpan di perangkat ini. ' : '')
+    + 'Periksa koneksi lalu coba kirim lagi.');
+  message.status = error.status;
+  showError(byId('tMsg'), message, async () => {
+    try { await sendPendingTryoutAnswers(T); }
+    catch (retryError) { showTryoutAnswerError(retryError); }
+  });
 }
-function jumpTQ(next) {
-  if (T.saving || T.finishing) return;
-  if (next < 0 || next >= T.questions.length) return;
-  T.q = next;
+
+async function pickT(choice) {
+  const session = T;
+  if (!session || session.answers[session.q] !== null || session.finishing || Date.now() >= session.deadline) return;
   clearNotice(byId('tMsg'));
+  session.answers[session.q] = choice;
+  saveLocalTryout();
   renderTQ();
-  exam.scrollTop = 0;
-  byId('tStem').focus({preventScroll:true});
+  byId('tStem').focus({preventScroll: true});
+  try { await sendPendingTryoutAnswers(session); }
+  catch (error) { if (T === session) showTryoutAnswerError(error); }
 }
+
+function goToTryoutQuestion(index) {
+  if (!T || T.finishing || index < 0 || index >= T.questions.length) return;
+  T.q = index;
+  saveLocalTryout();
+  renderTQ();
+  UiDialog.close(byId('tQuestionPanel'));
+  UiDialog.close(byId('tSubmitDialog'));
+  exam.scrollTop = 0;
+  byId('tStem').focus({preventScroll: true});
+}
+
+function tNav(delta) {
+  if (!T || T.finishing) return;
+  if (!delta) return showTryoutSubmit();
+  goToTryoutQuestion(T.q + delta);
+}
+
+function toggleTryoutDoubt() {
+  if (!T || T.finishing || Date.now() >= T.deadline) return;
+  T.doubts[T.q] = !T.doubts[T.q];
+  saveLocalTryout();
+  updateTryoutOverview();
+}
+
+function tryoutReturnFocus() {
+  return byId(byId('tQuiz').hidden ? 'tScore' : 'tStem');
+}
+
+function renderQuestionGrid() {
+  const grid = byId('tQuestionGrid');
+  grid.replaceChildren();
+  T.questions.forEach((question, i) => {
+    const answered = T.answers[i] !== null;
+    const active = T.q === i;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'question-number' + (answered ? ' is-answered' : '') + (T.doubts[i] ? ' is-doubt' : '');
+    button.setAttribute('aria-label', `Soal ${i + 1}, ${active ? 'aktif, ' : ''}${answered ? 'dijawab' : 'kosong'}${T.doubts[i] ? ', ragu-ragu' : ''}`);
+    if (active) button.setAttribute('aria-current', 'true');
+    button.innerHTML = `<b aria-hidden="true">${i + 1}</b><span aria-hidden="true">${T.doubts[i] ? 'Ragu' : answered ? 'Dijawab' : 'Kosong'}</span><small aria-hidden="true">${active ? 'Aktif' : '&nbsp;'}</small>`;
+    button.onclick = () => goToTryoutQuestion(i);
+    grid.append(button);
+  });
+}
+
+function showTryoutQuestions() {
+  if (!T || T.finishing) return;
+  renderQuestionGrid();
+  UiDialog.open(byId('tQuestionPanel'), tryoutReturnFocus);
+}
+
+function updateTryoutSummary() {
+  const answered = T.answers.filter(answer => answer !== null).length;
+  const empty = T.questions.length - answered;
+  byId('tSubmitAnswered').textContent = answered;
+  byId('tSubmitEmpty').textContent = empty;
+  byId('tSubmitDoubts').textContent = T.doubts.filter(Boolean).length;
+  byId('tSubmitTime').textContent = tryoutTimeLeft();
+  byId('tCheckEmpty').disabled = !empty || !!T.finishing;
+}
+
+function showTryoutSubmit() {
+  if (!T || T.finishing || T.complete) return;
+  if (Date.now() >= T.deadline) return finishTryout();
+  updateTryoutSummary();
+  clearNotice(byId('tSubmitMsg'));
+  UiDialog.open(byId('tSubmitDialog'), tryoutReturnFocus);
+}
+
+function checkFirstEmptyTryout() {
+  if (!T) return;
+  const index = T.answers.findIndex(answer => answer === null);
+  if (index !== -1) goToTryoutQuestion(index);
+}
+
+function setTryoutSubmitting(busy) {
+  const dialog = byId('tSubmitDialog');
+  dialog.setAttribute('aria-busy', String(busy));
+  dialog.querySelectorAll('button').forEach(button => { button.disabled = busy; });
+  byId('tSubmitConfirm').textContent = busy ? 'Mengumpulkan…' : 'Kumpulkan Sekarang';
+  byId('tQuestionOpen').disabled = busy;
+  updateTryoutSummary();
+  renderTQ();
+}
+
 async function finishTryout() {
   const session = T;
-  if (!session || session.finishing) return;
-  if (!sessTok()) return showTryoutLogin(byId('tMsg'));
-  const unanswered = session.answers.filter(a => a === null).length;
-  if (Date.now() < session.deadline && unanswered && !confirm(`${unanswered} soal belum dijawab. Kumpulkan sekarang?`)) return;
+  if (!session || session.finishing || session.complete) return;
   session.finishing = true;
-  clearInterval(session.timer);
-  session.finishedAt = Math.min(Date.now(), session.deadline);
+  clearNotice(byId('tSubmitMsg'));
+  clearNotice(byId('tMsg'));
+  setTryoutSubmitting(true);
+  let finishingOnServer = false;
   try {
-    if (session.saving) await session.saving.catch(() => {});
+    try { await sendPendingTryoutAnswers(session); }
+    catch (error) { if (Date.now() < session.deadline) throw error; }
+    finishingOnServer = true;
+    session.finishedAt = Math.min(Date.now(), session.deadline);
     const res = await api('/tryout/finish/' + session.session);
+    clearInterval(session.timer);
+    session.complete = true;
+    forgetLocalTryout(session);
     byId('tQuiz').hidden = true;
+    UiDialog.close(byId('tQuestionPanel'));
+    UiDialog.close(byId('tSubmitDialog'));
     const box = byId('tScore');
     box.hidden = false;
     renderResult(box, res);
-    box.focus({preventScroll:true});
-    exam.scrollTop = 0;
-    try { sessionStorage.removeItem('tryout'); } catch {}
-  } catch (e) {
-    session.finishing = false;
-    if (e.status === 401) {
-      if (Date.now() < session.deadline) session.timer = setInterval(tTick, 1000);
-      return showTryoutLogin(byId('tMsg'));
+    if (session.answers.some((answer, i) => answer !== null && !session.acknowledged[i])) {
+      const notice = document.createElement('p');
+      notice.className = 'note';
+      notice.textContent = 'Sebagian jawaban belum dikonfirmasi server saat waktu habis. Hasil ini mengikuti jawaban yang diterima server.';
+      box.prepend(notice);
     }
-    const ended = e.status === 404;
-    if (ended || Date.now() >= session.deadline) {
-      // The server may have closed the session while this tab was in the background.
+    box.focus({preventScroll: true});
+    exam.scrollTop = 0;
+  } catch (error) {
+    session.finishing = false;
+    if (error.status === 401 && !finishingOnServer) {
+      showTryoutLogin(byId('tSubmitDialog').open ? byId('tSubmitMsg') : byId('tMsg'));
+      return;
+    }
+    const ended = error.status === 404 || error.status === 401;
+    if (finishingOnServer && (ended || Date.now() >= session.deadline)) {
+      clearInterval(session.timer);
+      if (ended) forgetLocalTryout(session);
       byId('tQuiz').hidden = true;
+      UiDialog.close(byId('tQuestionPanel'));
+      UiDialog.close(byId('tSubmitDialog'));
       const box = byId('tScore');
       box.hidden = false;
-      box.innerHTML = '<h2>Hasil try-out belum bisa dibuka</h2><div role="status"></div><button class="primary" onclick="closeTryout()">Tutup</button>';
-      showError(box.querySelector('[role="status"]'), e, ended ? null : finishTryout);
+      box.innerHTML = '<h2>Hasil tryout belum bisa dibuka</h2><div role="status"></div><button class="primary" onclick="closeTryout()">Tutup</button>';
+      showError(box.querySelector('[role="status"]'), error, ended ? null : finishTryout);
       box.focus();
     } else {
-      showError(byId('tMsg'), e, finishTryout);
-      session.timer = setInterval(tTick, 1000);
+      const box = byId('tSubmitDialog').open ? byId('tSubmitMsg') : byId('tMsg');
+      showError(box, new Error('Tryout belum terkumpul. Periksa koneksi lalu coba lagi. '
+        + (session.locallySaved ? 'Salinan jawaban tersimpan di perangkat ini.' : 'Penyimpanan lokal tidak tersedia.')), finishTryout);
     }
+  } finally {
+    if (!session.complete && !byId('tQuiz').hidden) setTryoutSubmitting(false);
   }
 }
+
 function closeTryout() {
   if (T?.timer) clearInterval(T.timer);
+  UiDialog.close(byId('tQuestionPanel'));
+  UiDialog.close(byId('tSubmitDialog'));
   exam.close();
   T = null;
   boot();
 }
+
+window.addEventListener('pagehide', saveLocalTryout);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveLocalTryout(); });
+window.addEventListener('offline', updateTryoutSaveStatus);
+window.addEventListener('online', async () => {
+  updateTryoutSaveStatus();
+  const session = T;
+  if (!session || session.complete || session.finishing || Date.now() >= session.deadline) return;
+  try { await sendPendingTryoutAnswers(session); }
+  catch (error) { if (T === session) showTryoutAnswerError(error); }
+});
 
 function skdResult(res) {
   // The finish response gives TKP's maximum. The exam itself carries the
@@ -230,7 +433,8 @@ function renderResult(box, res) {
       <div class="results">${breakdown || '<p class="empty">Rincian skor belum tersedia. Coba buka hasilnya lagi nanti.</p>'}</div>
       <p>Terjawab: <b>${resultCount(res)}</b> soal · skor tersimpan di dashboard.</p>`;
   } else {
-    SkdUI.finish(box, res, skdResult(res), T);
+    const confirmedExam = {...T, answers: T.answers.map((answer, i) => T.acknowledged[i] ? answer : null)};
+    SkdUI.finish(box, res, skdResult(res), confirmedExam);
   }
   const actions = document.createElement('div');
   actions.className = 'actions';

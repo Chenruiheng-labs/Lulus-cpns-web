@@ -42,6 +42,23 @@ function menuPick(item) {
 function buildMenu() {
   if (!drawer || !burger) return;
   const menu = drawer.querySelector('nav');
+  let login = drawer.querySelector('[data-auth-link]');
+  if (!login) {
+    login = document.createElement('a');
+    login.className = 'primary drawer-login';
+    login.dataset.authLink = '';
+    login.textContent = 'Masuk / Daftar';
+    menu.before(login);
+  }
+  login.href = document.getElementById('login') ? '#login' : '/#login';
+  login.onclick = event => {
+    drawer.close();
+    if (document.getElementById('login')) {
+      event.preventDefault();
+      jumpTo('login');
+    }
+  };
+  login.hidden = !!document.getElementById('signIn')?.hidden;
   menu.querySelectorAll('[data-destination]').forEach(el => el.remove());
   const entries = [
     ['Drill cepat', 'drillCard'], ['Tryout CAT (1x gratis)', 'tryoutCard'],
@@ -81,3 +98,28 @@ if (drawer && burger) {
 }
 buildMenu();
 window.addEventListener('hashchange', buildMenu);
+
+const accountLink = document.getElementById('signIn');
+if (accountLink && drawer) new MutationObserver(() => {
+  const login = drawer.querySelector('[data-auth-link]');
+  if (login) login.hidden = accountLink.hidden;
+}).observe(accountLink, {attributes: true, attributeFilter: ['hidden']});
+
+// Content pages share a direct route to sign in even when they have no account row.
+const siteHeader = document.querySelector('body > header');
+if (siteHeader && !siteHeader.querySelector('#signIn, a[href$="#login"]')) {
+  const login = document.createElement('a');
+  login.className = 'header-login';
+  login.href = '/#login';
+  login.textContent = 'Masuk';
+  (siteHeader.querySelector('nav') || siteHeader).append(login);
+}
+
+const stickyNavigation = document.getElementById('appNav');
+function updateAnchorOffset() {
+  const height = stickyNavigation ? Math.ceil(stickyNavigation.getBoundingClientRect().height) : 0;
+  document.documentElement.style.setProperty('--anchor-offset', `${height + 16}px`);
+}
+updateAnchorOffset();
+if (stickyNavigation && window.ResizeObserver) new ResizeObserver(updateAnchorOffset).observe(stickyNavigation);
+window.addEventListener('resize', updateAnchorOffset);

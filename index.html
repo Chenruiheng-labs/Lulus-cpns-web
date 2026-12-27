@@ -139,7 +139,7 @@
 }
 </script>
 </head>
-<body>
+<body class="home-page">
 <a class="skip" href="#main">Langsung ke konten</a>
 <header class="hero">
   <div class="logoRow">
@@ -159,7 +159,8 @@
   </div>
 </header>
 <dialog id="drawer" aria-labelledby="menuTitle">
-  <div class="row"><h2 id="menuTitle">Menu</h2><button aria-label="Tutup menu" onclick="toggleMenu()">✕</button></div>
+  <div class="row"><h2 id="menuTitle">Menu</h2><button aria-label="Tutup menu" onclick="toggleMenu()">Tutup</button></div>
+  <a class="primary drawer-login" data-auth-link href="#login" onclick="toggleMenu()">Masuk / Daftar</a>
   <nav aria-label="Menu utama">
     <a data-channel href="https://t.me/lulus_cpns">Channel Telegram</a>
     <button id="logoutBtn" hidden onclick="toggleMenu();doLogout()">Keluar</button>
@@ -169,22 +170,52 @@
   <a href="/#drillCard">Drill</a><a href="/#tryoutCard">Tryout</a><a href="/skb">SKB</a><a href="/bonus">Bonus</a><a href="/upgrade">Upgrade</a>
 </nav>
 <main id="main">
-<div class="note">📢 <b>Update resmi (21 Des 2026):</b> BKN bersama Panselnas <b>memperpanjang pendaftaran CPNS 2026 hingga 27 Desember 2026</b> (Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026). Sumber: <a href="https://www.bkn.go.id/prof-zudan-bkn-bersama-panselnas-perpanjang-pendaftaran-seleksi-cpns-hingga-27-desember-2026-tampung-animo-pelamar-dan-kebutuhan-instansi/" rel="nofollow noopener">bkn.go.id</a> · <a href="https://www.setneg.go.id/baca/index/pemerintah_perpanjang_pendaftaran_cpns_2026_hingga_27_desember_simak_lini_masanya" rel="nofollow noopener">setneg.go.id</a></div>
-<section class="card" aria-labelledby="freebiesTitle">
+<section class="home-hero" aria-labelledby="homeHeroTitle">
+  <div class="home-hero-copy">
+    <span class="cardTag">LATIHAN SKD CPNS</span>
+    <h2 id="homeHeroTitle">Latihan terarah untuk menaklukkan SKD CPNS.</h2>
+    <p>Kerjakan drill TWK, TIU, dan TKP, lalu ukur kesiapanmu lewat simulasi CAT. Progres latihan tetap tersambung saat kamu masuk dengan Telegram atau Google.</p>
+    <div class="home-hero-actions">
+      <a class="primary gold" href="/latihan-soal-skd.html">Coba latihan gratis</a>
+      <a class="secondary" href="#tryoutCard">Lihat tryout CAT</a>
+    </div>
+    <ul class="home-facts" aria-label="Ringkasan tryout SKD">
+      <li><b>110</b><span>soal tryout</span></li>
+      <li><b>100</b><span>menit pengerjaan</span></li>
+      <li><b>550</b><span>skor maksimum</span></li>
+      <li><b>10/hari</b><span>drill gratis</span></li>
+    </ul>
+  </div>
+  <div class="home-visual" aria-label="Pratinjau ruang latihan">
+    <div class="preview-topline"><span>RUANG LATIHAN</span><span class="badge">SIAP MULAI</span></div>
+    <div class="preview-primary">
+      <span class="cardTag">TRYOUT CAT</span>
+      <strong>110 soal dalam 100 menit</strong>
+      <span>Simulasi SKD dengan skor maksimum 550.</span>
+      <a href="#tryoutCard">Buka tryout <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="preview-grid">
+      <div class="preview-mini"><span class="cardTag">DRILL</span><b>10 soal SKD/hari</b><small>Kuota Free</small></div>
+      <div class="preview-mini"><span class="cardTag">PROGRES</span><b>Streak tersimpan</b><small>Setelah masuk akun</small></div>
+    </div>
+  </div>
+</section>
+<div class="note"> <b>Update resmi (21 Des 2026):</b> BKN bersama Panselnas <b>memperpanjang pendaftaran CPNS 2026 hingga 27 Desember 2026</b> (Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026). Sumber: <a href="https://www.bkn.go.id/prof-zudan-bkn-bersama-panselnas-perpanjang-pendaftaran-seleksi-cpns-hingga-27-desember-2026-tampung-animo-pelamar-dan-kebutuhan-instansi/" rel="nofollow noopener">bkn.go.id</a> · <a href="https://www.setneg.go.id/baca/index/pemerintah_perpanjang_pendaftaran_cpns_2026_hingga_27_desember_simak_lini_masanya" rel="nofollow noopener">setneg.go.id</a></div>
+<section class="card" id="freebiesSection" aria-labelledby="freebiesTitle">
   <div class="row"><h2 id="freebiesTitle">Gratis di LulusCPNS</h2><span class="badge">GRATIS</span></div>
   <nav class="chips" aria-label="Fitur gratis">
     <a href="/latihan-soal-skd.html">Coba 10 soal SKD/hari</a>
     <a href="/#tryoutCard">Mulai 1× tryout CAT gratis</a>
     <a href="/bonus.html#trialCard">Klaim Trial Pro 3 hari</a>
     <a href="/bonus.html#ultraCard">Klaim Ultra 1 hari tiap bulan</a>
-  <a href="/analisis">📊 Analisis</a>
-  <a href="/cek-pendaftar">📈 Cek Pendaftar</a>
-  <a href="/latihan-tiu">📚 Latihan TIU</a>
-  <a href="/kalkulator-nilai">🧮 Kalkulator Nilai</a>
-  <a href="/leaderboard">🏆 Leaderboard</a>
-  <a href="/gratis">🎁 Gratis</a></nav>
+  <a href="/analisis"> Analisis</a>
+  <a href="/cek-pendaftar">Cek Pendaftar</a>
+  <a href="/latihan-tiu">Latihan TIU</a>
+  <a href="/kalkulator-nilai">Kalkulator Nilai</a>
+  <a href="/leaderboard">Leaderboard</a>
+  <a href="/gratis">Gratis</a></nav>
 </section>
-<section class="card" aria-labelledby="skbTitle">
+<section class="card" id="skbSection" aria-labelledby="skbTitle">
   <div class="row"><h2 id="skbTitle">Latihan SKB per bidang</h2><a class="quiet" href="/skb">semua bidang →</a></div>
   <nav class="chips" aria-label="Bidang SKB">
     <a href="/skb-hukum">SKB Hukum</a>
@@ -195,6 +226,14 @@
     <a href="/skb-akuntansi">SKB Akuntansi</a>
     <a href="/skb-manajemen">SKB Manajemen</a>
   </nav>
+</section>
+<section class="home-features" aria-labelledby="homeFeaturesTitle">
+  <div class="section-heading"><span class="cardTag">RUANG PERSIAPAN</span><h2 id="homeFeaturesTitle">Fokus pada sesi yang kamu butuhkan.</h2><p>Latihan soal, simulasi CAT, dan pembahasan tersedia dari halaman yang sama.</p></div>
+  <div class="feature-grid">
+    <article class="feature-panel"><span class="feature-index">01</span><h3>Drill SKD sesuai pilihan</h3><p>Pilih TWK, TIU, atau TKP. Akun Free mendapat 10 soal SKD per hari.</p><a href="/latihan-soal-skd.html">Mulai latihan SKD <span aria-hidden="true">→</span></a></article>
+    <article class="feature-panel"><span class="feature-index">02</span><h3>Tryout dengan format CAT</h3><p>Kerjakan 110 soal dalam 100 menit dengan skor maksimum 550.</p><a href="#tryoutCard">Lihat tryout CAT <span aria-hidden="true">→</span></a></article>
+    <article class="feature-panel"><span class="feature-index">03</span><h3>Pembahasan dan progres</h3><p>Pelajari pembahasan setelah menjawab dan simpan progres serta skor setelah masuk.</p><a href="#login">Masuk ke ruang latihan <span aria-hidden="true">→</span></a></article>
+  </div>
 </section>
 <section class="card" id="guestCard" hidden>
   <div class="row"><span class="cardTag">COBA DULU</span><span class="hint" id="guestProgress"></span></div>
@@ -207,8 +246,9 @@
   <a class="quiet" href="/bonus.html#trialCard">Mau lebih banyak? Klaim trial Pro 3 hari →</a>
 </section>
 <section id="login" class="card">
-  <h2>Masuk &amp; lanjut latihan</h2>
-  <p>Login pakai Telegram atau Google — akunmu langsung kepakai di sini.<br>Pro, streak, dan skor kamu tersambung otomatis.</p>
+  <div class="login-overview"><span class="cardTag">AKUN LATIHAN</span><h2>Masuk &amp; lanjut latihan</h2>
+  <p>Masuk dengan Telegram atau Google sekaligus mendaftarkan akunmu. Progres, streak, dan skor latihan tersimpan di akun setelah diterima server.</p>
+  <ul><li>Drill SKD dan tryout CAT dari satu halaman</li><li>Progres serta streak tersimpan setelah login berhasil</li><li>Mulai dengan Telegram atau Google</li></ul></div>
   <div class="tgwrap"><script async src="https://telegram.org/js/telegram-widget.js?22"
     data-telegram-login="Lulus_cpns_bot" data-size="large" data-radius="12"
     data-onauth="onTelegramAuth(user)" data-request-access="write"></script></div>
@@ -220,6 +260,7 @@
 <div id="app">
   <section class="card" id="drillCard" hidden>
     <div class="row"><h2>Drill cepat</h2><span id="quota" class="cardTag">DRILL</span></div>
+    <p class="quota-copy"><strong>Free 10 soal SKD/hari.</strong> Kuota direset pukul 00.00 WIB.</p>
     <p id="drillRemaining" class="hint" role="status" hidden></p>
     <div id="drillSections" class="chips filters" role="tablist" aria-label="Bagian soal">
       <button type="button" class="on" data-drill-section="" aria-pressed="true" onclick="setDrillSection('')">Semua</button>
@@ -245,9 +286,25 @@
     <span class="cardTag">BANK SOAL</span>
     <h2>Kekuatan bank soal</h2>
     <div id="bankStats" aria-live="polite"></div>
-    <p>Diperbarui setiap hari — soal baru lolos 6 lapis validator masuk terus 🏗️</p>
+    <p>Diperbarui setiap hari — soal baru lolos 6 lapis validator masuk terus </p>
   </section>
 </div>
+<section class="home-process" aria-labelledby="homeProcessTitle">
+  <div class="section-heading"><span class="cardTag">CARA KERJA</span><h2 id="homeProcessTitle">Satu ritme latihan, lebih mudah dievaluasi.</h2><p>Mulai dari soal singkat, lanjutkan ke simulasi, lalu gunakan pembahasan dan progres untuk menentukan sesi berikutnya.</p></div>
+  <ol class="process-grid">
+    <li><b>01</b><h3>Pilih sesi</h3><p>Ambil drill TWK, TIU, atau TKP, atau buka tryout CAT.</p></li>
+    <li><b>02</b><h3>Kerjakan soal</h3><p>Jawab langsung di ruang latihan dengan panel yang ringkas.</p></li>
+    <li><b>03</b><h3>Baca pembahasan</h3><p>Periksa alasan jawaban setelah menyelesaikan soal.</p></li>
+    <li><b>04</b><h3>Pantau progres</h3><p>Masuk untuk menyimpan progres, streak, dan skor latihan.</p></li>
+  </ol>
+</section>
+<section class="card price-summary" aria-labelledby="priceSummaryTitle">
+  <h2 id="priceSummaryTitle">Pilih ritme latihanmu</h2>
+  <p><strong>Free Rp 0</strong> · 10 soal SKD/hari dan 1× tryout SKD per akun.</p>
+  <p><strong>Pro Rp 30.000/bulan</strong> · drill SKD tanpa batas dan tryout SKD 4×/hari.</p>
+  <p><strong>Ultra Rp 70.000/bulan</strong> · fitur Pro, bank SKB, tryout SKD 6×/hari dan SKB 6×/hari.</p>
+  <a class="primary" href="/upgrade#planComparison">Bandingkan Free, Pro &amp; Ultra</a>
+</section>
 <div class="card faq" id="faqCard" itemscope itemtype="https://schema.org/FAQPage">
     <h2>FAQ</h2>
     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-top:8px">
@@ -266,21 +323,41 @@
       <span itemprop="text">TWK 65 · TIU 80 · TKP 166. Skor TKP pakai skala 1–5 per jawaban.</span></p>
     </div>
   </div>
+<section class="home-cta" aria-labelledby="homeCtaTitle">
+  <div><span class="cardTag">SIAP LATIHAN?</span><h2 id="homeCtaTitle">Mulai dari sesi yang paling dekat dengan targetmu.</h2><p>Gunakan latihan gratis hari ini, lalu pilih paket saat butuh drill tanpa batas dan sesi tryout lebih banyak.</p></div>
+  <a class="primary gold" href="/upgrade.html">Bandingkan paket</a>
+</section>
 <nav class="chips" aria-label="Panduan"><a href="/panduan-cpns-2026">Panduan</a><a href="/rangkuman-materi-skd">Rangkuman</a><a href="/cara-belajar-cpns-pemula">Cara Belajar</a><a href="/cek-hasil-skd">Hasil SKD</a></nav>
 </main>
-<footer><span><a href="/privacy">Kebijakan Privasi</a> · </span><span>Lulus CPNS · @Lulus_cpns_bot · </span><span>KepmenPANRB 674/2026</span></footer>
+<footer class="site-footer">
+  <div class="footer-original"><span><a href="/privacy">Kebijakan Privasi</a> · </span><span>Lulus CPNS · @Lulus_cpns_bot · </span><span>KepmenPANRB 674/2026</span></div>
+  <div class="footer-columns" aria-label="Tautan situs">
+    <div class="footer-brand">
+      <a class="footer-logo" href="/" aria-label="Lulus CPNS — beranda"><img src="/favicon.svg" width="34" height="34" alt=""><span>LULUS CPNS</span></a>
+      <p>Teman latihan SKD dan SKB CPNS melalui web dan bot Telegram.</p>
+    </div>
+    <div class="footer-group"><h2>Menu</h2><a href="/">Beranda</a><a href="/latihan-soal-skd.html">Latihan SKD</a><a href="/skb.html">Latihan SKB</a><a href="/upgrade.html">Upgrade</a></div>
+    <div class="footer-group"><h2>Bantuan</h2><a href="/panduan-cpns-2026.html">Panduan CPNS</a><a href="/rangkuman-materi-skd.html">Rangkuman SKD</a><a href="/cara-belajar-cpns-pemula.html">Cara belajar</a><a href="/cek-hasil-skd.html">Cek hasil SKD</a></div>
+    <div class="footer-group"><h2>Legal</h2><a href="/privacy.html">Kebijakan privasi</a><a href="https://t.me/Lulus_cpns_bot">@Lulus_cpns_bot</a><span>KepmenPANRB 674/2026</span></div>
+  </div>
+  <p class="footer-bottom">Lulus CPNS · latihan berbasis soal dan simulasi CAT</p>
+</footer>
 <dialog id="tryoutOverlay" aria-label="Tryout CAT">
   <div id="tQuiz">
     <div class="clockRow row"><h2 id="tTitle">Tryout CAT</h2><b id="tClock" role="timer"></b></div>
     <div class="row hint"><span>Soal <b id="tQnum"></b>/<span id="tTotal"></span></span><span id="tProg"></span></div>
     <progress id="progress" aria-label="Soal terjawab"></progress>
+    <p id="tSaveStatus" class="save-status" role="status" aria-live="polite"></p>
+    <div class="tryout-tools">
+      <button type="button" id="tQuestionOpen" aria-haspopup="dialog" aria-controls="tQuestionPanel" onclick="showTryoutQuestions()">Daftar Soal</button>
+      <button type="button" id="tDoubt" aria-pressed="false" onclick="toggleTryoutDoubt()">Tandai Ragu-ragu</button>
+      <button type="button" id="tSubmitOpen" aria-haspopup="dialog" aria-controls="tSubmitDialog" onclick="showTryoutSubmit()">Kumpulkan</button>
+    </div>
     <div class="card">
       <span class="cardTag" id="tSec"></span>
       <p class="stem" id="tStem" tabindex="-1"></p>
       <div class="options" id="tOpts"></div>
     </div>
-    <button type="button" id="qnavToggle" aria-expanded="false" aria-controls="qnav">≡ Nomor soal</button>
-    <nav id="qnav" class="qnav" aria-label="Nomor soal" hidden></nav>
     <div class="notice" id="tMsg" role="status"></div>
     <div class="actions examNav">
       <button class="primary" id="tPrev" onclick="tNav(-1)">← Kembali</button>
@@ -290,15 +367,35 @@
   </div>
   <div id="tScore" class="card" tabindex="-1" hidden></div>
 </dialog>
-<script src="/assets/navigation.js?v=nx2"></script>
-<script src="/assets/app.js?v=12d3a4c-3"></script>
+<dialog id="tQuestionPanel" class="ui-dialog" aria-labelledby="tQuestionTitle" aria-describedby="tQuestionHelp" tabindex="-1">
+  <div class="row"><h2 id="tQuestionTitle">Daftar Soal</h2><button type="button" autofocus aria-label="Tutup daftar soal" onclick="UiDialog.close(byId('tQuestionPanel'))">Tutup</button></div>
+  <p id="tQuestionHelp" class="hint">Pilih nomor untuk membuka soal. Setiap nomor menunjukkan status kosong, dijawab, atau ragu-ragu. Soal saat ini berlabel Aktif.</p>
+  <div id="tQuestionGrid" class="question-grid" role="group" aria-label="Nomor dan status soal"></div>
+</dialog>
+<dialog id="tSubmitDialog" class="ui-dialog" aria-labelledby="tSubmitTitle" aria-describedby="tSubmitHelp" tabindex="-1">
+  <h2 id="tSubmitTitle">Kumpulkan tryout?</h2>
+  <p id="tSubmitHelp" class="hint">Periksa kembali jawabanmu. Soal ragu-ragu dapat termasuk soal dijawab maupun kosong. Setelah dikumpulkan, sesi berakhir.</p>
+  <dl class="submit-summary">
+    <div><dt>Terjawab</dt><dd id="tSubmitAnswered">0</dd></div>
+    <div><dt>Kosong</dt><dd id="tSubmitEmpty">0</dd></div>
+    <div><dt>Ragu-ragu</dt><dd id="tSubmitDoubts">0</dd></div>
+    <div><dt>Waktu tersisa</dt><dd id="tSubmitTime" role="timer">—</dd></div>
+  </dl>
+  <div id="tSubmitMsg" class="notice" role="status"></div>
+  <button type="button" id="tCheckEmpty" class="quiet" onclick="checkFirstEmptyTryout()">Periksa Soal Kosong</button>
+  <button type="button" class="quiet" autofocus onclick="UiDialog.close(byId('tSubmitDialog'))">Kembali Mengerjakan</button>
+  <button type="button" id="tSubmitConfirm" class="primary gold" onclick="finishTryout()">Kumpulkan Sekarang</button>
+</dialog>
+<script src="/assets/dialogs.js"></script>
+<script src="/assets/navigation.js?v=nx3"></script>
+<script src="/assets/app.js?v=muse1"></script>
 <script src="/assets/google.js"></script>
 <script src="/assets/guest.js"></script>
 <script src="/assets/practice.js?v=12d3a4c"></script>
 <script src="/assets/rewards.js?v=7252588"></script>
 <script src="/assets/payments.js"></script>
 <script src="/assets/inline/result.js?v=2"></script>
-<script src="/assets/tryout.js?v=3"></script>
+<script src="/assets/tryout.js?v=muse1"></script>
 <script src="/assets/inline/index.js?v=2"></script>
 </body>
 </html>

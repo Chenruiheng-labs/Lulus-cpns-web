@@ -1,5 +1,5 @@
 
-/* ── 📤 Kartu Hasil — shareable 9:16 score card (canvas over branded template) ── */
+/* ──  Kartu Hasil — shareable 9:16 score card (canvas over branded template) ── */
 const SHARE = {drawId:0, bgReady:new Promise(resolve => {
   const im = new Image();
   im.onload = () => resolve(im);
@@ -176,7 +176,7 @@ async function nativeShareCard(){
   }catch(e){ if(e.name !== 'AbortError') downloadShareCard(); }
 }
 
-/* ── 📚 Bank Soal card (live counts, updated daily by the workers) ── */
+/* ──  Bank Soal card (live counts, updated daily by the workers) ── */
 async function loadBankStats(){
   const el = document.getElementById('bankStats');
   if(!el) return;

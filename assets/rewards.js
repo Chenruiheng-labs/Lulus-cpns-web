@@ -11,7 +11,7 @@ function renderStreak(streak) {
     tile.classList.toggle('earned', earned);
     tile.classList.toggle('reward', rewards.length > 0);
     tile.setAttribute('aria-label', `Hari ${day}, ${earned ? 'tercapai' : 'belum tercapai'} ${rewards.join(' dan ')}`);
-    tile.innerHTML = `<b>${day}</b>${earned ? '✓' : rewards.length ? '★' : '·'}`;
+    tile.innerHTML = `<b>${day}</b>${earned ? '' : rewards.length ? '' : '·'}`;
     days.append(tile);
   }
 }
@@ -135,7 +135,7 @@ async function copyRef(which) {
     input.remove();
     if (!copied) { prompt('Salin link ini untuk dibagikan ke teman:', url); return; }
   }
-  message.textContent = 'Link dikopi! Tinggal share ke teman. 🚀';
+  message.textContent = 'Link dikopi! Tinggal share ke teman. ';
 }
 async function shareRef(which) {
   if (!navigator.share) return copyRef(which);
@@ -146,7 +146,7 @@ async function claimDays() {
   byId('claimBtn').disabled = true;
   try {
     const d = await api('/referral/claim', {}, 'POST');
-    byId('refMsg').textContent = `🎉 ${d.claimed} hari PRO aktif! Sampai ${d.expires}`;
+    byId('refMsg').textContent = ` ${d.claimed} hari PRO aktif! Sampai ${d.expires}`;
     boot();
   } catch (e) { showError(byId('refMsg'), e); }
   finally { byId('claimBtn').disabled = false; }

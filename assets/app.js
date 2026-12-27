@@ -119,7 +119,7 @@ async function claimTrial() {
   if (!byId('login').hidden) return jumpTo('login');
   try {
     const r = await api('/trial/claim', {}, 'POST');
-    alert('🎉 ' + r.msg);
+    alert(r.msg);
     boot();
   } catch (e) { alert(e.message); }
 }
@@ -131,6 +131,7 @@ async function doLogout() {
     sessionStorage.removeItem('me');
     sessionStorage.removeItem('skdResult');
   } catch {}
+  try { localStorage.removeItem('luluscpns.tryout.v1'); } catch {}
   location.reload();
 }
 function botGo(payload) {
@@ -154,7 +155,7 @@ async function trackWebRef() {
 
 function followBookmark() {
   const id = location.hash.slice(1);
-  if (!['drillCard','tryoutCard','faqCard','skbCard','refCard','checkinCard','upgradeCard'].includes(id)) return;
+  if (!['drillCard','tryoutCard','faqCard','skbCard','refCard','checkinCard','upgradeCard','trialCard','ultraCard','affCard','login','planComparison','bonusPreview'].includes(id)) return;
   if (byId(id)) jumpTo(byId(id).getClientRects().length ? id : 'login');
 }
 window.addEventListener('hashchange', followBookmark);
@@ -164,6 +165,7 @@ async function boot(pre) {
   try { me = pre || await api('/me'); }
   catch (e) {
     if (e.status !== 401 && e.status !== 403) showError(byId('loginMsg'), e, () => boot());
+    if (typeof resumeLocalTryout === 'function') await resumeLocalTryout(null);
     if (byId('guestCard')) {
       let done = false;
       try { done = localStorage.getItem('guestDone') === '1'; } catch {}
@@ -190,5 +192,5 @@ async function boot(pre) {
   if (byId('ciWeb')) loadCheckin();
   if (byId('upgradeCard')) showPlans(me);
   followBookmark();
-  if (typeof resumeTryout === 'function') resumeTryout();
+  if (typeof resumeLocalTryout === 'function') await resumeLocalTryout(me);
 }

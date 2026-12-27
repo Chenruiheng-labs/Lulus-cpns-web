@@ -35,39 +35,10 @@
 <link rel="stylesheet" href="/assets/brand.css">
 <link rel="stylesheet" href="/assets/app.css">
 <style>
-  #upgradeCard .plan[data-tier="max"] {
-    width: 100%; max-width: 100%; min-width: 0; padding: 24px;
-    border: 2px solid #F5CB62; border-radius: 24px;
-    background: linear-gradient(145deg,#081A50,#123DA8,#071638);
-    box-shadow: 0 8px 28px rgba(212,175,55,.25), 0 12px 24px rgba(16,44,103,.15);
-  }
-  #upgradeCard .plan[data-tier="max"] .maxBadge {
-    display: inline-flex; max-width: 100%; padding: 5px 11px;
-    border-radius: 99px; background: #FFE08A; color: #102453;
-    font-size: 11px; font-weight: 800; line-height: 1.3; letter-spacing: .04em;
-  }
-  #upgradeCard .plan[data-tier="max"] h3 { margin-top: 8px; color: white; }
-  #upgradeCard .plan[data-tier="max"] .maxPrice {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; max-width: 100%;
-  }
-  #upgradeCard .plan[data-tier="max"] .price {
-    color: #FFDA70; font: 800 36px/1.25 var(--display); overflow-wrap: anywhere;
-  }
-  #upgradeCard .plan[data-tier="max"] .maxPeriod {
-    color: rgba(255,255,255,.9); font-size: 14px; font-weight: 600;
-  }
-  #upgradeCard .plan[data-tier="max"] .maxBenefits {
-    margin: 6px 0; color: white; font-size: 15px; line-height: 1.55;
-  }
-  #upgradeCard .plan[data-tier="max"] .maxTagline {
-    margin: 6px 0; color: rgba(255,255,255,.8); font-size: 14px; line-height: 1.5;
-  }
-  #upgradeCard .plan[data-tier="max"] button.primary.gold {
-    width: 100%; border-radius: 14px;
-    background: linear-gradient(110deg,#F5C451,#FFE69A,#EAB43D);
-    color: #102453; box-shadow: 0 3px 0 #C7982E, 0 5px 12px rgba(0,0,0,.2);
-    font-size: 17px;
-  }
+  #upgradeCard .plan[data-tier="max"] { border: 2px solid var(--gold); background: var(--navy); }
+  #upgradeCard .plan[data-tier="max"] h3, #upgradeCard .maxBenefits, #upgradeCard .maxTagline { color: white; }
+  #upgradeCard .plan[data-tier="max"] .price { color: var(--gold); }
+  .maxBadge { display: inline-flex; padding: 5px 10px; border-radius: var(--pill); background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 800; }
 </style>
 
 <script type="application/ld+json">
@@ -144,7 +115,7 @@
 }
 </script>
 </head>
-<body>
+<body class="upgrade-page">
 <a class="skip" href="#main">Langsung ke konten</a>
 <header class="hero">
   <div class="logoRow">
@@ -164,7 +135,8 @@
   </div>
 </header>
 <dialog id="drawer" aria-labelledby="menuTitle">
-  <div class="row"><h2 id="menuTitle">Menu</h2><button aria-label="Tutup menu" onclick="toggleMenu()">✕</button></div>
+  <div class="row"><h2 id="menuTitle">Menu</h2><button aria-label="Tutup menu" onclick="toggleMenu()">Tutup</button></div>
+  <a class="primary drawer-login" data-auth-link href="#login" onclick="toggleMenu()">Masuk / Daftar</a>
   <nav aria-label="Menu utama">
     <a data-channel href="https://t.me/lulus_cpns">Channel Telegram</a>
     <button id="logoutBtn" hidden onclick="toggleMenu();doLogout()">Keluar</button>
@@ -174,9 +146,46 @@
   <a href="/#drillCard">Drill</a><a href="/#tryoutCard">Tryout</a><a href="/skb">SKB</a><a href="/bonus">Bonus</a><a href="/upgrade">Upgrade</a>
 </nav>
 <main id="main">
+<section class="public-plans" aria-label="Ringkasan paket latihan">
+  <article class="card public-plan">
+    <span class="cardTag">LATIHAN DASAR</span><h2>Free</h2><p class="public-price">Rp 0</p>
+    <p>Drill SKD 10 soal per hari dan tryout SKD 1× per akun.</p>
+    <a class="secondary" href="#login">Mulai dari Free</a>
+  </article>
+  <article class="card public-plan public-plan-featured">
+    <span class="badge">FITUR PRO</span><h2>Pro</h2><p class="public-price">Rp 30.000 <small>/ 1 bulan</small></p>
+    <p>Drill SKD tanpa batas dan tryout SKD 4× per hari.</p>
+    <a class="primary" href="#login">Masuk untuk memilih Pro</a>
+  </article>
+  <article class="card public-plan">
+    <span class="cardTag">LATIHAN &amp; SKB</span><h2>Ultra</h2><p class="public-price">Rp 70.000 <small>/ 1 bulan</small></p>
+    <p>Semua fitur Pro, latihan SKB, dan tryout SKD serta SKB 6× per hari.</p>
+    <a class="secondary" href="#login">Masuk untuk memilih Ultra</a>
+  </article>
+</section>
+<section id="planComparison" class="card public-comparison" aria-labelledby="planComparisonTitle">
+  <span class="cardTag">PAKET LATIHAN</span>
+  <h2 id="planComparisonTitle">Bandingkan sebelum memilih</h2>
+  <p>Mulai dari Free, lalu pilih Pro atau Ultra sesuai kebutuhan latihanmu. Masuk untuk memilih paket dan mengirim bukti pembayaran QRIS.</p>
+  <table>
+    <caption>Harga, masa aktif, dan kuota paket</caption>
+    <thead><tr><th scope="col">Fitur</th><th scope="col">Free</th><th scope="col">Pro</th><th scope="col">Ultra</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Harga</th><td>Rp 0</td><td>Rp 30.000</td><td>Rp 70.000</td></tr>
+      <tr><th scope="row">Periode</th><td>Tanpa biaya</td><td>1 bulan</td><td>1 bulan</td></tr>
+      <tr><th scope="row">Drill SKD</th><td>10 soal/hari</td><td>Tanpa batas</td><td>Tanpa batas</td></tr>
+      <tr><th scope="row">Tryout SKD</th><td>1× per akun</td><td>4×/hari</td><td>6×/hari</td></tr>
+      <tr><th scope="row">Drill SKB</th><td>Lihat di aplikasi</td><td>Tidak termasuk</td><td>Termasuk</td></tr>
+      <tr><th scope="row">Tryout SKB</th><td>Lihat di aplikasi</td><td>Tidak termasuk</td><td>6×/hari</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">Kuota harian direset pukul 00.00 WIB. Semua formasi berbagi kuota SKB. Mengulang sesi lama tidak mengurangi kuota. Bonus dan kupon mengikuti kelayakan akun.</p>
+  <details><summary>Paket Lulus untuk 1 tahun</summary><p>Rp 150.000/tahun. Semua fitur Ultra dengan tryout SKD 10×/hari dan SKB 10×/hari.</p></details>
+  <a class="primary" id="planComparisonCta" href="#login">Masuk / Daftar untuk memilih paket</a>
+</section>
 <section id="login" class="card">
   <h2>Masuk &amp; lanjut latihan</h2>
-  <p>Login pakai Telegram atau Google — akunmu langsung kepakai di sini.<br>Pro, streak, dan skor kamu tersambung otomatis.</p>
+  <p>Masuk dengan Telegram atau Google sekaligus mendaftarkan akunmu. Progres, streak, dan skor latihan tersimpan di akun setelah diterima server.</p>
   <div class="tgwrap"><script async src="https://telegram.org/js/telegram-widget.js?22"
     data-telegram-login="Lulus_cpns_bot" data-size="large" data-radius="12"
     data-onauth="onTelegramAuth(user)" data-request-access="write"></script></div>
@@ -187,6 +196,7 @@
 </section>
 <div id="app" hidden>
   <section id="upgradeCard">
+
     <div id="planBtns">
       <h2>Upgrade — pilih paketmu</h2>
       <p class="hint" id="upNote"></p>
@@ -194,12 +204,12 @@
         <b class="price">Rp 30.000</b><p>Drill unlimited · tryout SKD 4×/hari</p>
         <button class="primary" onclick="pickPlan(1,'pro')">Pilih Pro</button>
       </div>
-      <div class="card plan featured" data-tier="ultra"><div class="row"><h3>Ultra</h3><span class="badge">1 bulan</span></div>
+      <div class="card plan featured" data-tier="ultra"><span class="popularBadge">PALING DIPILIH</span><div class="row"><h3>Ultra</h3><span class="badge">1 bulan</span></div>
         <b class="price">Rp 70.000</b><p>Semua Pro + bank SKB spesialisasi + tryout SKD 6×/hari dan SKB 6×/hari</p>
         <button class="primary gold" onclick="pickPlan(1,'ultra')">Pilih Ultra</button>
       </div>
       <div class="card plan" data-tier="max">
-        <span class="maxBadge">✦ PAKET TERLENGKAP</span>
+        <span class="maxBadge">PAKET TERLENGKAP</span>
         <div class="row"><h3>Paket Lulus</h3><span class="badge">1 tahun</span></div>
         <b class="price">Rp 150.000</b>
         <p class="maxBenefits">Semua fitur Ultra + tryout SKD 10×/hari dan SKB 10×/hari</p>
@@ -218,10 +228,17 @@
         <p class="hint">Kuota sesi baru di web dan Telegram direset pukul 00.00 WIB. Semua formasi SKB berbagi kuota SKB. Mengulang sesi lama tidak mengurangi kuota.</p>
       </div>
     </div>
-    <div class="card" id="pendArea" role="status" tabindex="-1" hidden>
-      <span class="badge">BUKTI DITERIMA</span>
-      <h2>Menunggu verifikasi admin</h2>
-      <p>Bukti pembayaranmu sudah masuk — biasanya diverifikasi &lt;24 jam. Setelah disetujui, paketmu otomatis aktif.</p>
+    <div class="card payment-status" id="pendArea" tabindex="-1" hidden>
+      <span class="badge">DIAJUKAN</span>
+      <h2 id="paymentStatusTitle">Status pembayaran</h2>
+      <p id="paymentStatusNote" role="status">Bukti pembayaran telah diajukan. Tahap pemeriksaan rinci belum tersedia di aplikasi.</p>
+      <ol class="payment-stepper" aria-label="Tahapan verifikasi pembayaran">
+        <li data-payment-stage="submitted"><strong>Diajukan</strong><span>Belum diketahui</span></li>
+        <li data-payment-stage="reviewing"><strong>Diperiksa</strong><span>Belum diketahui</span></li>
+        <li data-payment-stage="active"><strong>Aktif</strong><span>Belum diketahui</span></li>
+        <li data-payment-stage="rejected"><strong>Ditolak</strong><span>Belum diketahui</span></li>
+      </ol>
+      <p class="hint">Keputusan akhir dapat berupa Aktif atau Ditolak. Tahap yang belum dilaporkan ditandai Belum diketahui.</p>
       <a href="/" class="primary gold">Lanjut latihan</a>
     </div>
     <div class="card" id="payArea" tabindex="-1" hidden>
@@ -238,12 +255,30 @@
 </div>
 <nav class="chips" aria-label="Panduan"><a href="/panduan-cpns-2026">Panduan</a><a href="/rangkuman-materi-skd">Rangkuman</a><a href="/cara-belajar-cpns-pemula">Cara Belajar</a><a href="/cek-hasil-skd">Hasil SKD</a></nav>
 </main>
-<footer><span><a href="/privacy">Kebijakan Privasi</a> · </span><span>Lulus CPNS · @Lulus_cpns_bot · </span><span>KepmenPANRB 674/2026</span></footer>
+<footer class="site-footer">
+  <div class="footer-original"><span><a href="/privacy">Kebijakan Privasi</a> · </span><span>Lulus CPNS · @Lulus_cpns_bot · </span><span>KepmenPANRB 674/2026</span></div>
+  <div class="footer-columns" aria-label="Tautan situs">
+    <div class="footer-brand">
+      <a class="footer-logo" href="/" aria-label="Lulus CPNS — beranda"><img src="/favicon.svg" width="34" height="34" alt=""><span>LULUS CPNS</span></a>
+      <p>Teman latihan SKD dan SKB CPNS melalui web dan bot Telegram.</p>
+    </div>
+    <div class="footer-group"><h2>Menu</h2><a href="/">Beranda</a><a href="/latihan-soal-skd.html">Latihan SKD</a><a href="/skb.html">Latihan SKB</a><a href="/upgrade.html">Upgrade</a></div>
+    <div class="footer-group"><h2>Bantuan</h2><a href="/panduan-cpns-2026.html">Panduan CPNS</a><a href="/rangkuman-materi-skd.html">Rangkuman SKD</a><a href="/cara-belajar-cpns-pemula.html">Cara belajar</a><a href="/cek-hasil-skd.html">Cek hasil SKD</a></div>
+    <div class="footer-group"><h2>Legal</h2><a href="/privacy.html">Kebijakan privasi</a><a href="https://t.me/Lulus_cpns_bot">@Lulus_cpns_bot</a><span>KepmenPANRB 674/2026</span></div>
+  </div>
+  <p class="footer-bottom">Lulus CPNS · latihan berbasis soal dan simulasi CAT</p>
+</footer>
 <dialog id="tryoutOverlay" aria-label="Tryout CAT">
   <div id="tQuiz">
     <div class="clockRow row"><h2 id="tTitle">Tryout CAT</h2><b id="tClock" role="timer"></b></div>
     <div class="row hint"><span>Soal <b id="tQnum"></b>/<span id="tTotal"></span></span><span id="tProg"></span></div>
     <progress id="progress" aria-label="Soal terjawab"></progress>
+    <p id="tSaveStatus" class="save-status" role="status" aria-live="polite"></p>
+    <div class="tryout-tools">
+      <button type="button" id="tQuestionOpen" aria-haspopup="dialog" aria-controls="tQuestionPanel" onclick="showTryoutQuestions()">Daftar Soal</button>
+      <button type="button" id="tDoubt" aria-pressed="false" onclick="toggleTryoutDoubt()">Tandai Ragu-ragu</button>
+      <button type="button" id="tSubmitOpen" aria-haspopup="dialog" aria-controls="tSubmitDialog" onclick="showTryoutSubmit()">Kumpulkan</button>
+    </div>
     <div class="card">
       <span class="cardTag" id="tSec"></span>
       <p class="stem" id="tStem" tabindex="-1"></p>
@@ -258,12 +293,33 @@
   </div>
   <div id="tScore" class="card" tabindex="-1" hidden></div>
 </dialog>
-<script src="/assets/navigation.js?v=nx2"></script>
+<dialog id="tQuestionPanel" class="ui-dialog" aria-labelledby="tQuestionTitle" aria-describedby="tQuestionHelp" tabindex="-1">
+  <div class="row"><h2 id="tQuestionTitle">Daftar Soal</h2><button type="button" autofocus aria-label="Tutup daftar soal" onclick="UiDialog.close(byId('tQuestionPanel'))">Tutup</button></div>
+  <p id="tQuestionHelp" class="hint">Pilih nomor untuk membuka soal. Setiap nomor menunjukkan status kosong, dijawab, atau ragu-ragu. Soal saat ini berlabel Aktif.</p>
+  <div id="tQuestionGrid" class="question-grid" role="group" aria-label="Nomor dan status soal"></div>
+</dialog>
+<dialog id="tSubmitDialog" class="ui-dialog" aria-labelledby="tSubmitTitle" aria-describedby="tSubmitHelp" tabindex="-1">
+  <h2 id="tSubmitTitle">Kumpulkan tryout?</h2>
+  <p id="tSubmitHelp" class="hint">Periksa kembali jawabanmu. Soal ragu-ragu dapat termasuk soal dijawab maupun kosong. Setelah dikumpulkan, sesi berakhir.</p>
+  <dl class="submit-summary">
+    <div><dt>Terjawab</dt><dd id="tSubmitAnswered">0</dd></div>
+    <div><dt>Kosong</dt><dd id="tSubmitEmpty">0</dd></div>
+    <div><dt>Ragu-ragu</dt><dd id="tSubmitDoubts">0</dd></div>
+    <div><dt>Waktu tersisa</dt><dd id="tSubmitTime" role="timer">—</dd></div>
+  </dl>
+  <div id="tSubmitMsg" class="notice" role="status"></div>
+  <button type="button" id="tCheckEmpty" class="quiet" onclick="checkFirstEmptyTryout()">Periksa Soal Kosong</button>
+  <button type="button" class="quiet" autofocus onclick="UiDialog.close(byId('tSubmitDialog'))">Kembali Mengerjakan</button>
+  <button type="button" id="tSubmitConfirm" class="primary gold" onclick="finishTryout()">Kumpulkan Sekarang</button>
+</dialog>
+<script src="/assets/dialogs.js"></script>
+<script src="/assets/navigation.js?v=nx3"></script>
 <script src="/assets/app.js"></script>
 <script src="/assets/google.js"></script>
 <script src="/assets/guest.js"></script>
 <script src="/assets/practice.js"></script>
 <script src="/assets/rewards.js"></script>
+<script src="/assets/payment-status.js"></script>
 <script src="/assets/payments.js"></script>
 <script src="/assets/tryout.js"></script>
 <script src="/assets/pageboot.js"></script>

@@ -23,13 +23,28 @@
 </head>
 <body class="admin">
 <main>
-<h1>🛡️ Admin Dashboard</h1>
+<header class="row"><h1>Dasbor Admin</h1><a class="header-login" href="/#login">Masuk</a></header>
 <div id="msg" role="status"></div>
-<div class="card"><b>📊 Statistik</b><div class="grid" id="stats" style="margin-top:8px"></div></div>
-<div class="card"><b>💳 Pembayaran pending</b><div id="pays" class="scroller" role="region" tabindex="0" aria-label="Pembayaran pending"></div></div>
-<div class="card"><b>👥 User terbaru (100)</b><div id="users" class="scroller" role="region" tabindex="0" aria-label="User terbaru"></div></div>
-<div class="card"><b>🏁 Tryout terbaru (30)</b><div id="tryouts" class="scroller" role="region" tabindex="0" aria-label="Tryout terbaru"></div></div>
+<div class="card"><b>Statistik</b><div class="grid" id="stats" style="margin-top:8px"></div></div>
+<div class="card"><b>Pembayaran menunggu verifikasi</b><div id="pays" class="scroller" role="region" tabindex="0" aria-label="Pembayaran menunggu verifikasi"></div></div>
+<div class="card"><b>Pengguna terbaru (100)</b><div id="users" class="scroller" role="region" tabindex="0" aria-label="Pengguna terbaru"></div></div>
+<div class="card"><b>Tryout terbaru (30)</b><div id="tryouts" class="scroller" role="region" tabindex="0" aria-label="Tryout terbaru"></div></div>
 </main>
+<dialog id="paymentActionDialog" class="ui-dialog" aria-labelledby="paymentActionTitle" aria-describedby="paymentActionHelp" tabindex="-1">
+  <h2 id="paymentActionTitle">Konfirmasi pembayaran</h2>
+  <p id="paymentActionHelp">Periksa rincian pembayaran sebelum mengonfirmasi keputusan.</p>
+  <dl class="payment-details">
+    <div><dt>ID pembayaran</dt><dd id="paymentActionId"></dd></div>
+    <div><dt>ID pengguna</dt><dd id="paymentActionUser"></dd></div>
+    <div><dt>Paket</dt><dd id="paymentActionPlan"></dd></div>
+    <div><dt>Nominal</dt><dd id="paymentActionAmount"></dd></div>
+    <div><dt>Status saat ini</dt><dd id="paymentActionStatus"></dd></div>
+  </dl>
+  <div id="paymentActionMsg" role="status"></div>
+  <button type="button" class="quiet" autofocus onclick="UiDialog.close(document.getElementById('paymentActionDialog'))">Batal</button>
+  <button type="button" class="primary" id="paymentActionConfirm" onclick="confirmPaymentAction()">Konfirmasi</button>
+</dialog>
+<script src="/assets/dialogs.js"></script>
 <script src="/assets/inline/admin.js"></script>
 </body>
 </html>
