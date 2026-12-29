@@ -20,7 +20,7 @@ fixes, disclosed), **He** = Gemini helium verify, **Qw** = inferway qwen review.
 | 26-Dec 00:22-47 | `b72ab56`,`7023d73`,`e30a7a6` | SUP | CSP overhaul: inline scripts → external files; nav null-guards. | ✅ live |
 | 25-Dec 22:17-36 | `267f909`,`e81b1f2` | ASTRA+He | SKB pages BMKG/BNN/KKP + security headers (CSP, robots, security.txt). | ✅ live |
 | 25-Dec 18:48-21:11 | `4d7dc11`,`47f184c`,`0542b35` | He+ASTRA | /cek-pendaftar, leaderboard, kalkulator, gratis, TIU wave pages; cross-AI audit fixes. | ✅ live |
-| 24-Dec 20:15 | `3949175` | ASTRA | /analisis page. | ✅ live (note: assets/inline/analisis.js referenced but missing — PRE-EXISTING 404, never shipped) |
+| 24-Dec 20:15 | `3949175` | ASTRA | /analisis page. | ✅ live (the referenced `assets/inline/analisis.js` was missing before V4; its dangling HTML reference was removed in batch 1. The analysis data renderer remains unavailable.) |
 
 **Pre-upgrade reference point (before all Muse UI work):** `e30a7a6` (26-Dec 00:47).
 Rollback target if owner wants full revert: `git checkout e30a7a6` — loses P0 security
@@ -57,6 +57,6 @@ fixes, offline tryout, guest fix, idempotent finish. NOT recommended.
 
 ## Still owed (not done by anyone yet)
 - TKP rewrite pass over 4,336 existing items (generation side fixed; bank not yet rewritten)
-- Bank-count tiles on web still stale (11.888/50.114 vs real 12.765/54.497) — refresh after audit_bank completes
-- assets/inline/analisis.js missing (pre-existing 404)
+- Riwayat audit sebelumnya mencatat angka bank usang. Batch v4 memakai angka dari brief terbaru, 12.765 soal SKD dan 54.497 soal total.
+- /analisis data renderer remains unavailable because `assets/inline/analisis.js` was absent from the supplied base. Batch 1 removed its dangling reference to clear the missing-asset audit without inventing analysis logic.
 - Full logged-in smoke: resume+flag+finish-twice+QRIS reject/approve cycle (owner's phone)

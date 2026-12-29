@@ -97,12 +97,18 @@ function getDrillSection() {
 }
 
 function renderDrillSections(section = getDrillSection()) {
-  document.querySelectorAll('#drillSections button').forEach(button => {
-    const active = button.dataset.drillSection === section;
+  const filters = byId('drillSections');
+  if (!filters) return;
+  filters.setAttribute('role', 'group');
+  const selected = DRILL_SECTIONS.includes(section) ? section : '';
+  filters.querySelectorAll('button').forEach(button => {
+    const active = button.dataset.drillSection === selected;
     button.classList.toggle('on', active);
     button.setAttribute('aria-pressed', String(active));
   });
 }
+
+if (byId('drillSections')) renderDrillSections();
 
 function setDrillSection(section) {
   const selected = DRILL_SECTIONS.includes(section) ? section : '';

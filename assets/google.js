@@ -7,7 +7,7 @@ window.onGoogleReady = function(){
           saveSess(res.token||'');
           try { sessionStorage.setItem('me', JSON.stringify(res.user)); } catch {}
           boot();
-        }catch(e){ showError(byId('loginMsg'), e); }
+        }catch(e){ showError(byId('loginMsg'), e, null, {scroll:true}); }
       }
     });
     renderGoogleSignIn();

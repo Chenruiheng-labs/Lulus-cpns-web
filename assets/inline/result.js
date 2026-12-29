@@ -74,8 +74,8 @@ const SkdUI = (() => {
 
   function hero(r) {
     const status = r.history ? 'Latihan &amp; tryout' : r.short ? 'Sesi singkat'
-      : r.needed ? `Tinggal ${r.needed} poin lagi menuju passing grade `
-      : r.total === r.pg ? 'Tepat di passing grade ' : 'Di atas passing grade ';
+      : r.needed ? `Tinggal ${r.needed} poin lagi menuju passing grade`
+      : r.total === r.pg ? 'Tepat di passing grade' : 'Di atas passing grade';
     let comparison = r.history ? 'Akumulasi poin dari seluruh materi yang dinilai.' : 'Hasil tryout SKD Anda';
     if (r.previous != null) {
       const gain = r.total - r.previous;

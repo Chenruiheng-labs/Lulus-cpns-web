@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#0B2A6B">
 <meta name="google-site-verification" content="googleb6c1a9c5a870192e">
 <link rel="canonical" href="https://luluscpns.biz.id/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-seal.svg">
 <meta property="og:title" content="Latihan &amp; Tryout SKD CPNS Gratis | LulusCPNS Bot">
 <meta property="og:description" content="Simulasi CAT CPNS 110 soal + drill harian. Login pakai Telegram atau Google, Pro & streak tersambung otomatis.">
 <meta property="og:type" content="website">
@@ -29,12 +29,12 @@
 <meta property="og:site_name" content="Lulus CPNS">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Latihan &amp; Tryout SKD CPNS Gratis | LulusCPNS Bot">
-<meta name="twitter:description" content="Latihan 10.000+ soal SKD CPNS 2026 sesuai KepmenPANRB 674/2026. Gratis 10 soal/hari + tryout CAT 110 soal 100 menit 1x gratis.">
+<meta name="twitter:description" content="Latihan 11.766 soal SKD dan 54.946 total soal, mencakup 19 bidang SKB sesuai KepmenPANRB 674/2026. Gratis 10 soal/hari + tryout CAT 110 soal 100 menit 1x gratis.">
 <meta name="twitter:image" content="https://luluscpns.biz.id/og-image-v2.png">
 <link rel="alternate" hreflang="id" href="https://luluscpns.biz.id/">
-<link rel="stylesheet" href="/assets/brand.css?v=r20261227">
-<link rel="stylesheet" href="/assets/app.css?v=r20261227">
-<link rel="stylesheet" href="/assets/result.css?v=r20261227">
+<link rel="stylesheet" href="/assets/brand.css?v=r20261230-r21">
+<link rel="stylesheet" href="/assets/app.css?v=r20261230-r23">
+<link rel="stylesheet" href="/assets/result.css?v=r20261230-r26">
 
 <script type="application/ld+json">
 {
@@ -72,7 +72,7 @@
         "@id": "https://luluscpns.biz.id/#organization"
       },
       "featureList": [
-        "10.000+ soal SKD CPNS terkurasi (TWK, TIU, TKP)",
+        "11.766 soal SKD CPNS terkurasi, dari 54.946 soal total yang mencakup 19 bidang SKB",
         "Simulasi CAT 110 soal dalam 100 menit sesuai KepmenPANRB Nomor 674 Tahun 2026",
         "Latihan harian berjenjang (Easy, Medium, HOTS, Extra-HOTS) dengan pembahasan instan",
         "Sinkronisasi akun otomatis antara Web, Telegram Mini App, dan @Lulus_cpns_bot"
@@ -122,7 +122,7 @@
           "name": "Gratis atau bayar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Gratis 10 soal/hari. Pro Rp 30.000/bulan: drill unlimited + tryout 4 sesi/hari + review."
+            "text": "Gratis 10 soal/hari. Pro Rp30.000/bln: drill unlimited + tryout 4 sesi/hari + review."
           }
         },
         {
@@ -144,14 +144,14 @@
 <header class="hero">
   <div class="logoRow">
     <a class="brand" href="/" aria-label="Lulus CPNS — beranda">
-      <img src="/favicon.svg" width="58" height="58" alt="">
-      <h1><span class="lulus">LULUS</span> CPNS</h1>
+      <img src="/assets/logo-seal.svg" width="58" height="58" alt="Logo Lulus CPNS">
+      <h1><span class="lulus">LULUS</span> <span class="cpns">CPNS</span></h1>
     </a>
     <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer" aria-haspopup="dialog" onclick="toggleMenu()">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
     </button>
   </div>
-  <div class="tagline">Gas latihan, sat-set lulus!</div>
+  <div class="tagline">Latihan terarah, satu sesi setiap langkah.</div>
   <div class="account">
     <div class="sub">Latihan SKD — TWK · TIU · TKP</div>
     <span id="planBadge" class="badge" hidden>FREE</span>
@@ -167,9 +167,73 @@
   </nav>
 </dialog>
 <nav id="appNav" class="chips" aria-label="Latihan">
-  <a href="/#drillCard">Drill</a><a href="/#tryoutCard">Tryout</a><a href="/skb">SKB</a><a href="/bonus">Bonus</a><a href="/upgrade">Upgrade</a>
+  <a href="/" aria-current="page">Beranda</a><a href="/#drillCard">Drill</a><a href="/#tryoutCard">Tryout</a><a href="/skb">SKB</a><a href="/bonus">Bonus</a><a href="/upgrade">Upgrade</a>
 </nav>
 <main id="main">
+<section class="mobile-app-home" aria-labelledby="mobileHomeTitle">
+  <header class="mobile-app-header">
+    <a class="mobile-app-brand" href="/" aria-label="LULUS CPNS, beranda">
+      <img src="/assets/logo-seal.svg" width="36" height="36" alt="Logo Lulus CPNS">
+      <span class="mobile-app-wordmark"><span>LULUS</span><b>CPNS</b></span>
+    </a>
+    <a class="mobile-app-account" href="#login" aria-label="Buka akun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a>
+  </header>
+  <div class="mobile-app-greeting">
+    <p>Selamat datang</p>
+    <h2 id="mobileHomeTitle" class="page-title">Ruang latihan Anda</h2>
+  </div>
+
+  <section class="mobile-app-score" aria-labelledby="mobileScoreTitle">
+    <div class="mobile-app-score-heading">
+      <h2 id="mobileScoreTitle">Jarak ke passing grade</h2>
+      <span>Target SKD</span>
+    </div>
+    <div class="mobile-app-score-empty">
+      <strong>Skor belum tersedia</strong>
+      <span>Selesaikan tryout untuk melihat jarak Anda.</span>
+    </div>
+    <div class="mobile-app-score-track" aria-label="Skor belum tersedia, target passing grade kumulatif 311">
+      <span class="mobile-app-score-track-fill"></span>
+      <span class="mobile-app-score-track-target">311</span>
+    </div>
+    <div class="mobile-app-thresholds" aria-label="Ambang passing grade SKD">
+      <div><strong>TWK</strong><span>65</span></div>
+      <div><strong>TIU</strong><span>80</span></div>
+      <div><strong>TKP</strong><span>166</span></div>
+      <div class="mobile-app-threshold-total"><strong>Kumulatif</strong><span>311</span></div>
+    </div>
+  </section>
+
+  <div id="homeBootMsg" class="notice" role="status" aria-atomic="true"></div>
+
+  <a class="mobile-app-continue" href="#tryoutCard">
+    <span><strong>Lanjut tryout</strong><small>110 soal · 100 menit</small></span>
+    <span aria-hidden="true">→</span>
+  </a>
+
+  <section class="mobile-app-learning" aria-labelledby="mobileLearningTitle">
+    <div class="mobile-app-section-heading"><h2 id="mobileLearningTitle">Ruang belajar</h2><span>Pilih latihan Anda</span></div>
+    <div class="mobile-app-menu-grid">
+      <a href="#tryoutCard"><span class="mobile-app-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b>Tryout</b></a>
+      <a href="/latihan-soal-skd.html"><span class="mobile-app-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14 3-9 11h6l-1 7 9-11h-6z"/></svg></span><b>Drill</b></a>
+      <a href="/skb"><span class="mobile-app-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12c5 3 13 3 18 0M10 14h4"/></svg></span><b>SKB</b></a>
+      <a href="/analisis"><span class="mobile-app-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v17h17M8 16v-5M13 16V6M18 16V9"/></svg></span><b>Analisis</b></a>
+      <a href="/leaderboard"><span class="mobile-app-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-7-3h6v3"/></svg></span><b>Leaderboard</b></a>
+      <a href="/upgrade"><span class="mobile-app-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></span><b>Paket</b></a>
+    </div>
+  </section>
+
+  <section class="mobile-app-progress" aria-labelledby="mobileProgressTitle">
+    <div class="mobile-app-section-heading"><h2 id="mobileProgressTitle">Progres latihan</h2><span>Data akun</span></div>
+    <p>Masuk untuk menyimpan progres, streak, dan skor latihan.</p>
+  </section>
+
+  <dl class="mobile-app-facts" aria-label="Fakta latihan">
+    <div><dt>Bank soal</dt><dd>54.946 soal</dd></div>
+    <div><dt>Bank SKD + SKB</dt><dd>11.766+ soal · 19 bidang SKB</dd></div>
+    <div><dt>Format SKD</dt><dd>110 soal · 100 menit</dd></div>
+  </dl>
+</section>
 <section class="home-hero" aria-labelledby="homeHeroTitle">
   <div class="home-hero-copy">
     <span class="cardTag">LATIHAN SKD CPNS</span>
@@ -184,6 +248,7 @@
       <li><b>100</b><span>menit pengerjaan</span></li>
       <li><b>550</b><span>skor maksimum</span></li>
       <li><b>10/hari</b><span>drill gratis</span></li>
+      <li><b>11.766</b><span>soal SKD · 54.946 total</span></li>
     </ul>
   </div>
   <div class="home-visual" aria-label="Pratinjau ruang latihan">
@@ -300,10 +365,10 @@
 </section>
 <section class="card price-summary" aria-labelledby="priceSummaryTitle">
   <h2 id="priceSummaryTitle">Pilih ritme latihanmu</h2>
-  <p><strong>Free Rp 0</strong> · 10 soal SKD/hari dan 1× tryout SKD per akun.</p>
-  <p><strong>Pro Rp 30.000/bulan</strong> · drill SKD tanpa batas dan tryout SKD 4×/hari.</p>
-  <p><strong>Ultra Rp 70.000/bulan</strong> · fitur Pro, bank SKB, tryout SKD 6×/hari dan SKB 6×/hari.</p>
-  <a class="primary" href="/upgrade#planComparison">Bandingkan Free, Pro &amp; Ultra</a>
+  <p><strong>Free Rp0</strong> · 10 soal SKD/hari dan 1× tryout SKD per akun.</p>
+  <p><strong>Pro Rp30.000/bln</strong> · drill SKD tanpa batas dan tryout SKD 4×/hari.</p>
+  <p><strong>Ultra Rp70.000/bln</strong> · fitur Pro, bank SKB, tryout SKD 6×/hari dan SKB 6×/hari.</p>
+  <p class="home-max-plan"><strong>Paket Lulus · <del class="price-old">Rp150.000</del> <span class="price-current">Rp79.000</span>/1 tahun</strong><span>Semua fitur Ultra · sekitar Rp216/hari · bukan tagihan bulanan</span><a href="/upgrade#planComparison">Lihat Paket Lulus</a></p><a class="primary" href="/upgrade#planComparison">Bandingkan empat paket</a>
 </section>
 <div class="card faq" id="faqCard" itemscope itemtype="https://schema.org/FAQPage">
     <h2>FAQ</h2>
@@ -315,7 +380,7 @@
     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-top:8px">
       <b itemprop="name">Gratis atau bayar?</b>
       <p itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-      <span itemprop="text">Gratis 10 soal/hari. Pro Rp 30.000/bulan: drill unlimited + tryout 4 sesi/hari + review.</span></p>
+      <span itemprop="text">Gratis 10 soal/hari. Pro Rp30.000/bln: drill unlimited + tryout 4 sesi/hari + review.</span></p>
     </div>
     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-top:8px">
       <b itemprop="name">Berapa passing grade SKD?</b>
@@ -329,11 +394,18 @@
 </section>
 <nav class="chips" aria-label="Panduan"><a href="/panduan-cpns-2026">Panduan</a><a href="/rangkuman-materi-skd">Rangkuman</a><a href="/cara-lulus-skd">Cara Lulus SKD</a><a href="/cara-belajar-cpns-pemula">Cara Belajar</a><a href="/cek-hasil-skd">Hasil SKD</a></nav>
 </main>
+<div class="mobile-site-nav" aria-label="Navigasi aplikasi" role="navigation">
+  <a href="/" data-site-destination="home" aria-label="Beranda" aria-current="page" data-page-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></svg><span>Beranda</span></a>
+  <a href="/#tryoutCard" data-site-destination="tryout" aria-label="Tryout"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Tryout</span></a>
+  <a href="/latihan-soal-skd.html" data-site-destination="practice" aria-label="Drill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3-9 11h6l-1 7 9-11h-6z"/></svg><span>Drill</span></a>
+  <a href="/analisis" data-site-destination="analysis" aria-label="Analisis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M8 16v-5M13 16V9M18 16V6"/></svg><span>Analisis</span></a>
+  <a href="/#login" data-site-destination="account" aria-label="Akun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Akun</span></a>
+</div>
 <footer class="site-footer">
   <div class="footer-original"><span><a href="/privacy">Kebijakan Privasi</a> · </span><span>Lulus CPNS · @Lulus_cpns_bot · </span><span>KepmenPANRB 674/2026</span></div>
   <div class="footer-columns" aria-label="Tautan situs">
     <div class="footer-brand">
-      <a class="footer-logo" href="/" aria-label="Lulus CPNS — beranda"><img src="/favicon.svg" width="34" height="34" alt=""><span>LULUS CPNS</span></a>
+      <a class="footer-logo" href="/" aria-label="Lulus CPNS — beranda"><img src="/assets/logo-seal.svg" width="34" height="34" alt="Logo Lulus CPNS"><span>LULUS CPNS</span></a>
       <p>Teman latihan SKD dan SKB CPNS melalui web dan bot Telegram.</p>
     </div>
     <div class="footer-group"><h2>Menu</h2><a href="/">Beranda</a><a href="/latihan-soal-skd.html">Latihan SKD</a><a href="/skb.html">Latihan SKB</a><a href="/upgrade.html">Upgrade</a></div>
@@ -343,9 +415,19 @@
   <p class="footer-bottom">Lulus CPNS · latihan berbasis soal dan simulasi CAT</p>
 </footer>
 <dialog id="tryoutOverlay" aria-label="Tryout CAT">
-  <div id="tQuiz">
+  <div class="mobile-exam-brand">
+    <a class="mobile-app-brand" href="/" aria-label="LULUS CPNS, beranda"><img src="/assets/logo-seal.svg" width="32" height="32" alt="Logo Lulus CPNS"><span class="mobile-app-wordmark"><span>LULUS</span><b>CPNS</b></span></a>
+    <a class="mobile-exam-back" href="#tryoutCard" aria-label="Kembali ke tryout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></a>
+  </div>
+  <section id="tEmptyState" class="tryout-empty-state" aria-labelledby="tEmptyTitle">
+    <span class="cardTag">TRYOUT</span>
+    <h2 id="tEmptyTitle">Belum ada sesi tryout</h2>
+    <p>Belum login atau belum ada tryout aktif yang bisa ditampilkan. Mulai dari halaman latihan untuk melanjutkan.</p>
+    <a href="/#tryoutCard" id="tEmptyReload" class="primary gold" autofocus onclick="closeTryout()">Ke mulai tryout</a>
+  </section>
+  <div id="tQuiz" hidden>
     <div class="clockRow row"><h2 id="tTitle">Tryout CAT</h2><b id="tClock" role="timer"></b></div>
-    <div class="row hint"><span>Soal <b id="tQnum"></b>/<span id="tTotal"></span></span><span id="tProg"></span></div>
+    <div class="row hint"><span>Soal <b id="tQnum">—</b>/<span id="tTotal">—</span></span><span id="tProg"></span></div>
     <progress id="progress" aria-label="Soal terjawab"></progress>
     <p id="tSaveStatus" class="save-status" role="status" aria-live="polite"></p>
     <div class="tryout-tools">
@@ -354,7 +436,7 @@
       <button type="button" id="tSubmitOpen" aria-haspopup="dialog" aria-controls="tSubmitDialog" onclick="showTryoutSubmit()">Kumpulkan</button>
     </div>
     <div class="card">
-      <span class="cardTag" id="tSec"></span>
+      <span class="cardTag" id="tSec" hidden></span>
       <p class="stem" id="tStem" tabindex="-1"></p>
       <div class="options" id="tOpts"></div>
     </div>
@@ -367,6 +449,13 @@
     </div>
   </div>
   <div id="tScore" class="card" tabindex="-1" hidden></div>
+  <nav class="mobile-exam-nav" aria-label="Navigasi aplikasi">
+    <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></svg><span>Beranda</span></a>
+    <a href="#tryoutOverlay" class="is-current" data-tryout-current><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Tryout</span></a>
+    <a href="/latihan-soal-skd.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3-9 11h6l-1 7 9-11h-6z"/></svg><span>Drill</span></a>
+    <a href="/analisis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M8 16v-5M13 16V6M18 16V9"/></svg><span>Analisis</span></a>
+    <a href="/#login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Akun</span></a>
+  </nav>
 </dialog>
 <dialog id="tQuestionPanel" class="ui-dialog" aria-labelledby="tQuestionTitle" aria-describedby="tQuestionHelp" tabindex="-1">
   <div class="row"><h2 id="tQuestionTitle">Daftar Soal</h2><button type="button" autofocus aria-label="Tutup daftar soal" onclick="UiDialog.close(byId('tQuestionPanel'))">Tutup</button></div>
@@ -387,9 +476,9 @@
   <button type="button" class="quiet" autofocus onclick="UiDialog.close(byId('tSubmitDialog'))">Kembali Mengerjakan</button>
   <button type="button" id="tSubmitConfirm" class="primary gold" onclick="finishTryout()">Kumpulkan Sekarang</button>
 </dialog>
-<script src="/assets/dialogs.js"></script>
+<script src="/assets/dialogs.js?v=r20261230-r21"></script>
 <script src="/assets/navigation.js?v=nx3"></script>
-<script src="/assets/app.js?v=r20261227"></script>
+<script src="/assets/app.js?v=r20261229-r11"></script>
 <script src="/assets/google.js"></script>
 <script src="/assets/guest.js"></script>
 <script src="/assets/practice.js?v=r20261227"></script>

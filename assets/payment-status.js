@@ -12,12 +12,28 @@ window.PaymentStatusUI = (() => {
   function render(payment) {
     const card = document.getElementById('pendArea');
     if (!card) return;
-    const stage = payment?.stage;
-    if (!stages.includes(stage)) return;
-    document.getElementById('paymentStatusNote').textContent = payment.message || messages[stage];
+    const stage = payment?.unconfirmed ? null : payment?.stage;
+    const known = stages.includes(stage);
+    const note = document.getElementById('paymentStatusNote');
+    if (!note) return;
+    let check = document.getElementById('paymentRecheck');
+    if (!check && typeof payment?.onCheck === 'function') {
+      check = document.createElement('button');
+      check.id = 'paymentRecheck';
+      check.type = 'button';
+      check.className = 'quiet';
+      check.textContent = 'Periksa status pembayaran';
+      note.after(check);
+    }
+    if (check) {
+      check.hidden = typeof payment?.onCheck !== 'function';
+      check.onclick = check.hidden ? null : payment.onCheck;
+      check.disabled = !!payment?.checking;
+    }
+    note.textContent = payment?.message || (known ? messages[stage] : 'Status pembayaran belum dapat dipastikan.');
     card.querySelectorAll('[data-payment-stage]').forEach(item => {
-      const current = item.dataset.paymentStage === stage;
-      const submitted = item.dataset.paymentStage === 'submitted' && stage !== 'submitted';
+      const current = known && item.dataset.paymentStage === stage;
+      const submitted = known && item.dataset.paymentStage === 'submitted' && stage !== 'submitted';
       item.classList.toggle('is-complete', submitted);
       if (current) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');

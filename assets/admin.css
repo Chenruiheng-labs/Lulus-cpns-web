@@ -1,5 +1,5 @@
 .admin { max-width: var(--column); }
-.admin h1 { margin: 6px 0 12px; }
+.admin :is(h1, h2:where(.page-title)) { margin: 6px 0 12px; }
 .admin .card > b { font: 800 19px var(--display); color: var(--navy); }
 .admin .grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); }
 .admin .grid .stat b { font-size: 19px; }
@@ -15,3 +15,9 @@
 .payment-details > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; padding-block: 8px; border-bottom: 1px solid var(--line); }
 .payment-details dt { color: var(--mut); font-size: 13px; }
 .payment-details dd { font-weight: 800; font-variant-numeric: tabular-nums; }
+.admin { width: 100%; max-width: none; }
+.admin main { width: var(--page-width); max-width: none; }
+.admin main > header.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.admin main > header.row .brand { flex: 1 1 180px; }
+.admin main > header.row > :is(h1, h2:where(.page-title)) { flex: 1 1 180px; font-size: clamp(24px,4vw,32px); }
+.admin main > header.row > .header-login { margin-left: auto; }

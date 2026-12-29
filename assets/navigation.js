@@ -1,4 +1,4 @@
-// Keep public destinations as real links for keyboard navigation and bookmarks.
+// Tautan tetap bisa dibuka lewat papan ketik dan disimpan sebagai penanda.
 const drawer = document.getElementById('drawer');
 const burger = document.getElementById('burger');
 
@@ -9,6 +9,7 @@ function toggleMenu() {
     drawer.showModal();
     burger.setAttribute('aria-expanded', 'true');
   }
+  syncNavigationCurrent();
 }
 
 function jumpTo(id) {
@@ -40,7 +41,10 @@ function menuPick(item) {
 }
 
 function buildMenu() {
-  if (!drawer || !burger) return;
+  if (!drawer || !burger) {
+    syncNavigationCurrent();
+    return;
+  }
   const menu = drawer.querySelector('nav');
   let login = drawer.querySelector('[data-auth-link]');
   if (!login) {
@@ -61,9 +65,9 @@ function buildMenu() {
   login.hidden = !!document.getElementById('signIn')?.hidden;
   menu.querySelectorAll('[data-destination]').forEach(el => el.remove());
   const entries = [
-    ['Drill cepat', 'drillCard'], ['Tryout CAT (1x gratis)', 'tryoutCard'],
-    ['Upgrade — pilih paket', 'LINK:/upgrade'], ['Latihan SKB spesialisasi', 'LINK:/skb'],
-    ['Bonus — check-in, klaim & komisi', 'LINK:/bonus'], ['Cek Formasi CPNS', 'LINK:/formasi'],
+    ['Latihan singkat', 'drillCard'], ['Tryout CAT (1x gratis)', 'tryoutCard'],
+    ['Pilih paket', 'LINK:/upgrade'], ['Latihan SKB per bidang', 'LINK:/skb'],
+    ['Bonus harian dan komisi', 'LINK:/bonus'], ['Cek Formasi CPNS', 'LINK:/formasi'],
     ['Analisis Formasi', 'LINK:/formasi-cpns-2026'], ['Jadwal CPNS 2026', 'LINK:/jadwal-cpns-2026'],
     ['Panduan', 'LINK:/panduan-cpns-2026'], ['Rangkuman', 'LINK:/rangkuman-materi-skd'],
     ['Cara Belajar', 'LINK:/cara-belajar-cpns-pemula'], ['Hasil SKD', 'LINK:/cek-hasil-skd'],
@@ -82,22 +86,90 @@ function buildMenu() {
     };
     menu.insertBefore(el, menu.querySelector('[data-channel]'));
   }
-  const path = location.pathname.replace(/(?:index)?\.html$/, '');
-  for (const a of document.querySelectorAll('nav a')) {
-    const current = a.pathname === path && (!a.hash || a.hash === location.hash || (!location.hash && a.hash === '#drillCard'));
-    if (current) a.setAttribute('aria-current', 'page');
-    else a.removeAttribute('aria-current');
+  syncNavigationCurrent();
+}
+
+function navigationPath(path) {
+  return path.replace(/\/index(?:\.html)?$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
+}
+
+function syncNavigationCurrent() {
+  const navigations = [...document.querySelectorAll('nav, [role="navigation"]')];
+  for (const nav of navigations) {
+    nav.querySelectorAll('a[aria-current="page"], a[aria-current="location"]').forEach(a => a.removeAttribute('aria-current'));
+  }
+  const exam = document.getElementById('tryoutOverlay');
+  if (exam?.open) {
+    const examCurrent = exam.querySelector('[data-tryout-current]');
+    if (examCurrent) {
+      examCurrent.setAttribute('aria-current', 'location');
+      return;
+    }
+  }
+  const path = navigationPath(location.pathname);
+  for (const nav of navigations) {
+    const candidates = [...nav.querySelectorAll('a[href]')].filter(a => {
+      if (a.closest('nav, [role="navigation"]') !== nav) return false;
+      if (!a.getClientRects().length || a.closest('dialog:not([open])')) return false;
+      return a.origin === location.origin && navigationPath(a.pathname) === path;
+    });
+    const current = candidates.find(a => a.hash && a.hash === location.hash)
+      || candidates.find(a => !a.hash);
+    if (current) current.setAttribute('aria-current', current.hash ? 'location' : 'page');
   }
 }
 
+window.syncNavigationCurrent = syncNavigationCurrent;
+
+// Gunakan tujuan kembali yang sudah disediakan halaman tanpa mengakhiri sesi.
+for (const back of document.querySelectorAll('.mobile-exam-back')) {
+  const overlay = back.closest('dialog');
+  if (!overlay) continue;
+  if (back.getAttribute('href') === '#tryoutCard' && !document.getElementById('tryoutCard')) {
+    const fallback = overlay.querySelector('#tEmptyReload');
+    if (fallback) back.href = fallback.href;
+  }
+  back.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button > 0
+        || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !overlay.open) return;
+    const session = typeof T !== 'undefined' ? T : null;
+    if (session && !session.complete) {
+      // Jangan tinggalkan submit yang berjalan atau jawaban yang belum tersalin.
+      if (session.finishing || typeof saveLocalTryout !== 'function') {
+        event.preventDefault();
+        return;
+      }
+      saveLocalTryout();
+      if (!session.locallySaved) {
+        event.preventDefault();
+        const status = document.getElementById('tSaveStatus');
+        if (status) {
+          status.textContent += ' Tetap di tryout agar jawaban tidak hilang saat kembali.';
+          status.scrollIntoView({block: 'nearest'});
+        }
+        return;
+      }
+    }
+    if (typeof closeTryout === 'function') closeTryout();
+    else {
+      overlay.close();
+      syncNavigationCurrent();
+    }
+  });
+}
+
 if (drawer && burger) {
-  drawer.addEventListener('close', () => burger.setAttribute('aria-expanded', 'false'));
+  drawer.addEventListener('close', () => {
+    burger.setAttribute('aria-expanded', 'false');
+    syncNavigationCurrent();
+  });
   drawer.addEventListener('click', e => {
     if (e.target === drawer && e.clientX < drawer.getBoundingClientRect().left) drawer.close();
   });
 }
 buildMenu();
 window.addEventListener('hashchange', buildMenu);
+window.addEventListener('resize', syncNavigationCurrent);
 
 const accountLink = document.getElementById('signIn');
 if (accountLink && drawer) new MutationObserver(() => {
@@ -105,7 +177,7 @@ if (accountLink && drawer) new MutationObserver(() => {
   if (login) login.hidden = accountLink.hidden;
 }).observe(accountLink, {attributes: true, attributeFilter: ['hidden']});
 
-// Content pages share a direct route to sign in even when they have no account row.
+// Halaman bacaan juga menyediakan tautan masuk.
 const siteHeader = document.querySelector('body > header');
 if (siteHeader && !siteHeader.querySelector('#signIn, a[href$="#login"]')) {
   const login = document.createElement('a');
@@ -116,10 +188,42 @@ if (siteHeader && !siteHeader.querySelector('#signIn, a[href$="#login"]')) {
 }
 
 const stickyNavigation = document.getElementById('appNav');
+const connectionSpace = document.createElement('div');
+connectionSpace.className = 'site-connection-space';
+connectionSpace.hidden = true;
+const connectionStatus = document.createElement('div');
+connectionStatus.className = 'site-connection-status';
+connectionStatus.setAttribute('role', 'status');
+connectionStatus.setAttribute('aria-live', 'polite');
+connectionStatus.setAttribute('aria-atomic', 'true');
+connectionSpace.append(connectionStatus);
+document.body.prepend(connectionSpace);
+
 function updateAnchorOffset() {
-  const height = stickyNavigation ? Math.ceil(stickyNavigation.getBoundingClientRect().height) : 0;
-  document.documentElement.style.setProperty('--anchor-offset', `${height + 16}px`);
+  const statusHeight = connectionSpace.hidden ? 0 : Math.ceil(connectionStatus.getBoundingClientRect().height);
+  const navHeight = stickyNavigation && window.getComputedStyle(stickyNavigation).position === 'sticky'
+    ? Math.ceil(stickyNavigation.getBoundingClientRect().height) : 0;
+  document.documentElement.style.setProperty('--connection-status-height', `${statusHeight}px`);
+  document.documentElement.style.setProperty('--anchor-offset', `${statusHeight + navHeight + 16}px`);
 }
-updateAnchorOffset();
-if (stickyNavigation && window.ResizeObserver) new ResizeObserver(updateAnchorOffset).observe(stickyNavigation);
+
+function syncConnectionStatus(offline = navigator.onLine === false) {
+  connectionSpace.hidden = !offline;
+  const message = offline ? 'Koneksi internet terputus. Periksa koneksimu, lalu coba lagi.' : '';
+  if (connectionStatus.textContent !== message) connectionStatus.textContent = message;
+  updateAnchorOffset();
+}
+
+syncConnectionStatus();
+window.addEventListener('offline', () => syncConnectionStatus(true));
+window.addEventListener('online', () => syncConnectionStatus(false));
+window.addEventListener('pageshow', () => {
+  syncConnectionStatus();
+  syncNavigationCurrent();
+});
+if (window.ResizeObserver) {
+  const observer = new ResizeObserver(updateAnchorOffset);
+  observer.observe(connectionStatus);
+  if (stickyNavigation) observer.observe(stickyNavigation);
+}
 window.addEventListener('resize', updateAnchorOffset);

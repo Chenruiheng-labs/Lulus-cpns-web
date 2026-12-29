@@ -1,6 +1,19 @@
 const API = 'https://api.luluscpns.biz.id/api';
 const byId = id => document.getElementById(id);
 const escT = s => String(s ?? '').replace(/[<>&"]/g, c => ({'<':'&lt;', '>':'&gt;', '&':'&amp;', '"':'&quot;'}[c]));
+const VALID_PLANS = new Set(['free', 'pro', 'ultra', 'max']);
+
+function normalizePlan(value) {
+  const plan = typeof value === 'string' ? value.trim().toLowerCase() : '';
+  return VALID_PLANS.has(plan) ? plan : 'free';
+}
+
+function showPlanFallbackNotice() {
+  const box = byId('homeBootMsg') || byId('loginMsg') || byId('startMsg');
+  if (!box) return;
+  box.className = 'notice';
+  box.textContent = 'Status paket belum tersedia. Sementara akun ditampilkan sebagai Free.';
+}
 
 // Keep the current login usable in this tab if private mode blocks storage.
 let sessionFallback = '';
@@ -39,6 +52,7 @@ async function api(path, body, method = 'GET', responseType = 'json', onHeaders)
       'not logged in':'Sesi login sudah berakhir. Masuk lagi untuk melanjutkan.',
       'session expired — login again':'Sesi login sudah berakhir. Masuk lagi untuk melanjutkan.',
       'too many requests':'Tunggu sebentar, lalu coba lagi, ya.',
+      'Kuota drill gratis habis':'Kuota drill SKD hari ini sudah habis. Lihat paket untuk melanjutkan latihan.',
       'invalid choice':'Pilihan tidak dikenali. Pilih ulang jawabanmu, ya.',
       'invalid qnum':'Nomor soal tidak dikenali. Coba buka lagi try-out.',
       'session qids corrupt':'Sesi ini bermasalah dan tidak bisa disimpan. Mulai try-out baru, ya.'
@@ -48,6 +62,11 @@ async function api(path, body, method = 'GET', responseType = 'json', onHeaders)
       : detail || 'Belum bisa memuat data. Coba lagi, ya.');
     const e = new Error(message);
     e.status = r.status;
+    const remaining = r.headers.get('X-Drill-Remaining');
+    if (r.status === 402 && remaining !== null && remaining !== '') {
+      e.drillRemaining = remaining;
+      e.message += ` Sisa kuota drill: ${remaining}.`;
+    }
     throw e;
   }
   return data;
@@ -77,7 +96,7 @@ async function loadApiImage(img, path, status, message) {
   }
 }
 
-function showError(box, error, retry) {
+function showError(box, error, retry, options = {}) {
   const message = error instanceof TypeError ? 'Koneksi terputus. Cek internetmu dan coba lagi, ya.' : error.message;
   box.classList.add('notice', 'error');
   box.textContent = message;
@@ -94,7 +113,9 @@ function showError(box, error, retry) {
     button.onclick = () => { clearNotice(box); retry(); };
     box.append(button);
   }
-  box.scrollIntoView?.({block:'nearest'});
+  if (options.scroll === true) {
+    box.scrollIntoView?.({block:'nearest', inline:'nearest', behavior:'smooth'});
+  }
 }
 function clearNotice(box) {
   box.classList.remove('notice', 'error');
@@ -112,7 +133,7 @@ window.onTelegramAuth = async user => {
     saveSess(res.token || '');
     try { sessionStorage.setItem('me', JSON.stringify(res.user)); } catch {}
     boot();
-  } catch (e) { showError(byId('loginMsg'), e); }
+  } catch (e) { showError(byId('loginMsg'), e, null, {scroll:true}); }
 };
 
 async function claimTrial() {
@@ -153,24 +174,90 @@ async function trackWebRef() {
   } catch { /* retry on the next authenticated visit */ }
 }
 
+const UPGRADE_TIERS = new Set(['pro', 'ultra', 'max']);
+
+function upgradePlanTarget() {
+  if (!byId('login').hidden || byId('app').hidden) return 'login';
+  if (byId('planBtns').hidden) return byId('pendArea').hidden ? 'upgradeCard' : 'pendArea';
+  return 'payArea';
+}
+
+function syncUpgradePlanLinks() {
+  if (!byId('upgradeCard')) return;
+  const target = upgradePlanTarget();
+  document.querySelectorAll('a[data-upgrade-tier]').forEach(link => {
+    const tier = link.dataset.upgradeTier;
+    if (!UPGRADE_TIERS.has(tier)) return;
+    const url = new URL(location.href);
+    url.searchParams.set('tier', tier);
+    url.hash = target;
+    link.href = url.pathname + url.search + url.hash;
+  });
+}
+
+function selectUpgradePlan(event, tier) {
+  if (event && (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return true;
+  if (!byId('upgradeCard') || !UPGRADE_TIERS.has(tier)) return true;
+  const url = new URL(location.href);
+  url.searchParams.set('tier', tier);
+  url.hash = upgradePlanTarget();
+  history.replaceState(history.state, '', url);
+  syncUpgradePlanLinks();
+  followBookmark();
+  return false;
+}
+
 function followBookmark() {
-  const id = location.hash.slice(1);
-  if (!['drillCard','tryoutCard','faqCard','skbCard','refCard','checkinCard','upgradeCard','trialCard','ultraCard','affCard','login','planComparison','bonusPreview'].includes(id)) return;
+  let id = location.hash.slice(1);
+  if (byId('upgradeCard')) {
+    const tier = new URLSearchParams(location.search).get('tier');
+    if (UPGRADE_TIERS.has(tier)) {
+      const target = upgradePlanTarget();
+      if (target === 'payArea' && typeof pickPlan === 'function') {
+        pickPlan(1, tier);
+        // Consume only after selection; pending payments keep the intent.
+        const url = new URL(location.href);
+        url.searchParams.delete('tier');
+        url.hash = 'payArea';
+        history.replaceState(history.state, '', url);
+      } else jumpTo(target === 'payArea' ? 'planBtns' : target);
+      return;
+    }
+    if (id === 'login' && byId('login').hidden) {
+      const target = upgradePlanTarget();
+      id = target === 'payArea' ? 'planBtns' : target;
+      const url = new URL(location.href);
+      url.hash = id;
+      history.replaceState(history.state, '', url);
+    }
+    if (['planBtns', 'payArea', 'pendArea'].includes(id) && !byId(id).getClientRects().length) {
+      const target = upgradePlanTarget();
+      id = target === 'payArea' ? 'planBtns' : target;
+    }
+  }
+  if (!['drillCard','tryoutCard','faqCard','skbCard','refCard','checkinCard','upgradeCard','trialCard','ultraCard','affCard','login','planComparison','planBtns','payArea','pendArea','bonusPreview'].includes(id)) return;
   if (byId(id)) jumpTo(byId(id).getClientRects().length ? id : 'login');
 }
 window.addEventListener('hashchange', followBookmark);
 
 async function boot(pre) {
+  const homeBootMsg = byId('homeBootMsg');
+  if (homeBootMsg) clearNotice(homeBootMsg);
   let me;
   try { me = pre || await api('/me'); }
   catch (e) {
-    if (e.status !== 401 && e.status !== 403) showError(byId('loginMsg'), e, () => boot());
+    if (e.status !== 401 && e.status !== 403) {
+      const notice = homeBootMsg && window.matchMedia('(max-width: 768px)').matches
+        ? homeBootMsg : byId('loginMsg');
+      showError(notice, e, () => boot());
+    }
     if (typeof resumeLocalTryout === 'function') await resumeLocalTryout(null);
     if (byId('guestCard')) {
       let done = false;
       try { done = localStorage.getItem('guestDone') === '1'; } catch {}
       if (!done && byId('guestCard').hidden) gLoad();
     }
+    syncUpgradePlanLinks();
     followBookmark();
     return;
   }
@@ -181,8 +268,13 @@ async function boot(pre) {
   // The CAT start card is public; its sibling cards require login.
   if (byId('drillCard')) byId('drillCard').hidden = byId('bankCard').hidden = false;
   if (byId('startMsg')) clearNotice(byId('startMsg'));
-  byId('planBadge').textContent = me.plan.toUpperCase();
+  const plan = normalizePlan(me?.plan);
+  const invalidPlan = typeof me?.plan !== 'string'
+    || !VALID_PLANS.has(me.plan.trim().toLowerCase());
+  me = {...me, plan};
+  byId('planBadge').textContent = plan.toUpperCase();
   byId('planBadge').hidden = byId('logoutBtn').hidden = false;
+  if (invalidPlan) showPlanFallbackNotice();
   trackWebRef();
   if (byId('q')) loadQ();
   if (byId('skbBranch')) loadSkbBranches();
@@ -190,7 +282,58 @@ async function boot(pre) {
   if (byId('refLink')) loadReferral();
   if (byId('affBody')) loadAffiliate();
   if (byId('ciWeb')) loadCheckin();
-  if (byId('upgradeCard')) showPlans(me);
+  if (byId('upgradeCard')) {
+    showPlans(me);
+    syncUpgradePlanLinks();
+  }
   followBookmark();
   if (typeof resumeLocalTryout === 'function') await resumeLocalTryout(me);
 }
+
+// The standalone analysis page has no pageboot script. Keep its API state
+// honest by loading the weakness endpoint here and showing retry/login states.
+async function loadAnalysisPage() {
+  const root = byId('analysis-content');
+  if (!root) return;
+  const render = html => { root.innerHTML = html; };
+  const ratio = value => {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return null;
+    return Math.min(1, Math.max(0, n > 1 ? n / 100 : n));
+  };
+  const load = async () => {
+    render('<div class="card" role="status" aria-busy="true"><span class="cardTag">ANALISIS</span><h2>Memuat analisis…</h2><p>Riwayat jawaban sedang disiapkan.</p></div>');
+    try {
+      const data = await api('/drill/weakness?bank=skd');
+      const topics = Array.isArray(data?.topics) ? data.topics : [];
+      if (!topics.length) {
+        render('<div class="card" role="status"><span class="cardTag">ANALISIS</span><h2>Belum ada data analisis</h2><p>Kerjakan drill atau tryout SKD terlebih dahulu. Setelah ada jawaban, prioritas topik akan tampil di sini.</p><a class="primary" href="/latihan-soal-skd.html">Mulai latihan</a></div>');
+        return;
+      }
+      const rows = topics.map(topic => {
+        const section = escT(String(topic.section || 'SKD').toUpperCase());
+        const tag = escT(topic.topic_tag || 'Topik lainnya');
+        const attempts = Math.max(0, Number(topic.attempts) || 0);
+        const correct = Number.isFinite(Number(topic.correct)) ? Math.max(0, Number(topic.correct)) : null;
+        const source = String(topic.section || '').toUpperCase() === 'TKP' ? topic.score_ratio : topic.accuracy;
+        const fallback = source == null ? topic.score_ratio : source;
+        const value = ratio(fallback);
+        const percent = value == null ? null : Math.round(value * 100);
+        const bar = percent == null ? '' : `<div class="diag-bar" aria-hidden="true"><span style="width:${percent}%"></span></div>`;
+        const count = correct == null ? `${attempts} percobaan` : `${correct}/${attempts} benar`;
+        return `<li><strong><span class="cardTag">${section}</span> ${tag}</strong><span>${percent == null ? 'Belum tersedia' : `${percent}%`} · ${count}</span>${bar}</li>`;
+      }).join('');
+      render(`<div class="card"><span class="cardTag">ANALISIS</span><h2>Analisis kekuatan SKD</h2><p class="hint">Persentase menerima skala 0–1 maupun 0–100 dari server.</p><ol class="diag-bar-list">${rows}</ol></div>`);
+    } catch (error) {
+      if (error.status === 401 || error.status === 403) {
+        render('<div class="card notice" role="status"><span class="cardTag">ANALISIS</span><h2>Masuk untuk melihat analisis</h2><p>Sesi login diperlukan agar riwayat jawabanmu aman.</p><a class="primary gold" href="/#login">Masuk / daftar</a></div>');
+        return;
+      }
+      render('<div id="analysisError" class="card" role="status"><span class="cardTag">ANALISIS</span><h2>Analisis belum bisa dimuat</h2><p id="analysisErrorText"></p></div>');
+      showError(byId('analysisErrorText'), error, load, {scroll:false});
+    }
+  };
+  await load();
+}
+
+if (byId('analysis-content')) loadAnalysisPage();

@@ -14,10 +14,10 @@
   <meta name="twitter:title" content="Leaderboard Tryout SKD CPNS 2026 — Peringkat Nasional">
   <meta name="twitter:description" content="Pantau peringkat nasional tryout SKD CPNS 2026 di LulusCPNS. Skor terbaik dari 110 soal (max 550), alias anonim, dihitung ulang otomatis setiap sesi selesai.">
   <meta name="theme-color" content="#0B2A6B">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-seal.svg">
   <meta name="robots" content="index,follow">
-  <link rel="stylesheet" href="/assets/brand.css?v=r20261227">
-  <link rel="stylesheet" href="/assets/content.css?v=r20261227">
+  <link rel="stylesheet" href="/assets/brand.css?v=r20261230-r21">
+  <link rel="stylesheet" href="/assets/content.css?v=r20261228">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,15 +51,16 @@
   </script>
 </head>
 <body>
-  <header style="max-width:960px;margin:0 auto;padding:16px 16px 0">
-    <nav class="chips" style="flex-wrap:wrap">
-      <a href="/">Beranda</a><a href="/skb">SKB</a><a href="/latihan-soal-skd">Latihan SKD</a><a href="/formasi-cpns-2026">Formasi</a><a href="/kisi-kisi-skd-2026">Kisi-Kisi</a><a href="/passing-grade-cpns-2026">Passing Grade</a><a href="/kalkulator-nilai">Kalkulator</a><a href="/leaderboard">Leaderboard</a><a href="/gratis">Gratis</a><a href="/cek-pendaftar">Cek Pendaftar</a><a href="/analisis">Analisis</a><a href="/bonus">Bonus</a>
+  <header>
+    <a class="brand" href="/" aria-label="LULUS CPNS, beranda"><img src="/assets/logo-seal.svg" width="40" height="40" alt="Logo Lulus CPNS"><h1><span class="lulus">LULUS</span> <span class="cpns">CPNS</span></h1></a>
+    <nav class="chips" aria-label="Navigasi utama" style="flex-wrap:wrap">
+      <a href="/">Beranda</a><a href="/skb">SKB</a><a href="/latihan-soal-skd">Latihan SKD</a><a href="/formasi-cpns-2026">Formasi</a><a href="/kisi-kisi-skd-2026">Kisi-Kisi</a><a href="/passing-grade-cpns-2026">Passing Grade</a><a href="/kalkulator-nilai">Kalkulator</a><a href="/leaderboard" aria-current="page">Leaderboard</a><a href="/gratis">Gratis</a><a href="/cek-pendaftar">Cek Pendaftar</a><a href="/analisis">Analisis</a><a href="/bonus">Bonus</a>
     </nav>
   </header>
 
   <main style="max-width:960px;margin:0 auto;padding:16px">
     <section style="margin:12px 0 20px">
-      <h1 style="margin:0 0 8px">Leaderboard Tryout SKD</h1>
+      <h2 style="margin:0 0 8px" class="page-title">Leaderboard Tryout SKD</h2>
       <p style="margin:0">Skor terbaik pelajar LulusCPNS, dinilai dengan aturan resmi SKD (max 550).</p>
     </section>
 
@@ -67,10 +68,14 @@
       <strong>Cara perhitungan peringkat:</strong> Peringkat mengambil skor terbaik per pengguna dari tryout SKD penuh yang selesai (110 soal, 100 menit). Skor dihitung dari rumus resmi <strong>TWK×5 + TIU×5 + TKP bobot</strong> (TKP bernilai 1–5 per opsi, kosong 0; total max 550) dan dihitung ulang setiap sesi selesai. Semua peserta ditampilkan menggunakan alias anonim (<strong>ASN•XXXX</strong>) untuk menjaga privasi.
     </div>
 
-    <section class="card" style="margin-bottom:16px">
-      <h2 style="margin:0 0 12px">Papan Skor Nasional</h2>
+    <section id="leaderboardGuard" class="note" style="margin-bottom:16px" role="status" aria-live="polite">
+      Masuk untuk melihat leaderboard. <a href="/#login">Masuk / daftar</a>
+    </section>
+
+    <section id="leaderboardBoard" class="card" style="margin-bottom:16px" hidden>
+      <h2 id="leaderboardTitle" style="margin:0 0 12px">Papan Skor Nasional</h2>
       <div id="lbStatus" class="hint" role="status" aria-live="polite">Memuat…</div>
-      <div id="lbWrap" style="overflow-x:auto;display:none">
+      <div id="lbWrap" class="scroller" tabindex="0" role="region" aria-labelledby="leaderboardTitle" style="overflow-x:auto;display:none">
         <table style="width:100%;border-collapse:collapse;min-width:420px">
           <thead>
             <tr>
@@ -99,11 +104,18 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <div class="mobile-site-nav" aria-label="Navigasi aplikasi" role="navigation">
+  <a href="/" data-site-destination="home" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></svg><span>Beranda</span></a>
+  <a href="/#tryoutCard" data-site-destination="tryout" aria-label="Tryout"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Tryout</span></a>
+  <a href="/latihan-soal-skd.html" data-site-destination="practice" aria-label="Drill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3-9 11h6l-1 7 9-11h-6z"/></svg><span>Drill</span></a>
+  <a href="/leaderboard" data-site-destination="leaderboard" aria-label="Leaderboard" aria-current="page" data-page-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-7-3h6v3"/></svg><span>Leaderboard</span></a>
+  <a href="/#login" data-site-destination="account" aria-label="Akun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Akun</span></a>
+</div>
+<footer class="site-footer">
   <div class="footer-original"><p class="hint">LulusCPNS — latihan CPNS via Telegram <a href="https://t.me/Lulus_cpns_bot">@Lulus_cpns_bot</a> dan web. Halaman bukan situs resmi BKN.</p></div>
   <div class="footer-columns" aria-label="Tautan situs">
     <div class="footer-brand">
-      <a class="footer-logo" href="/" aria-label="Lulus CPNS — beranda"><img src="/favicon.svg" width="34" height="34" alt=""><span>LULUS CPNS</span></a>
+      <a class="footer-logo" href="/" aria-label="Lulus CPNS — beranda"><img src="/assets/logo-seal.svg" width="34" height="34" alt="Logo Lulus CPNS"><span>LULUS CPNS</span></a>
       <p>Teman latihan SKD dan SKB CPNS melalui web dan bot Telegram.</p>
     </div>
     <div class="footer-group"><h2>Menu</h2><a href="/">Beranda</a><a href="/latihan-soal-skd.html">Latihan SKD</a><a href="/skb.html">Latihan SKB</a><a href="/upgrade.html">Upgrade</a></div>
@@ -113,6 +125,8 @@
   <p class="footer-bottom">Lulus CPNS · latihan berbasis soal dan simulasi CAT</p>
 </footer>
 
-  <script src="/assets/inline/leaderboard.js"></script>
+  <script src="/assets/app.js?v=r20261229-r15"></script>
+  <script src="/assets/inline/leaderboard.js?v=r20261229-cpns9-fix"></script>
+  <script src="/assets/navigation.js?v=nx3"></script>
 </body>
 </html>
