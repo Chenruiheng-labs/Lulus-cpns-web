@@ -60,3 +60,13 @@ fixes, offline tryout, guest fix, idempotent finish. NOT recommended.
 - Riwayat audit sebelumnya mencatat angka bank usang. Batch v4 memakai angka dari brief terbaru, 12.765 soal SKD dan 54.497 soal total.
 - /analisis data renderer remains unavailable because `assets/inline/analisis.js` was absent from the supplied base. Batch 1 removed its dangling reference to clear the missing-asset audit without inventing analysis logic.
 - Full logged-in smoke: resume+flag+finish-twice+QRIS reject/approve cycle (owner's phone)
+
+## 2026-12-30 — Muse V4 closing merge [MERGED BY SUP]
+- Builder key: MUSE (V4 closing patch, md5 9a021ee1) + SUP merge
+- Base claim `1cf2f42` not in our repo — applied via `git apply --3way` vs `1c9801d`: 65 files clean, 6 conflicts resolved by hand
+- Kept from SUP (12-29 fixes): SEO titles (latihan tes cpns), 79k promo, showPlans logged-in retarget, pickPlan dead-click guard, cara-lulus-skd links
+- Adopted from MUSE: app-like mobile (bottom nav 5, mobile-exam-nav), warm-paper CAT theme, logo-seal.svg, intent CTAs (selectUpgradePlan), payment attempt tracking, 0-based resume, plan-null boot fix, no-autoscroll errors, contrast pass (self-reported)
+- Bank counts refreshed: 11.766 SKD / 54.946 total (static pages)
+- Consults: qwen + helium adversarial — orphan refs none, 1 h1/page clean, no debug remnants, CSP untouched (vercel.json), rollback tag `pre-v4-merge`
+- UNVERIFIED at merge: logged-in payment flow end-to-end, Telegram/Google widgets in prod, QRIS render, leaderboard mobile table (known cut-off, unfixed), dev-jargon hint in analisis (unfixed)
+- Commit: 203ff5a
