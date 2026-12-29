@@ -323,7 +323,7 @@ async function loadAnalysisPage() {
         const count = correct == null ? `${attempts} percobaan` : `${correct}/${attempts} benar`;
         return `<li><strong><span class="cardTag">${section}</span> ${tag}</strong><span>${percent == null ? 'Belum tersedia' : `${percent}%`} · ${count}</span>${bar}</li>`;
       }).join('');
-      render(`<div class="card"><span class="cardTag">ANALISIS</span><h2>Analisis kekuatan SKD</h2><p class="hint">Persentase menerima skala 0–1 maupun 0–100 dari server.</p><ol class="diag-bar-list">${rows}</ol></div>`);
+      render(`<div class="card"><span class="cardTag">ANALISIS</span><h2>Analisis kekuatan SKD</h2><p class="hint">Kemampuan per subtes dalam persentase. Semakin tinggi, semakin dekat ke ambang lulus.</p><ol class="diag-bar-list">${rows}</ol></div>`);
     } catch (error) {
       if (error.status === 401 || error.status === 403) {
         render('<div class="card notice" role="status"><span class="cardTag">ANALISIS</span><h2>Masuk untuk melihat analisis</h2><p>Sesi login diperlukan agar riwayat jawabanmu aman.</p><a class="primary gold" href="/#login">Masuk / daftar</a></div>');
