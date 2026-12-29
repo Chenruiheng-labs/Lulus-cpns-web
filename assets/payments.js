@@ -1,5 +1,5 @@
 let paymentDraft = null;
-const TIER_PRICE = {pro:30000, ultra:70000, max:150000};
+const TIER_PRICE = {pro:30000, ultra:70000, max:79000}; // 12-29 promo: was 150000
 
 function showPlans(me) {
   paymentDraft = null;
