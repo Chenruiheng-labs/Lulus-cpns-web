@@ -177,7 +177,10 @@ if (accountLink && drawer) new MutationObserver(() => {
   if (login) login.hidden = accountLink.hidden;
 }).observe(accountLink, {attributes: true, attributeFilter: ['hidden']});
 
-// Halaman bacaan juga menyediakan tautan masuk.
+// Halaman bacaan juga menyediakan tautan masuk — TAPI hanya untuk tamu.
+// 12-30 fix: logged-in users saw "Masuk" on every content page with no way
+// to log out. Check the session; swap to a Keluar (logout) button when
+// signed in, keep Masuk for guests.
 const siteHeader = document.querySelector('body > header');
 if (siteHeader && !siteHeader.querySelector('#signIn, a[href$="#login"]')) {
   const login = document.createElement('a');
@@ -185,6 +188,26 @@ if (siteHeader && !siteHeader.querySelector('#signIn, a[href$="#login"]')) {
   login.href = '/#login';
   login.textContent = 'Masuk';
   (siteHeader.querySelector('nav') || siteHeader).append(login);
+  let sess = '';
+  try { sess = localStorage.getItem('sess') || ''; } catch { sess = ''; }
+  if (sess) {
+    fetch('https://api.luluscpns.biz.id/api/me', {headers: {'X-Session': sess}, credentials: 'include'})
+      .then(r => (r.ok ? r.json() : null))
+      .then(me => {
+        if (!me || !me.chat_id) return;
+        const out = document.createElement('button');
+        out.type = 'button';
+        out.className = 'header-login';
+        out.textContent = 'Keluar';
+        out.onclick = async () => {
+          try { await fetch('https://api.luluscpns.biz.id/api/logout', {method: 'POST', headers: {'X-Session': sess}, credentials: 'include'}); } catch {}
+          try { localStorage.removeItem('sess'); sessionStorage.removeItem('me'); } catch {}
+          location.reload();
+        };
+        login.replaceWith(out);
+      })
+      .catch(() => {});
+  }
 }
 
 const stickyNavigation = document.getElementById('appNav');
