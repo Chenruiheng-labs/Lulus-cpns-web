@@ -41,6 +41,19 @@ function showPlans(me) {
     pro:'Kamu sudah <b>Pro</b> — naik ke Ultra untuk SKB &amp; try-out SKB.'
   };
   byId('upNote').innerHTML = notes[me.plan] || '';
+  // 12-29 fix: the public plan cards' CTAs are guest links (/ #login). For a
+  // LOGGED-IN user that dumped them at the login section while already signed
+  // in — reported as "the upgrade button doesn't work". Route them into the
+  // real payment flow instead.
+  if (me && me.chat_id) {
+    const tierMap = {max: 1, ultra: 1, pro: 1};
+    document.querySelectorAll('.public-plan[data-tier] a').forEach(a => {
+      const tier = a.closest('.public-plan').dataset.tier;
+      if (!Object.hasOwn(tierMap, tier)) return;
+      a.href = '#planBtns';
+      a.onclick = ev => { ev.preventDefault(); pickPlan(tierMap[tier], tier); };
+    });
+  }
 }
 
 function pickPlan(months, tier) {
