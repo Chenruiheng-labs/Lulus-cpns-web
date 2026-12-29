@@ -47,6 +47,15 @@ function pickPlan(months, tier) {
   paymentDraft = null;
   if (byId('planBtns').hidden || !Object.hasOwn(TIER_PRICE, tier) || months !== 1) {
     byId('payArea').hidden = true;
+    // 12-29 fix: never leave the tap silent. If a payment is pending (planBtns
+    // hidden by showPlans), route the user to their payment status instead of
+    // doing nothing — this was reported as "the upgrade button doesn't work".
+    if (byId('planBtns').hidden) {
+      const pend = byId('pendArea');
+      if (pend && !pend.hidden) jumpTo('pendArea');
+      else if (byId('payMsg'))
+        showError(byId('payMsg'), new Error('Pembayaran sebelumnya masih diproses. Cek statusnya dulu ya.'));
+    }
     return;
   }
   paymentDraft = {months, tier};
