@@ -67,7 +67,7 @@ function buildMenu() {
   const entries = [
     ['Latihan singkat', 'drillCard'], ['Tryout CAT (1x gratis)', 'tryoutCard'],
     ['Pilih paket', 'LINK:/upgrade'], ['Latihan SKB per bidang', 'LINK:/skb'],
-    ['Bonus harian dan komisi', 'LINK:/bonus'], ['Cek Formasi CPNS', 'LINK:/formasi'],
+    ['Bonus harian dan komisi', 'LINK:/bonus'], ['Cari Formasi', 'LINK:/formasi'],
     ['Analisis Formasi', 'LINK:/formasi-cpns-2026'], ['Jadwal CPNS 2026', 'LINK:/jadwal-cpns-2026'],
     ['Panduan', 'LINK:/panduan-cpns-2026'], ['Rangkuman', 'LINK:/rangkuman-materi-skd'],
     ['Cara Belajar', 'LINK:/cara-belajar-cpns-pemula'], ['Hasil SKD', 'LINK:/cek-hasil-skd'],

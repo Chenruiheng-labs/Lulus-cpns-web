@@ -282,6 +282,7 @@ async function boot(pre) {
         ? homeBootMsg : byId('loginMsg');
       showError(notice, e, () => boot());
     }
+    document.body.classList.add('is-guest');
     if (typeof resumeLocalTryout === 'function') await resumeLocalTryout(null);
     if (byId('guestCard')) {
       let done = false;
@@ -292,6 +293,7 @@ async function boot(pre) {
     followBookmark();
     return;
   }
+  document.body.classList.remove('is-guest');
   byId('login').hidden = true;
   if (byId('guestCard')) byId('guestCard').hidden = true;
   byId('signIn').hidden = true;
