@@ -3,13 +3,13 @@ main.result-screen, main:has(> #analysis-content) { width: var(--page-width); ma
 #tScore:has(.score-hero) { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; text-align: left; transform: none; }
 #tScore .actions { position: static; padding: 0; background: transparent; }
 .result-card, .reco-card, .score-hero, .next-action-bar { margin-bottom: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); box-shadow: none; }
-.score-hero { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px 12px; color: #FFF; background: var(--navy); }
+.score-hero { display: grid; grid-template-columns: 1fr; align-items: center; gap: 8px 12px; color: #FFF; background: var(--navy); }
 .score-hero::before { content: none; }
 .score-hero .score-label { margin: 0; color: #FFF; font: 650 20px/1.25 var(--display); }
 .score-total { grid-column: 1; color: #FFF; font: 650 clamp(64px,14vw,96px)/1 var(--display); letter-spacing: -.035em; }
 .score-total small { font-size: .42em; letter-spacing: 0; }
 .score-status, .score-gap, .milestone-chip { display: inline-flex; align-items: center; justify-content: center; width: fit-content; padding: 9px 16px 11px; border-radius: 999px; color: var(--navy); background: var(--gold); border: 1px solid var(--gold); font: 700 12px/1 var(--body); text-align: center; }
-.score-status { justify-self: end; }
+.score-status { justify-self: start; max-width: 100%; }
 .score-history { grid-column: 1 / -1; color: #FFF; font-size: 12px; font-weight: 600; }
 .score-history strong { color: var(--gold); }
 .accuracy-summary { display: flex; align-items: center; gap: 16px; }
