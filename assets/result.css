@@ -64,9 +64,9 @@ main.result-screen, main:has(> #analysis-content) { width: var(--page-width); ma
 .next-action-bar .primary { flex: none; width: auto; margin: 0; color: #FFF; background: var(--cta); }
 @media (max-height: 440px) { .next-action-bar, #tScore .actions { position: static; } }
 @media (min-width: 768px) {
-  main .score-hero { padding: 28px; margin-bottom: 24px; grid-template-columns: 1fr auto; }
+  main .score-hero { padding: 28px; margin-bottom: 24px; grid-template-columns: minmax(0, 1fr) auto; }
   main .score-total { grid-column: 1; }
-  main .score-status { grid-area: 1 / 2 / 3 / 3; padding: 10px 16px 14px; font-size: 14px; }
+  main .score-status { grid-area: 1 / 2 / 3 / 3; justify-self: end; padding: 10px 16px 14px; font-size: 14px; }
   main .accuracy-card { display: flex; align-items: center; gap: 24px; }
   main .accuracy-summary { flex: 1; }
   main .result-card .stat-trio { flex: 1.5; margin-top: 0; gap: 12px; }

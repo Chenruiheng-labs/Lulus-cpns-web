@@ -241,14 +241,18 @@ function followBookmark() {
 window.addEventListener('hashchange', followBookmark);
 // 12-30: bottom-nav "Akun" links to /#login — a same-hash tap fires no
 // hashchange, so it looked dead (user report). Force the jump instead.
+// (review: modifier-key guard, same-page check, focus for a11y)
 document.addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
   const a = e.target.closest('a[href$="#login"]');
   if (!a || !a.closest('nav')) return;
   const target = byId('login');
-  if (!target) return;
+  if (!target || target.hidden) return;
   e.preventDefault();
-  if (location.hash !== '#login') history.replaceState(history.state, '', '#login');
-  target.scrollIntoView({behavior: 'smooth', block: 'start'});
+  if (a.origin === location.origin && a.pathname === location.pathname) {
+    if (location.hash !== '#login') history.replaceState(history.state, '', '#login');
+    target.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
 });
 
 async function boot(pre) {
@@ -304,34 +308,44 @@ async function boot(pre) {
 
 // 12-30: the mobile home score card used to be static guest HTML — it never
 // showed a logged-in user's latest tryout. Fill it from /api/me/last-tryout.
+// (qwen+helium review: DOM-built nodes, numeric coercion, guard set on success)
 let _homeScoreDone = false;
 async function updateHomeScoreCard(me) {
-  if (_homeScoreDone) return;
+  if (_homeScoreDone || !me || !me.chat_id) return;
   const card = document.querySelector('.mobile-app-score');
-  if (!card || !me || !me.chat_id) return;
-  _homeScoreDone = true;
+  if (!card) return;
   let res = null;
   try { res = await api('/me/last-tryout'); } catch { return; }
-  if (!res || !res.has_result) return;
+  if (!res || !res.has_result) { _homeScoreDone = true; return; }
+  _homeScoreDone = true;
+  const total = Math.max(0, Number(res.total) || 0);
+  const maximum = Math.max(1, Number(res.maximum) || 550);
+  const pgTotal = Math.max(1, Number(res.passing && res.passing.total) || 311);
   const empty = card.querySelector('.mobile-app-score-empty');
   if (empty) {
-    empty.innerHTML = `<strong>${res.total} / ${res.maximum}</strong>` +
-      `<span>Hasil tryout terakhir Anda${res.total >= 311 ? ' — di atas ambang lulus!' : ` — tinggal ${311 - res.total} poin lagi menuju ambang lulus.`}</span>`;
+    empty.textContent = '';
+    const strong = document.createElement('strong');
+    strong.textContent = `${total} / ${maximum}`;
+    const span = document.createElement('span');
+    span.textContent = total >= pgTotal
+      ? 'Hasil tryout terakhir Anda — di atas ambang lulus!'
+      : `Hasil tryout terakhir Anda — tinggal ${pgTotal - total} poin lagi menuju ambang lulus.`;
+    empty.append(strong, span);
   }
   const track = card.querySelector('.mobile-app-score-track');
   if (track) {
     const fill = track.querySelector('.mobile-app-score-track-fill');
-    if (fill) fill.style.width = Math.min(100, Math.round(res.total / res.maximum * 100)) + '%';
-    track.setAttribute('aria-label', `Skor terakhir ${res.total} dari ${res.maximum}, target passing grade kumulatif 311`);
+    if (fill) fill.style.width = Math.min(100, Math.round(total / maximum * 100)) + '%';
+    track.setAttribute('aria-label', `Skor terakhir ${total} dari ${maximum}, target passing grade kumulatif ${pgTotal}`);
   }
-  // Per-subtes: show last score next to the threshold.
-  const th = card.querySelectorAll('.mobile-app-thresholds > div');
-  const keys = ['twk', 'tiu', 'tkp'];
-  th.forEach((el, i) => {
-    const k = keys[i];
-    if (!k || !el || res.scores[k] == null) return;
+  // Per-subtes: match by label text, not DOM position (review: order-drift safe).
+  const passing = res.passing || {};
+  card.querySelectorAll('.mobile-app-thresholds > div').forEach(el => {
+    const label = (el.querySelector('strong')?.textContent || '').trim().toLowerCase();
+    const k = ({twk: 'twk', tiu: 'tiu', tkp: 'tkp'})[label];
     const span = el.querySelector('span');
-    if (span) span.textContent = `${res.scores[k]} / ${res.passing[k]}`;
+    if (!k || !span || res.scores[k] == null) return;
+    span.textContent = `${Number(res.scores[k]) || 0} / ${Number(passing[k]) || ''}`;
   });
   const prog = document.querySelector('.mobile-app-progress');
   if (prog && prog.querySelector('p')) {

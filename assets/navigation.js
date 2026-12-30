@@ -188,26 +188,34 @@ if (siteHeader && !siteHeader.querySelector('#signIn, a[href$="#login"]')) {
   login.href = '/#login';
   login.textContent = 'Masuk';
   (siteHeader.querySelector('nav') || siteHeader).append(login);
-  let sess = '';
-  try { sess = localStorage.getItem('sess') || ''; } catch { sess = ''; }
-  if (sess) {
-    fetch('https://api.luluscpns.biz.id/api/me', {headers: {'X-Session': sess}, credentials: 'include'})
-      .then(r => (r.ok ? r.json() : null))
-      .then(me => {
-        if (!me || !me.chat_id) return;
-        const out = document.createElement('button');
-        out.type = 'button';
-        out.className = 'header-login';
-        out.textContent = 'Keluar';
-        out.onclick = async () => {
-          try { await fetch('https://api.luluscpns.biz.id/api/logout', {method: 'POST', headers: {'X-Session': sess}, credentials: 'include'}); } catch {}
-          try { localStorage.removeItem('sess'); sessionStorage.removeItem('me'); } catch {}
-          location.reload();
-        };
-        login.replaceWith(out);
-      })
-      .catch(() => {});
-  }
+  // (qwen+helium review: cookie-only sessions must also hit /api/me; re-read
+  // the token inside handlers, guard double-taps)
+  const meHeaders = () => {
+    const h = {credentials: 'include'};
+    const s = (localStorage.getItem('sess') || '').trim();
+    if (s) h.headers = {'X-Session': s};
+    return h;
+  };
+  fetch('https://api.luluscpns.biz.id/api/me', meHeaders())
+    .then(r => (r.ok ? r.json() : null))
+    .then(me => {
+      if (!me || !me.chat_id) return;
+      const out = document.createElement('button');
+      out.type = 'button';
+      out.className = 'header-login';
+      out.id = 'logoutBtn';
+      out.textContent = 'Keluar';
+      out.onclick = async () => {
+        if (out.disabled) return;
+        out.disabled = true;
+        const token = (localStorage.getItem('sess') || '').trim();
+        try { await fetch('https://api.luluscpns.biz.id/api/logout', {method: 'POST', credentials: 'include', headers: token ? {'X-Session': token} : {}}); } catch {}
+        try { localStorage.removeItem('sess'); sessionStorage.removeItem('me'); } catch {}
+        location.reload();
+      };
+      login.replaceWith(out);
+    })
+    .catch(() => {});
 }
 
 const stickyNavigation = document.getElementById('appNav');
