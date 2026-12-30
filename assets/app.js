@@ -241,18 +241,34 @@ function followBookmark() {
 window.addEventListener('hashchange', followBookmark);
 // 12-30: bottom-nav "Akun" links to /#login — a same-hash tap fires no
 // hashchange, so it looked dead (user report). Force the jump instead.
+// 12-30b: generalized — Drill/Tryout nav links had the same dead-tap problem,
+// and Drill routed to an SEO article instead of the interactive drill card.
 // (review: modifier-key guard, same-page check, focus for a11y)
 document.addEventListener('click', (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
-  const a = e.target.closest('a[href$="#login"]');
-  if (!a || !a.closest('nav')) return;
-  const target = byId('login');
-  if (!target || target.hidden) return;
-  e.preventDefault();
-  if (a.origin === location.origin && a.pathname === location.pathname) {
+  const a = e.target.closest('a[href$="#login"], a[href$="#drillCard"], a[href$="#tryoutCard"]');
+  if (!a) return;
+  // cross-page links must navigate natively — the target page's
+  // followBookmark() handles the jump on load (helium review, High)
+  if (a.origin !== location.origin || a.pathname !== location.pathname) return;
+  const id = a.hash.slice(1);
+  const target = byId(id);
+  if (!target || target.hidden || !target.getClientRects().length) {
+    // guest on this page: the app cards are hidden — land on the login card
+    const login = byId('login');
+    if (!login || a.hash === '#login') return;
+    e.preventDefault();
     if (location.hash !== '#login') history.replaceState(history.state, '', '#login');
-    target.scrollIntoView({behavior: 'smooth', block: 'start'});
+    login.scrollIntoView({behavior: 'smooth', block: 'start'});
+    login.setAttribute('tabindex', '-1');
+    login.focus({preventScroll: true});
+    return;
   }
+  e.preventDefault();
+  if (location.hash !== a.hash) history.replaceState(history.state, '', a.hash);
+  target.scrollIntoView({behavior: 'smooth', block: 'start'});
+  target.setAttribute('tabindex', '-1');
+  target.focus({preventScroll: true});
 });
 
 async function boot(pre) {
