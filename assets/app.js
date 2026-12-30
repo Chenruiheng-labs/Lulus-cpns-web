@@ -239,6 +239,17 @@ function followBookmark() {
   if (byId(id)) jumpTo(byId(id).getClientRects().length ? id : 'login');
 }
 window.addEventListener('hashchange', followBookmark);
+// 12-30: bottom-nav "Akun" links to /#login — a same-hash tap fires no
+// hashchange, so it looked dead (user report). Force the jump instead.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href$="#login"]');
+  if (!a || !a.closest('nav')) return;
+  const target = byId('login');
+  if (!target) return;
+  e.preventDefault();
+  if (location.hash !== '#login') history.replaceState(history.state, '', '#login');
+  target.scrollIntoView({behavior: 'smooth', block: 'start'});
+});
 
 async function boot(pre) {
   const homeBootMsg = byId('homeBootMsg');
@@ -287,7 +298,45 @@ async function boot(pre) {
     syncUpgradePlanLinks();
   }
   followBookmark();
+  if (typeof updateHomeScoreCard === 'function') updateHomeScoreCard(me);
   if (typeof resumeLocalTryout === 'function') await resumeLocalTryout(me);
+}
+
+// 12-30: the mobile home score card used to be static guest HTML — it never
+// showed a logged-in user's latest tryout. Fill it from /api/me/last-tryout.
+let _homeScoreDone = false;
+async function updateHomeScoreCard(me) {
+  if (_homeScoreDone) return;
+  const card = document.querySelector('.mobile-app-score');
+  if (!card || !me || !me.chat_id) return;
+  _homeScoreDone = true;
+  let res = null;
+  try { res = await api('/me/last-tryout'); } catch { return; }
+  if (!res || !res.has_result) return;
+  const empty = card.querySelector('.mobile-app-score-empty');
+  if (empty) {
+    empty.innerHTML = `<strong>${res.total} / ${res.maximum}</strong>` +
+      `<span>Hasil tryout terakhir Anda${res.total >= 311 ? ' — di atas ambang lulus!' : ` — tinggal ${311 - res.total} poin lagi menuju ambang lulus.`}</span>`;
+  }
+  const track = card.querySelector('.mobile-app-score-track');
+  if (track) {
+    const fill = track.querySelector('.mobile-app-score-track-fill');
+    if (fill) fill.style.width = Math.min(100, Math.round(res.total / res.maximum * 100)) + '%';
+    track.setAttribute('aria-label', `Skor terakhir ${res.total} dari ${res.maximum}, target passing grade kumulatif 311`);
+  }
+  // Per-subtes: show last score next to the threshold.
+  const th = card.querySelectorAll('.mobile-app-thresholds > div');
+  const keys = ['twk', 'tiu', 'tkp'];
+  th.forEach((el, i) => {
+    const k = keys[i];
+    if (!k || !el || res.scores[k] == null) return;
+    const span = el.querySelector('span');
+    if (span) span.textContent = `${res.scores[k]} / ${res.passing[k]}`;
+  });
+  const prog = document.querySelector('.mobile-app-progress');
+  if (prog && prog.querySelector('p')) {
+    prog.querySelector('p').innerHTML = 'Progres dan skor Anda tersimpan di akun. Lihat rinciannya di <a href="/analisis"><strong>Analisis</strong></a>.';
+  }
 }
 
 // The standalone analysis page has no pageboot script. Keep its API state
