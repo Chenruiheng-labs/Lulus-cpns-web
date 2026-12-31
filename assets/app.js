@@ -429,7 +429,7 @@ async function loadAnalysisPage() {
         const bar = percent == null ? '' : `<div class="diag-bar" aria-hidden="true"><span style="width:${percent}%"></span></div>`;
         const count = correct == null ? `${attempts} percobaan` : `${correct}/${attempts} benar`;
         const showBar = attempts >= 2;
-        const status = showBar ? `${percent == null ? 'Belum tersedia' : `${percent}%`} · ${count}` : `Belum cukup data (${attempts} percobaan)`;
+        const status = showBar ? `${percent == null ? '' : `${percent}% · `}${count}` : `Belum cukup data (${attempts} percobaan)`;
         return `<li><strong><span class="cardTag">${section}</span> ${tag}</strong><span>${status}</span>${showBar ? bar : ''}</li>`;
       }).join('');
       render(`<div class="card"><span class="cardTag">ANALISIS</span><h2>Analisis kekuatan SKD</h2><p class="hint">Kemampuan per subtes dalam persentase. Semakin tinggi, semakin dekat ke ambang lulus.</p><ol class="diag-bar-list">${rows}</ol></div>`);
