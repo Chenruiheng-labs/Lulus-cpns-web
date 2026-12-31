@@ -3,6 +3,7 @@
       var statusEl = document.getElementById('lbStatus');
       var wrapEl = document.getElementById('lbWrap');
       var bodyEl = document.getElementById('lbBody');
+      var GUEST_NOTICE = 'Papan skor lengkap terbuka setelah tryout pertama Anda.';
       var EMPTY_HTML = 'Belum ada skor tercatat. Kerjakan tryout di <a href="/#tryoutCard">Beranda</a>.';
 
       function showEmpty() {
@@ -20,7 +21,7 @@
       function showLoginRequired() {
         wrapEl.style.display = 'none';
         statusEl.style.display = 'block';
-        statusEl.textContent = 'Masuk dulu untuk melihat leaderboard. ';
+        statusEl.textContent = GUEST_NOTICE + ' Masuk dulu untuk melihat leaderboard. ';
         var link = document.createElement('a');
         link.href = '/#login';
         link.textContent = 'Masuk / daftar';
@@ -131,9 +132,15 @@
         loadLeaderboardRows();
       } catch (error) {
         guard.hidden = false;
-        guard.textContent = error && (error.status === 401 || error.status === 403)
-          ? 'Masuk dulu untuk melihat leaderboard.'
-          : 'Leaderboard belum bisa dimuat. Coba lagi sebentar.';
+        guard.textContent = '';
+        var guestNotice = document.createElement('p');
+        guestNotice.textContent = GUEST_NOTICE;
+        guard.appendChild(guestNotice);
+        var guardMessage = document.createElement('span');
+        guardMessage.textContent = error && (error.status === 401 || error.status === 403)
+          ? 'Masuk dulu untuk melihat leaderboard. '
+          : 'Leaderboard belum bisa dimuat. Coba lagi sebentar. ';
+        guard.appendChild(guardMessage);
         var link = document.createElement('a');
         link.href = '/#login';
         link.textContent = ' Masuk / daftar';

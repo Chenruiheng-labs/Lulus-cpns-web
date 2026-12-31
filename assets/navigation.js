@@ -15,6 +15,8 @@ function toggleMenu() {
 function jumpTo(id) {
   const target = document.getElementById(id);
   if (!target) return;
+  const dialog = target.closest('dialog:not([open])');
+  if (dialog) return dialog.showModal();
   target.setAttribute('tabindex', '-1');
   target.focus({preventScroll: true});
   target.scrollIntoView({block: 'start'});

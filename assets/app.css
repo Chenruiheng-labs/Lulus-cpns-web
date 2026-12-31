@@ -174,7 +174,7 @@ legend { color: var(--navy); font: 800 18px var(--display); margin-bottom: 6px; 
   .home-page #app:has(#drillCard) > #bankCard { grid-column: 1 / -1; }
   .home-page #bankStats .bankList { columns: 2; column-gap: 36px; }
   .home-page #bankStats .bankList > .row { break-inside: avoid; }
-  .home-page #guestCard { max-width: none; }
+  .home-page #guestCard { grid-column: 1 / -1; width: min(100%, 760px); margin: 0 auto; }
   .home-page .price-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; gap: 0 18px; margin: 0; }
   .home-page .price-summary h2, .home-page .price-summary > a { grid-column: 1 / -1; }
   .home-page .price-summary h2 { margin-bottom: 12px; }
@@ -648,7 +648,7 @@ button, .primary, .secondary { border-radius: 8px; box-shadow: none; }
   .upgrade-page .public-plan-max { grid-column: 1 / -1; }
   .upgrade-page .public-plan > :is(.primary,.secondary) { width: 100%; margin-top: 14px; }
   .upgrade-page #planComparison { grid-column: 1; margin: 0; padding: 24px; }
-  .upgrade-page #login { grid-column: 2; margin: 0; }
+  .upgrade-page > main:has(> #app[hidden]) > #planComparison { grid-column: 1 / -1; }
   .upgrade-page .public-comparison .scroller { overflow: visible; }
   .upgrade-page #upgradeCard, .upgrade-page #upgradeCard > * { grid-column: 1 / -1; min-width: 0; }
   .upgrade-page #planBtns { width: 100%; max-width: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }

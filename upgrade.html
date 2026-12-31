@@ -33,7 +33,7 @@
 <meta name="twitter:image" content="https://luluscpns.biz.id/og-image-v2.png">
 <link rel="alternate" hreflang="id" href="https://luluscpns.biz.id/">
 <link rel="stylesheet" href="/assets/brand.css?v=r20261230-r21">
-<link rel="stylesheet" href="/assets/app.css?v=r20261230-r23">
+<link rel="stylesheet" href="/assets/app.css?v=r20261231a">
 
 <script type="application/ld+json">
 {
@@ -190,17 +190,6 @@
   <details><summary>Paket Lulus untuk 1 tahun</summary><p><del class="price-old">Rp150.000</del> <strong class="price-current">Rp79.000</strong>/1 tahun. Semua fitur Ultra dengan tryout SKD 10×/hari dan SKB 10×/hari.</p></details>
   <a class="primary" id="planComparisonCta" href="#login">Masuk / Daftar untuk memilih paket</a>
 </section>
-<section id="login" class="card">
-  <h2>Masuk &amp; lanjut latihan</h2>
-  <p>Masuk dengan Telegram atau Google sekaligus mendaftarkan akunmu. Progres, streak, dan skor latihan tersimpan di akun setelah diterima server.</p>
-  <div class="tgwrap"><script async src="https://telegram.org/js/telegram-widget.js?22"
-    data-telegram-login="Lulus_cpns_bot" data-size="large" data-radius="12"
-    data-onauth="onTelegramAuth(user)" data-request-access="write"></script></div>
-  <p>— atau —</p>
-  <div id="gbtn"></div>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <div id="loginMsg" role="status" class="notice"></div>
-</section>
 <div id="app" hidden>
   <section id="upgradeCard">
 
@@ -260,7 +249,6 @@
     </div>
   </section>
 </div>
-<nav class="chips" aria-label="Panduan"><a href="/panduan-cpns-2026">Panduan</a><a href="/rangkuman-materi-skd">Rangkuman</a><a href="/cara-belajar-cpns-pemula">Cara Belajar</a><a href="/cek-hasil-skd">Hasil SKD</a></nav>
 </main>
 <div class="mobile-site-nav" aria-label="Navigasi aplikasi" role="navigation">
   <a href="/" data-site-destination="home" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></svg><span>Beranda</span></a>
@@ -282,6 +270,18 @@
   </div>
   <p class="footer-bottom">Lulus CPNS · latihan berbasis soal dan simulasi CAT</p>
 </footer>
+<dialog id="checkoutLogin" class="ui-dialog" aria-labelledby="checkoutLoginTitle">
+  <div class="row"><h2 id="checkoutLoginTitle">Masuk untuk memilih paket</h2><button type="button" onclick="this.closest('dialog').close()">Tutup</button></div>
+  <div id="login">
+    <div class="tgwrap"><script async src="https://telegram.org/js/telegram-widget.js?22"
+      data-telegram-login="Lulus_cpns_bot" data-size="large" data-radius="12"
+      data-onauth="onTelegramAuth(user)" data-request-access="write"></script></div>
+    <p>— atau —</p>
+    <div id="gbtn"></div>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <div id="loginMsg" role="status" class="notice"></div>
+  </div>
+</dialog>
 <dialog id="tryoutOverlay" aria-label="Tryout CAT">
   <div class="mobile-exam-brand">
     <a class="mobile-app-brand" href="/" aria-label="LULUS CPNS, beranda"><img src="/assets/logo-seal.svg" width="32" height="32" alt="Logo Lulus CPNS"><span class="mobile-app-wordmark"><span>LULUS</span><b>CPNS</b></span></a>
@@ -345,8 +345,8 @@
   <button type="button" id="tSubmitConfirm" class="primary gold" onclick="finishTryout()">Kumpulkan Sekarang</button>
 </dialog>
 <script src="/assets/dialogs.js?v=r20261230-r21"></script>
-<script src="/assets/navigation.js?v=nx6"></script>
-<script src="/assets/app.js?v=r20261230e"></script>
+<script src="/assets/navigation.js?v=r20261231a"></script>
+<script src="/assets/app.js?v=r20261231b"></script>
 <script src="/assets/google.js"></script>
 <script src="/assets/guest.js"></script>
 <script src="/assets/practice.js"></script>

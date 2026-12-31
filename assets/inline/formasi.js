@@ -44,7 +44,7 @@ function render(){
     <div class="statRow">
       <div class="stat"><b>${fmt(i.slot)}</b><span>slot</span></div>
       <div class="stat"><b>${fmt(i.pendaftar)}</b><span>pendaftar</span></div>
-      <button class="dl" onclick="downloadCsv(${DATA.instansi.indexOf(i)})">⬇ Download</button>
+      <button class="dl" onclick="downloadCsv(${DATA.instansi.indexOf(i)})">⬇ Detail Formasi (CSV)</button>
     </div>
     ${i.jabatan && i.jabatan.length ? `<div class="jabatan">Jabatan: <b>${i.jabatan.join(', ')}</b></div>` : ''}
   </div>`;

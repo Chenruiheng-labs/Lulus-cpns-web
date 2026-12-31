@@ -33,7 +33,7 @@
 <meta name="twitter:image" content="https://luluscpns.biz.id/og-image-v2.png">
 <link rel="alternate" hreflang="id" href="https://luluscpns.biz.id/">
 <link rel="stylesheet" href="/assets/brand.css?v=r20261230-r21">
-<link rel="stylesheet" href="/assets/app.css?v=r20261230-r23">
+<link rel="stylesheet" href="/assets/app.css?v=r20261231a">
 <link rel="stylesheet" href="/assets/result.css?v=r20261230-r28">
 
 <script type="application/ld+json">
@@ -139,7 +139,7 @@
 }
 </script>
 <script>try{if(!localStorage.getItem("sess")&&!document.cookie.includes("sess"))document.documentElement.classList.add("is-guest")}catch(e){}</script>
-<style>html.is-guest .guest-hide{display:none!important}html.is-guest .guest-only{display:none!important}</style>
+<style>html.is-guest .guest-hide{display:none!important}html:not(.is-guest) .guest-only{display:none!important}.bottomnav a[data-guest-lock] span{white-space:nowrap}</style>
 </head>
 <body class="home-page">
 <a class="skip" href="#main">Langsung ke konten</a>
@@ -178,7 +178,7 @@
     <h2 id="homeHeroTitle">Latihan terarah untuk menaklukkan SKD CPNS.</h2>
     <p>Kerjakan drill TWK, TIU, dan TKP, lalu ukur kesiapanmu lewat simulasi CAT. Progres latihan tetap tersambung saat kamu masuk dengan Telegram atau Google.</p>
     <div class="home-hero-actions">
-      <a class="primary gold" href="#guestCard">Coba 3 soal gratis</a>
+      <a class="primary gold guest-only" href="#guestCard">Coba 3 soal gratis</a>
       <a class="secondary" href="#tryoutCard">Lihat tryout CAT</a>
     </div>
     <ul class="home-facts" aria-label="Ringkasan tryout SKD">
@@ -202,6 +202,16 @@
       <div class="preview-mini"><span class="cardTag">PROGRES</span><b>Streak tersimpan</b><small>Setelah masuk akun</small></div>
     </div>
   </div>
+</section>
+<section class="card" id="guestCard" hidden>
+  <div class="row"><span class="cardTag">COBA DULU</span><span class="hint" id="guestProgress"></span></div>
+  <h2>3 soal gratis — tanpa login</h2>
+  <p>Coba soal dari bank soal kami: 1 TWK, 1 TIU, dan 1 TKP.</p>
+  <div id="gq" class="stem" tabindex="-1"></div>
+  <div id="gopts" class="options"></div>
+  <div id="gw" class="rationale" role="status"></div>
+  <button class="primary" id="gnext" hidden onclick="gLoad()">Lanjut →</button>
+  <a class="quiet" href="/bonus.html#trialCard">Klaim Trial Pro 3 hari →</a>
 </section>
 <div class="note"> <b>Update resmi (21 Des 2026):</b> BKN bersama Panselnas <b>memperpanjang pendaftaran CPNS 2026 hingga 27 Desember 2026</b> (Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026). Sumber: <a href="https://www.bkn.go.id/prof-zudan-bkn-bersama-panselnas-perpanjang-pendaftaran-seleksi-cpns-hingga-27-desember-2026-tampung-animo-pelamar-dan-kebutuhan-instansi/" rel="nofollow noopener">bkn.go.id</a> · <a href="https://www.setneg.go.id/baca/index/pemerintah_perpanjang_pendaftaran_cpns_2026_hingga_27_desember_simak_lini_masanya" rel="nofollow noopener">setneg.go.id</a></div>
 
@@ -242,7 +252,7 @@
   <div id="homeBootMsg" class="notice" role="status" aria-atomic="true"></div>
 
   <a class="mobile-app-continue" href="#tryoutCard">
-    <span><strong>Lanjut tryout</strong><small>110 soal · 100 menit</small></span>
+    <span><strong id="mobileContinueLabel">Lanjut tryout</strong><small id="mobileContinueSub">110 soal · 100 menit</small></span>
     <span aria-hidden="true">→</span>
   </a>
 
@@ -255,6 +265,7 @@
       <a href="/analisis"><span class="mobile-app-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v17h17M8 16v-5M13 16V6M18 16V9"/></svg></span><b>Analisis</b></a>
       <a href="/leaderboard"><span class="mobile-app-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-7-3h6v3"/></svg></span><b>Leaderboard</b></a>
       <a href="/upgrade"><span class="mobile-app-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></span><b>Paket</b></a>
+      <a href="/formasi"><span class="mobile-app-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M10 21v-6h4v6"/></svg></span><b>Cari Formasi</b></a>
     </div>
   </section>
 
@@ -271,18 +282,11 @@
 </section>
 
 <section class="card" id="freebiesSection" aria-labelledby="freebiesTitle">
-  <div class="row"><h2 id="freebiesTitle">Gratis di LulusCPNS</h2><span class="badge">GRATIS</span></div>
-  <nav class="chips" aria-label="Fitur gratis">
-    <a href="/latihan-soal-skd.html">Coba 10 soal SKD/hari</a>
-    <a href="/#tryoutCard">Mulai 1× tryout CAT gratis</a>
-    <a href="/bonus.html#trialCard">Klaim Trial Pro 3 hari</a>
-    <a href="/bonus.html#ultraCard">Klaim Ultra 1 hari tiap bulan</a>
-  <a href="/analisis"> Analisis</a>
-  <a href="/cek-pendaftar">Cek Pendaftar</a>
-  <a href="/latihan-tiu">Latihan TIU</a>
-  <a href="/kalkulator-nilai">Kalkulator Nilai</a>
-  <a href="/leaderboard">Leaderboard</a>
-  <a href="/gratis">Gratis</a></nav>
+  <h2 id="freebiesTitle">Semua gratis untuk mulai</h2>
+  <a class="primary gold guest-only" href="#guestCard">Mulai Gratis — 3 Soal</a>
+  <p class="hint">Termasuk: 10 soal drill/hari · 1× tryout CAT · Trial Pro 3 hari · Ultra 1 hari/bulan</p>
+  <a class="quiet" href="/bonus.html#trialCard">Klaim Trial Pro</a>
+  <a class="quiet" href="/bonus.html#ultraCard">Klaim Ultra</a>
 </section>
 <section class="card" id="skbSection" aria-labelledby="skbTitle">
   <div class="row"><h2 id="skbTitle">Latihan SKB per bidang</h2><a class="quiet" href="/skb">semua bidang →</a></div>
@@ -304,16 +308,6 @@
     <article class="feature-panel"><span class="feature-index">02</span><h3>Tryout dengan format CAT</h3><p>Kerjakan 110 soal dalam 100 menit dengan skor maksimum 550.</p><a href="#tryoutCard">Lihat tryout CAT <span aria-hidden="true">→</span></a></article>
     <article class="feature-panel"><span class="feature-index">03</span><h3>Pembahasan dan progres</h3><p>Pelajari pembahasan setelah menjawab dan simpan progres serta skor setelah masuk.</p><a href="#login">Masuk ke ruang latihan <span aria-hidden="true">→</span></a></article>
   </div>
-</section>
-<section class="card" id="guestCard" hidden>
-  <div class="row"><span class="cardTag">COBA DULU</span><span class="hint" id="guestProgress"></span></div>
-  <h2>3 soal gratis — tanpa login</h2>
-  <p>Rasain soal asli dari bank kami: 1 TWK, 1 TIU, 1 TKP.</p>
-  <div id="gq" class="stem" tabindex="-1"></div>
-  <div id="gopts" class="options"></div>
-  <div id="gw" class="rationale" role="status"></div>
-  <button class="primary" id="gnext" hidden onclick="gLoad()">Lanjut →</button>
-  <a class="quiet" href="/bonus.html#trialCard">Mau lebih banyak? Klaim trial Pro 3 hari →</a>
 </section>
 <section id="login" class="card">
   <div class="login-overview"><span class="cardTag">AKUN LATIHAN</span><h2>Masuk &amp; lanjut latihan</h2>
@@ -397,13 +391,21 @@
   <div><span class="cardTag">SIAP LATIHAN?</span><h2 id="homeCtaTitle">Mulai dari sesi yang paling dekat dengan targetmu.</h2><p>Gunakan latihan gratis hari ini, lalu pilih paket saat butuh drill tanpa batas dan sesi tryout lebih banyak.</p></div>
   <a class="primary gold" href="/upgrade.html">Bandingkan paket</a>
 </section>
-<nav class="chips" aria-label="Panduan"><a href="/panduan-cpns-2026">Panduan</a><a href="/rangkuman-materi-skd">Rangkuman</a><a href="/cara-lulus-skd">Cara Lulus SKD</a><a href="/cara-belajar-cpns-pemula">Cara Belajar</a><a href="/cek-hasil-skd">Hasil SKD</a></nav>
+<nav class="chips" aria-label="Panduan">
+  <a href="/panduan-cpns-2026">Panduan</a><a href="/rangkuman-materi-skd">Rangkuman</a><a href="/cara-lulus-skd">Cara Lulus SKD</a><a href="/cara-belajar-cpns-pemula">Cara Belajar</a><a href="/cek-hasil-skd">Hasil SKD</a>
+  <a href="/analisis">Analisis</a>
+  <a href="/cek-pendaftar">Cek Pendaftar</a>
+  <a href="/latihan-tiu">Latihan TIU</a>
+  <a href="/kalkulator-nilai">Kalkulator Nilai</a>
+  <a href="/leaderboard">Leaderboard</a>
+  <a href="/bonus">Bonus &amp; Trial</a>
+</nav>
 </main>
-<div class="mobile-site-nav" aria-label="Navigasi aplikasi" role="navigation">
+<div class="mobile-site-nav bottomnav" aria-label="Navigasi aplikasi" role="navigation">
   <a href="/" data-site-destination="home" aria-label="Beranda" aria-current="page" data-page-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></svg><span>Beranda</span></a>
-  <a href="/#tryoutCard" data-site-destination="tryout" aria-label="Tryout"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Tryout</span></a>
-  <a href="/#drillCard" data-site-destination="practice" aria-label="Drill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3-9 11h6l-1 7 9-11h-6z"/></svg><span>Drill</span></a>
-  <a href="/analisis" data-site-destination="analysis" aria-label="Analisis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M8 16v-5M13 16V9M18 16V6"/></svg><span>Analisis</span></a>
+  <a href="/#tryoutCard" data-site-destination="tryout" data-guest-lock aria-label="Tryout"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Tryout</span></a>
+  <a href="/#drillCard" data-site-destination="practice" data-guest-lock aria-label="Drill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3-9 11h6l-1 7 9-11h-6z"/></svg><span>Drill</span></a>
+  <a href="/analisis" data-site-destination="analysis" data-guest-lock aria-label="Analisis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M8 16v-5M13 16V9M18 16V6"/></svg><span>Analisis</span></a>
   <a href="/#login" data-site-destination="account" aria-label="Akun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Akun</span></a>
 </div>
 <footer class="site-footer">
@@ -483,7 +485,7 @@
 </dialog>
 <script src="/assets/dialogs.js?v=r20261230-r21"></script>
 <script src="/assets/navigation.js?v=nx6"></script>
-<script src="/assets/app.js?v=r20261230ee"></script>
+<script src="/assets/app.js?v=r20261231b"></script>
 <script src="/assets/google.js"></script>
 <script src="/assets/guest.js"></script>
 <script src="/assets/practice.js?v=r20261227"></script>

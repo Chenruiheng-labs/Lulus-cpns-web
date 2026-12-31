@@ -2,6 +2,20 @@ const API = 'https://api.luluscpns.biz.id/api';
 const byId = id => document.getElementById(id);
 const escT = s => String(s ?? '').replace(/[<>&"]/g, c => ({'<':'&lt;', '>':'&gt;', '&':'&amp;', '"':'&quot;'}[c]));
 const VALID_PLANS = new Set(['free', 'pro', 'ultra', 'max']);
+const GUEST_LOCKED_NAV = new Set(['tryout', 'practice', 'analysis']);
+
+function syncGuestBottomNav(isGuest) {
+  const nav = document.querySelector('.bottomnav, .mobile-site-nav');
+  if (!nav) return;
+  nav.querySelectorAll('a[data-site-destination] span').forEach(span => {
+    const link = span.closest('a');
+    if (!link || !GUEST_LOCKED_NAV.has(link.dataset.siteDestination)) return;
+    const baseLabel = span.dataset.baseLabel || span.textContent.replace(/\s+🔒$/, '');
+    span.dataset.baseLabel = baseLabel;
+    span.textContent = isGuest ? `${baseLabel} 🔒` : baseLabel;
+    link.classList.toggle('guest-locked', isGuest);
+  });
+}
 
 function normalizePlan(value) {
   const plan = typeof value === 'string' ? value.trim().toLowerCase() : '';
@@ -274,6 +288,7 @@ document.addEventListener('click', (e) => {
 async function boot(pre) {
   const homeBootMsg = byId('homeBootMsg');
   if (homeBootMsg) clearNotice(homeBootMsg);
+  syncGuestBottomNav(document.documentElement.classList.contains('is-guest'));
   let me;
   try { me = pre || await api('/me'); }
   catch (e) {
@@ -283,6 +298,11 @@ async function boot(pre) {
       showError(notice, e, () => boot());
     }
     document.documentElement.classList.add('is-guest');
+    // guest copy (verify round 1: helium Medium #1)
+    const hc = byId('mobileHomeTitle'); if (hc) hc.textContent = 'Mulai latihanmu';
+    const cl = byId('mobileContinueLabel'); if (cl) cl.textContent = 'Coba tryout pertama';
+    const cs = byId('mobileContinueSub'); if (cs) cs.textContent = 'Gratis 1× per akun';
+    syncGuestBottomNav(true);
     if (typeof resumeLocalTryout === 'function') await resumeLocalTryout(null);
     if (byId('guestCard')) {
       let done = false;
@@ -294,6 +314,12 @@ async function boot(pre) {
     return;
   }
   document.documentElement.classList.remove('is-guest');
+    // restore logged-in copy (verify round 1)
+    const hc2 = byId('mobileHomeTitle'); if (hc2) hc2.textContent = 'Ruang latihan Anda';
+    const cl2 = byId('mobileContinueLabel'); if (cl2) cl2.textContent = 'Lanjut tryout';
+    const cs2 = byId('mobileContinueSub'); if (cs2) cs2.textContent = '110 soal · 100 menit';
+    if (byId('analysisGuest')) byId('analysisGuest').hidden = true;
+    syncGuestBottomNav(false);
   byId('login').hidden = true;
   if (byId('guestCard')) byId('guestCard').hidden = true;
   byId('signIn').hidden = true;
