@@ -153,8 +153,16 @@ async function resumeLocalTryout(me) {
   // cannot be asked (offline / older backend 404-405); a 409 BANK_CHANGED
   // or 401/500 must surface, never silently split into a fresh session.
   let a = null, serverError = null;
+  const startBtn0 = byId('tStartBtn'), pendingMsg = byId('startMsg');
+  const setPending = on => {
+    if (startBtn0 && !T) startBtn0.disabled = on;
+    if (pendingMsg && on && !pendingMsg.textContent) pendingMsg.textContent = 'Memeriksa sesi Anda…';
+    if (pendingMsg && !on && pendingMsg.textContent === 'Memeriksa sesi Anda…') pendingMsg.textContent = '';
+  };
+  setPending(true);
   try { a = await fetchServerResume(); }
   catch (error) { serverError = error; }
+  finally { setPending(false); }
   const olderBackend = serverError && (serverError.status === 404 || serverError.status === 405);
   if (saved && (olderBackend || serverError?.status === undefined
       || (a && !a.active))) {
@@ -182,11 +190,6 @@ async function resumeLocalTryout(me) {
   }
   const resumeBox = byId('tResumeBox');
   const startBtn = byId('tStartBtn');
-  if (startBtn && !T) {
-    startBtn.disabled = true;
-    const pending = byId('startMsg');
-    if (pending && !pending.textContent) pending.textContent = 'Memeriksa sesi Anda…';
-  }
   if (resumeBox) resumeBox.hidden = !a?.active;
   if (startBtn) startBtn.hidden = !!a?.active;
   if (a?.active) {

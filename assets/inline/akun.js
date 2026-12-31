@@ -67,7 +67,7 @@
       const sameDay = rows.filter(x => fmtDate(x.started) === fmtDate(h.started)).length > 1;
       if (sameDay) when = esc(fmtDate(h.started)) + ', ' + esc(fmtTime(h.started));
       let score;
-      if (h.kind !== 'SKB' && h.status === 'done' && Number.isFinite(h.score)) {
+      if (h.kind === 'SKD' && h.status === 'done' && Number.isFinite(h.score)) {
         score = '<span class="tl-score">' + esc(h.score) + ' / 550</span>';
       } else {
         score = '<span class="tl-score">Selesai</span>';
@@ -133,15 +133,12 @@
       }
       setStatus(null);
     } catch (e) {
-      if (e.status === 401 || e.status === 403) throw e;
-      if (byId('akunTryouts') && !byId('akunTryouts').querySelector('li')) {
-        sectionError('akunTryoutsWrap') || (byId('akunTryouts').innerHTML =
-          '<li>Riwayat tryout belum dapat dimuat. <button type="button" class="quiet" data-retry="history">Coba lagi</button></li>');
-      }
-      if (byId('tHistory') && !byId('tHistory').querySelector('li')) {
-        byId('tHistory').innerHTML =
-          '<li>Riwayat tryout belum dapat dimuat. <button type="button" class="quiet" data-retry="history">Coba lagi</button></li>';
-      }
+      const loggedOut = e.status === 401 || e.status === 403;
+      if (loggedOut) throw e;
+      const retryBtn = '<button type="button" class="quiet" data-retry="history">Coba lagi</button>';
+      const msg = 'Riwayat tryout belum dapat dimuat. ' + retryBtn;
+      if (byId('akunTryouts')) byId('akunTryouts').innerHTML = '<li>' + msg + '</li>';
+      if (byId('tHistory')) byId('tHistory').innerHTML = '<li>' + msg + '</li>';
     }
   }
 
@@ -171,9 +168,12 @@
     if (byId('login')) byId('login').hidden = true;
     setStatus(null);
     renderTier(me);
-    loadHistory();
+    loadHistory().catch(() => {});
     loadDrill();
   }
+
+  // app.js boot() calls this after its own /api/me (sign-in, Telegram/Google).
+  window.loadAccountHub = function (me) { renderAuth(me); };
 
   function renderGuest() {
     document.documentElement.classList.add('is-guest');
@@ -204,7 +204,7 @@
   if (logout) logout.addEventListener('click', async () => {
     logout.disabled = true;
     try { await api('/api/logout', {method: 'POST'}); } catch (e) { /* fail-open: local cleanup still runs */ }
-    try { localStorage.clear(); } catch (e) {}
+    try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
     document.cookie = 'cpns_session=; path=/; max-age=0';
     location.href = '/';
   });
