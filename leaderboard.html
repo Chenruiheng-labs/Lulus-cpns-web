@@ -74,7 +74,16 @@
     </section>
 
     <section id="leaderboardBoard" class="card" style="margin-bottom:16px" hidden>
-      <h2 id="leaderboardTitle" style="margin:0 0 12px">Papan Skor Nasional</h2>
+      <h2 id="leaderboardTitle" style="margin:0 0 12px">Papan Skor</h2>
+      <div class="filters" role="tablist" aria-label="Jenis papan peringkat">
+        <button id="lbTabSkor" type="button" role="tab" aria-selected="true" class="on">Papan Skor</button>
+        <button id="lbTabTryout" type="button" role="tab" aria-selected="false">Papan Try-out</button>
+      </div>
+      <div id="lbPeriodControl" class="filters" role="group" aria-label="Periode papan skor">
+        <button id="lbPeriodDaily" type="button" data-period="daily" aria-label="Harian" aria-pressed="false">Harian</button>
+        <button id="lbPeriodWeekly" type="button" data-period="weekly" aria-label="Mingguan" aria-pressed="true" class="on">Mingguan</button>
+        <button id="lbPeriodMonthly" type="button" data-period="monthly" aria-label="Bulanan" aria-pressed="false">Bulanan</button>
+      </div>
       <div id="lbStatus" class="hint" role="status" aria-live="polite">Memuat…</div>
       <div id="lbWrap" class="scroller" tabindex="0" role="region" aria-labelledby="leaderboardTitle" style="overflow-x:auto;display:none">
         <table style="width:100%;border-collapse:collapse;min-width:420px">
@@ -82,13 +91,14 @@
             <tr>
               <th style="text-align:left;padding:10px 8px;border-bottom:2px solid #d5dbe7">Peringkat</th>
               <th style="text-align:left;padding:10px 8px;border-bottom:2px solid #d5dbe7">Pengguna (alias)</th>
-              <th style="text-align:right;padding:10px 8px;border-bottom:2px solid #d5dbe7">Skor /550</th>
-              <th style="text-align:right;padding:10px 8px;border-bottom:2px solid #d5dbe7">Tryout selesai</th>
+              <th id="lbScoreHeader" style="text-align:right;padding:10px 8px;border-bottom:2px solid #d5dbe7">Skor</th>
+              <th id="lbCountHeader" style="text-align:right;padding:10px 8px;border-bottom:2px solid #d5dbe7">Soal dijawab</th>
             </tr>
           </thead>
           <tbody id="lbBody"></tbody>
         </table>
       </div>
+      <p id="lbMyRank" class="hint" style="margin-top:12px" hidden></p>
     </section>
 
     <section class="card" style="margin-bottom:16px">
@@ -127,7 +137,7 @@
 </footer>
 
   <script src="/assets/app.js?v=r20261231b"></script>
-  <script src="/assets/inline/leaderboard.js?v=r20261231a"></script>
+  <script src="/assets/inline/leaderboard.js?v=r20261231b"></script>
   <script src="/assets/navigation.js?v=nx6"></script>
 </body>
 </html>
