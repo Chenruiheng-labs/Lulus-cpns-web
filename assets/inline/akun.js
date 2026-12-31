@@ -70,24 +70,34 @@
   }
 
   async function load() {
+    if (!byId('akunTier') && !byId('tHistory')) return; // page without hub DOM
     try {
       const me = await api('/api/me');
       document.documentElement.classList.remove('is-guest');
       byId('app').hidden = false;
       byId('login').hidden = true;
-      renderTier(me);
+      if (byId('akunTier')) renderTier(me);
       const t = await api('/api/me/tryouts');
-      renderTryouts(t);
+      if (byId('akunTryouts')) renderTryouts(t);
+      if (byId('tHistory')) {
+        const ul = byId('tHistory');
+        ul.innerHTML = t.has_active_session
+          ? '<li>Sesi tryout aktif — buka di atas untuk melanjutkan.</li>'
+          : (t.history.length
+             ? t.history.map(h => '<li><span>' + esc(h.kind === 'SKB' ? 'Tryout SKB · ' + esc(h.branch) : 'Tryout SKD') + ' · ' + esc(fmtDate(h.started)) + '</span>' + (h.score == null ? '<span class="tl-score">Belum dinilai</span>' : '<span class="tl-score">' + esc(h.score) + ' / 550</span>') + '</li>').join('')
+             : '<li>Belum ada sesi tryout selesai.</li>');
+      }
       const d = await api('/api/me/drill-stats');
-      renderDrill(d);
+      if (byId('akunDrill')) renderDrill(d);
     } catch (e) {
       if (e.status === 401 || e.status === 403) {
-        byId('app').hidden = true;
-        byId('login').hidden = false;
+        if (byId('app')) byId('app').hidden = true;
+        if (byId('login')) byId('login').hidden = false;
         document.documentElement.classList.add('is-guest');
         return;
       }
-      byId('akunTryouts').innerHTML = '<li>Data akun belum bisa dimuat. Coba lagi sebentar.</li>';
+      if (byId('akunTryouts')) byId('akunTryouts').innerHTML = '<li>Data akun belum bisa dimuat. Coba lagi sebentar.</li>';
+      if (byId('tHistory')) byId('tHistory').innerHTML = '<li>Riwayat belum bisa dimuat. Coba lagi sebentar.</li>';
     }
   }
 
