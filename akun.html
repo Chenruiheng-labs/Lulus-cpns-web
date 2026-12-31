@@ -27,29 +27,31 @@
 </header>
 <main>
 <div id="app" hidden>
-  <section class="card" id="akunTier"></section>
+  <h1>Akun Anda</h1>
+  <div id="hubStatus" role="status" hidden></div>
   <section class="card" id="akunResume" hidden>
     <span class="cardTag">SESI AKTIF</span>
     <h2>Lanjutkan tryout</h2>
     <p id="akunResumeMeta"></p>
     <a class="primary gold" href="/tryout.html">Buka sesi</a>
   </section>
+  <section class="card" id="akunTier"></section>
+  <section class="card">
+    <span class="cardTag">DRILL &amp; ANALISIS</span>
+    <h2>Ringkasan latihan 30 hari terakhir</h2>
+    <div id="akunDrill"><p>Memuat…</p></div>
+  </section>
   <section class="card">
     <span class="cardTag">RIWAYAT TRYOUT</span>
     <h2>Sesi tryout Anda</h2>
     <ul class="tl-list" id="akunTryouts"><li>Memuat…</li></ul>
-    <p class="hint">Laporan lengkap per sesi: <a href="/tryout.html">Tryout</a> · Hasil: <a href="/result.html">Halaman hasil</a></p>
-  </section>
-  <section class="card">
-    <span class="cardTag">DRILL &amp; ANALISIS</span>
-    <h2>Ringkasan latihan</h2>
-    <div id="akunDrill"><p>Memuat…</p></div>
+    <p class="hint">Semua riwayat di atas adalah sesi yang sudah selesai. <a href="/tryout.html">Buka halaman tryout</a></p>
   </section>
   <section class="card">
     <span class="cardTag">PENGATURAN</span>
     <h2>Sesi &amp; akun</h2>
-    <p>Progress, skor, dan preferensi tersimpan di akun Anda.</p>
-    <button class="primary" id="akunLogout">Keluar</button>
+    <p>Progres dan skor Anda tersimpan di akun ini.</p>
+    <button class="secondary" id="akunLogout">Keluar dari akun</button>
   </section>
 </div>
 <section class="card" id="login" hidden>
@@ -77,7 +79,7 @@
 <script src="/assets/app.js?v=r20261231f"></script>
 <script src="/assets/guest.js"></script>
 <script src="/assets/google.js"></script>
-<script src="/assets/inline/akun.js?v=3"></script>
-<script src="/assets/bottomnav.js?v=bn2"></script>
+<script src="/assets/inline/akun.js?v=4"></script>
+<script src="/assets/bottomnav.js?v=bn3"></script>
 </body>
 </html>

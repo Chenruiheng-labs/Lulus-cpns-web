@@ -182,18 +182,36 @@ async function resumeLocalTryout(me) {
   }
   const resumeBox = byId('tResumeBox');
   const startBtn = byId('tStartBtn');
+  if (startBtn && !T) {
+    startBtn.disabled = true;
+    const pending = byId('startMsg');
+    if (pending && !pending.textContent) pending.textContent = 'Memeriksa sesi Anda…';
+  }
   if (resumeBox) resumeBox.hidden = !a?.active;
   if (startBtn) startBtn.hidden = !!a?.active;
-  if (a?.active && !T) {
-    // Do not force the exam overlay open at boot. Offer it; the explicit
-    // Mulai click resumes instead of burning fresh quota.
+  if (a?.active) {
     serverResume = a;
+    const meta = byId('tResumeMeta');
+    if (meta) {
+      const d = new Date(a.started);
+      const when = isNaN(d) ? '' : ' · Dimulai pukul ' +
+        d.toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'}).replace(':', '.');
+      meta.textContent = (a.branch ? 'Tryout SKB · ' + a.branch : 'Tryout SKD') + when;
+    }
+    if (startBtn) startBtn.disabled = false;
+    const pending = byId('startMsg');
+    if (pending && pending.textContent === 'Memeriksa sesi Anda…') pending.textContent = '';
     if (resumeBox) return;
     const msg = byId('startMsg');
     if (msg) msg.textContent = 'Ada tryout yang masih berjalan. Klik Mulai Tryout untuk melanjutkan sesi yang sama.';
   } else if (a?.expired) {
+    if (startBtn) startBtn.disabled = false;
     const msg = byId('startMsg');
     if (msg) msg.textContent = 'Sesi tryout sebelumnya sudah lewat deadline dan akan ditutup otomatis saat Anda mulai sesi baru.';
+  } else {
+    if (startBtn) startBtn.disabled = false;
+    const pending = byId('startMsg');
+    if (pending && pending.textContent === 'Memeriksa sesi Anda…') pending.textContent = '';
   }
 }
 
