@@ -556,13 +556,7 @@ async function finishTryout() {
     catch (error) { if (Date.now() < session.deadline) throw error; }
     finishingOnServer = true;
     session.finishedAt = Math.min(Date.now(), session.deadline);
-    let res;
-    try {
-      res = await api('/tryout/finish/' + session.session, {}, 'POST');
-    } catch (error) {
-      if (error.status !== 404 && error.status !== 405) throw error;
-      res = await api('/tryout/finish/' + session.session);  // older backend
-    }
+    const res = await api('/tryout/finish/' + session.session, {}, 'POST');
     stopTryoutTimer(session);
     session.complete = true;
     forgetLocalTryout(session);
