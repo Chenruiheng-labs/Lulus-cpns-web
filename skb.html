@@ -149,25 +149,14 @@
   <a href="/#drillCard">Drill</a><a href="/#tryoutCard">Tryout</a><a href="/skb">SKB</a><a href="/bonus">Bonus</a><a href="/upgrade">Upgrade</a>
 </nav>
 <main id="main">
-<p>Hub SKB ini menautkan halaman latihan untuk berbagai bidang SKB, termasuk Akuntansi, Hukum, Kehutanan, Kesehatan, Manajemen, Statistik, Teknik Informatika, Pemasyarakatan, Imigrasi, dan Kementerian Agama. Pilih bidang dari daftar bank soal, lalu masuk dengan Telegram atau Google untuk melanjutkan latihan; progres, streak, dan skor tersambung otomatis antara situs ini dan bot. Halaman baru terus kami tambahkan secara berkala.</p>
-<p class="hint">Diperbarui: 23 Desember 2026</p>
-<section id="login" class="card">
-  <h2>Masuk &amp; lanjut latihan</h2>
-  <p>Masuk dengan Telegram atau Google sekaligus mendaftarkan akunmu. Progres, streak, dan skor latihan tersimpan di akun setelah diterima server.</p>
-  <div class="tgwrap"><script async src="https://telegram.org/js/telegram-widget.js?22"
-    data-telegram-login="Lulus_cpns_bot" data-size="large" data-radius="12"
-    data-onauth="onTelegramAuth(user)" data-request-access="write"></script></div>
-  <p>— atau —</p>
-  <div id="gbtn"></div>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <div id="loginMsg" role="status" class="notice"></div>
-</section>
-<div id="app" hidden>
+<p>Pilih bidang SKB untuk mulai latihan atau try-out sesuai formasi Anda.</p>
+<div id="app">
   <section class="card" id="skbCard">
     <span class="cardTag">SKB SPESIALISASI</span>
     <h2>Latihan &amp; Try-out SKB</h2>
     <p>Try-out SKB: 100 soal · 90 menit (format asli SKB CAT BKN)</p>
     <p><strong>Gratis 1× tryout SKB per akun.</strong> Ultra Rp70.000/bln mencakup latihan SKB dan tryout SKB 6×/hari.</p>
+    <p class="hint">Gratis masuk · Latihan penuh SKB untuk paket Ultra/Paket Lulus.</p>
     <fieldset><legend>Pilih formasi</legend>
       <div id="skbBranch" class="branches" aria-busy="true"></div>
     </fieldset>
@@ -185,6 +174,19 @@
     <button class="primary" id="skbNext" onclick="skbDrill()">Soal berikutnya →</button>
   </section>
 </div>
+<p>Hub SKB ini menautkan halaman latihan untuk berbagai bidang SKB, termasuk Akuntansi, Hukum, Kehutanan, Kesehatan, Manajemen, Statistik, Teknik Informatika, Pemasyarakatan, Imigrasi, dan Kementerian Agama. Pilih bidang dari daftar bank soal, lalu masuk dengan Telegram atau Google untuk melanjutkan latihan; progres, streak, dan skor tersambung otomatis antara situs ini dan bot. Halaman baru terus kami tambahkan secara berkala.</p>
+<p class="hint">Diperbarui: 23 Desember 2026</p>
+<section id="login" class="card">
+  <h2>Masuk &amp; lanjut latihan</h2>
+  <p>Masuk dengan Telegram atau Google sekaligus mendaftarkan akunmu. Progres, streak, dan skor latihan tersimpan di akun setelah diterima server.</p>
+  <div class="tgwrap"><script async src="https://telegram.org/js/telegram-widget.js?22"
+    data-telegram-login="Lulus_cpns_bot" data-size="large" data-radius="12"
+    data-onauth="onTelegramAuth(user)" data-request-access="write"></script></div>
+  <p>— atau —</p>
+  <div id="gbtn"></div>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <div id="loginMsg" role="status" class="notice"></div>
+</section>
 <nav class="chips" aria-label="Panduan"><a href="/panduan-cpns-2026">Panduan</a><a href="/rangkuman-materi-skd">Rangkuman</a><a href="/cara-belajar-cpns-pemula">Cara Belajar</a><a href="/cek-hasil-skd">Hasil SKD</a></nav>
 <section class="card" id="skbHub">
   <h2>Bank soal per bidang SKB</h2>
@@ -295,7 +297,7 @@
 <script src="/assets/app.js?v=r20261231e"></script>
 <script src="/assets/google.js"></script>
 <script src="/assets/guest.js"></script>
-<script src="/assets/practice.js"></script>
+<script src="/assets/practice.js?v=r20261231f"></script>
 <script src="/assets/rewards.js"></script>
 <script src="/assets/payments.js?v=r20261227"></script>
 <script src="/assets/tryout.js?v=r20261227"></script>

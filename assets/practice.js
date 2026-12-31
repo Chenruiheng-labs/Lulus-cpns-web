@@ -164,8 +164,10 @@ async function answer(id, chosen, btn) {
   }
 }
 
-let skbBranchSel = '', SD = null, drillRequest = 0;
+let skbBranchSel = '', SD = null, drillRequest = 0, skbBranchesLoading = false, skbBranchesLoaded = false;
 async function loadSkbBranches() {
+  if (skbBranchesLoading || skbBranchesLoaded) return;
+  skbBranchesLoading = true;
   const picker = byId('skbBranch');
   const buttons = document.querySelectorAll('#skbCard .actions button');
   buttons.forEach(b => b.disabled = true);
@@ -190,9 +192,13 @@ async function loadSkbBranches() {
       label.append(input, branch);
       picker.append(label);
     }
+    skbBranchesLoaded = true;
     buttons.forEach(b => b.disabled = false);
   } catch (e) { showError(picker, e, loadSkbBranches); }
-  finally { picker.removeAttribute('aria-busy'); }
+  finally {
+    picker.removeAttribute('aria-busy');
+    skbBranchesLoading = false;
+  }
 }
 function saveBranch() {
   skbBranchSel = byId('skbBranch').querySelector(':checked')?.value || '';
@@ -237,3 +243,5 @@ function startSkbTryout() {
   if (!skbBranchSel) return;
   return startTryout(skbBranchSel);
 }
+
+if (byId('skbCard')) loadSkbBranches();
