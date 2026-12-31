@@ -52,7 +52,7 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="/" aria-label="LULUS CPNS, beranda"><img src="/assets/logo-seal.svg" width="40" height="40" alt="Logo Lulus CPNS"><h1><span class="lulus">LULUS</span> <span class="cpns">CPNS</span></h1></a>
+    <a class="brand" href="/" aria-label="LULUS CPNS, beranda"><img src="/assets/logo-seal.svg" width="40" height="40" alt="Logo Lulus CPNS"><span class="wordmark"><span class="lulus">LULUS</span> <span class="cpns">CPNS</span></span></a>
     <nav class="chips" aria-label="Navigasi utama" style="flex-wrap:wrap">
       <a href="/">Beranda</a><a href="/skb">SKB</a><a href="/latihan-soal-skd">Latihan SKD</a><a href="/formasi-cpns-2026">Formasi</a><a href="/kisi-kisi-skd-2026">Kisi-Kisi</a><a href="/passing-grade-cpns-2026">Passing Grade</a><a href="/kalkulator-nilai">Kalkulator</a><a href="/leaderboard" aria-current="page">Leaderboard</a><a href="/gratis">Gratis</a><a href="/cek-pendaftar">Cek Pendaftar</a><a href="/analisis">Analisis</a><a href="/bonus">Bonus</a>
     </nav>
@@ -60,12 +60,14 @@
 
   <main style="max-width:960px;margin:0 auto;padding:16px">
     <section style="margin:12px 0 20px">
-      <h2 style="margin:0 0 8px" class="page-title">Leaderboard Tryout SKD</h2>
-      <p style="margin:0">Skor terbaik pelajar LulusCPNS, dinilai dengan aturan resmi SKD (max 550).</p>
+      <h1 id="leaderboardTitle" style="margin:0 0 8px" class="page-title">Papan Skor &amp; Try-out</h1>
+      <p style="margin:0">Skor latihan dan tryout pelajar LulusCPNS.</p>
     </section>
 
     <div class="note" style="margin-bottom:16px">
-      <strong>Cara perhitungan peringkat:</strong> Peringkat mengambil skor terbaik per pengguna dari tryout SKD penuh yang selesai (110 soal, 100 menit). Skor dihitung dari rumus resmi <strong>TWK×5 + TIU×5 + TKP bobot</strong> (TKP bernilai 1–5 per opsi, kosong 0; total max 550) dan dihitung ulang setiap sesi selesai. Semua peserta ditampilkan menggunakan alias anonim (<strong>ASN•XXXX</strong>) untuk menjaga privasi.
+      <strong>Cara perhitungan peringkat:</strong>
+      <div id="lbExplainSkor">Skor = 10 poin per jawaban benar + bobot TKP. Papan direset tiap periode: harian, mingguan, bulanan. Semua peserta ditampilkan memakai alias anonim untuk menjaga privasi.</div>
+      <div id="lbExplainTryout" hidden>Peringkat mengambil skor terbaik per pengguna dari tryout SKD penuh yang selesai (110 soal, 100 menit). Skor dihitung dari rumus resmi <strong>TWK×5 + TIU×5 + TKP bobot</strong> (TKP bernilai 1–5 per opsi, kosong 0; total max 550) dan dihitung ulang setiap sesi selesai. Semua peserta ditampilkan menggunakan alias anonim (<strong>ASN•XXXX</strong>) untuk menjaga privasi.</div>
     </div>
 
     <section id="leaderboardGuard" class="note" style="margin-bottom:16px" role="status" aria-live="polite">
@@ -74,7 +76,6 @@
     </section>
 
     <section id="leaderboardBoard" class="card" style="margin-bottom:16px" hidden>
-      <h2 id="leaderboardTitle" style="margin:0 0 12px">Papan Skor</h2>
       <div class="filters" role="tablist" aria-label="Jenis papan peringkat">
         <button id="lbTabSkor" type="button" role="tab" aria-selected="true" class="on">Papan Skor</button>
         <button id="lbTabTryout" type="button" role="tab" aria-selected="false">Papan Try-out</button>
@@ -101,7 +102,7 @@
       <p id="lbMyRank" class="hint" style="margin-top:12px" hidden></p>
     </section>
 
-    <section class="card" style="margin-bottom:16px">
+    <section class="card guest-only-card" style="margin-bottom:16px">
       <h2 style="margin:0 0 8px">Masuk papan skor</h2>
       <ol style="margin:0 0 16px;padding-left:20px">
         <li style="margin-bottom:6px">Buka bot Telegram <strong>@Lulus_cpns_bot</strong>.</li>
@@ -136,8 +137,8 @@
   <p class="footer-bottom">Lulus CPNS · latihan berbasis soal dan simulasi CAT</p>
 </footer>
 
-  <script src="/assets/app.js?v=r20261231b"></script>
-  <script src="/assets/inline/leaderboard.js?v=r20261231b"></script>
+  <script src="/assets/app.js?v=r20261231c"></script>
+  <script src="/assets/inline/leaderboard.js?v=r20261231c"></script>
   <script src="/assets/navigation.js?v=nx6"></script>
 </body>
 </html>

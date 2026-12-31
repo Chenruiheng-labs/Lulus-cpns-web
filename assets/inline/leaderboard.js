@@ -39,7 +39,8 @@
     var tabSkor = document.getElementById('lbTabSkor');
     var tabTryout = document.getElementById('lbTabTryout');
     var periodControl = document.getElementById('lbPeriodControl');
-    var title = document.getElementById('leaderboardTitle');
+    var explainSkor = document.getElementById('lbExplainSkor');
+    var explainTryout = document.getElementById('lbExplainTryout');
     var scoreHeader = document.getElementById('lbScoreHeader');
     var countHeader = document.getElementById('lbCountHeader');
 
@@ -48,7 +49,8 @@
     tabTryout.classList.toggle('on', !isSkor);
     tabTryout.setAttribute('aria-selected', String(!isSkor));
     periodControl.hidden = !isSkor;
-    title.textContent = isSkor ? 'Papan Skor' : 'Papan Try-out';
+    explainSkor.hidden = !isSkor;
+    explainTryout.hidden = isSkor;
     scoreHeader.textContent = isSkor ? 'Skor' : 'Skor /550';
     countHeader.textContent = isSkor ? 'Soal dijawab' : 'Tryout selesai';
 
@@ -220,8 +222,11 @@
   (async function () {
     var guard = document.getElementById('leaderboardGuard');
     var board = document.getElementById('leaderboardBoard');
+    var guestCard = document.querySelector('.guest-only-card');
+    if (guestCard && sessTok()) guestCard.style.display = 'none';
     try {
       await api('/me');
+      if (guestCard) guestCard.style.display = 'none';
       guard.hidden = true;
       board.hidden = false;
       loadLeaderboardRows();
@@ -231,6 +236,7 @@
       var guestNotice = document.createElement('p');
       guestNotice.textContent = GUEST_NOTICE;
       guard.appendChild(guestNotice);
+      if (guestCard && sessTok()) guestCard.style.display = ''; // stale token — restore guest card
       var guardMessage = document.createElement('span');
       guardMessage.textContent = error && (error.status === 401 || error.status === 403)
         ? 'Masuk dulu untuk melihat leaderboard. '

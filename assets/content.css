@@ -88,3 +88,10 @@ body > div.mobile-site-nav {
   .article .scroller { max-width: 100%; overscroll-behavior-x: contain; }
   .article .scroller table { min-width: max-content; }
 }
+
+@media (max-width: 420px) {
+  #lbWrap table { min-width: 0 !important; white-space: normal; font-size: 12px; }
+  #lbWrap th, #lbWrap td { padding-inline: 4px !important; }
+  #lbWrap th { overflow-wrap: normal; }
+  #lbWrap th:nth-child(4), #lbWrap td:nth-child(4) { display: none; }
+}
