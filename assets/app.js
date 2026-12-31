@@ -428,12 +428,14 @@ async function loadAnalysisPage() {
         const percent = value == null ? null : Math.round(value * 100);
         const bar = percent == null ? '' : `<div class="diag-bar" aria-hidden="true"><span style="width:${percent}%"></span></div>`;
         const count = correct == null ? `${attempts} percobaan` : `${correct}/${attempts} benar`;
-        return `<li><strong><span class="cardTag">${section}</span> ${tag}</strong><span>${percent == null ? 'Belum tersedia' : `${percent}%`} · ${count}</span>${bar}</li>`;
+        const showBar = attempts >= 2;
+        const status = showBar ? `${percent == null ? 'Belum tersedia' : `${percent}%`} · ${count}` : `Belum cukup data (${attempts} percobaan)`;
+        return `<li><strong><span class="cardTag">${section}</span> ${tag}</strong><span>${status}</span>${showBar ? bar : ''}</li>`;
       }).join('');
       render(`<div class="card"><span class="cardTag">ANALISIS</span><h2>Analisis kekuatan SKD</h2><p class="hint">Kemampuan per subtes dalam persentase. Semakin tinggi, semakin dekat ke ambang lulus.</p><ol class="diag-bar-list">${rows}</ol></div>`);
     } catch (error) {
       if (error.status === 401 || error.status === 403) {
-        render('<div class="card notice" role="status"><span class="cardTag">ANALISIS</span><h2>Masuk untuk melihat analisis</h2><p>Sesi login diperlukan agar riwayat jawabanmu aman.</p><a class="primary gold" href="/#login">Masuk / daftar</a></div>');
+        render('<div class="card notice" role="status"><span class="cardTag">ANALISIS</span><h2>Masuk untuk melihat analisis</h2><p>Sesi login diperlukan agar riwayat jawaban Anda aman.</p><a class="primary gold" href="/#login">Masuk / daftar</a></div>');
         return;
       }
       render('<div id="analysisError" class="card" role="status"><span class="cardTag">ANALISIS</span><h2>Analisis belum bisa dimuat</h2><p id="analysisErrorText"></p></div>');
