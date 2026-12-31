@@ -56,7 +56,15 @@
   <span class="cardTag">AKUN</span>
   <h1>Masuk ke akun Anda</h1>
   <p>Profil, paket, riwayat tryout, dan ringkasan latihan Anda tampil di halaman ini setelah masuk.</p>
-  <div id="signIn"></div>
+  <div id="signIn">
+    <div class="tgwrap"><script async src="https://telegram.org/js/telegram-widget.js?22"
+      data-telegram-login="Lulus_cpns_bot" data-size="large" data-radius="12"
+      data-onauth="onTelegramAuth(user)" data-request-access="write"></script></div>
+    <p>— atau —</p>
+    <div id="gbtn"></div>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <div id="loginMsg" role="status" class="notice"></div>
+  </div>
 </section>
 </main>
 <div data-bottom-nav></div>
@@ -66,10 +74,10 @@
 <script src="https://telegram.org/js/telegram-web-app.js?v=r20261230e"></script>
 <script src="/assets/dialogs.js?v=r20261230-r21"></script>
 <script src="/assets/navigation.js?v=nx7"></script>
-<script src="/assets/app.js?v=r20261231e"></script>
+<script src="/assets/app.js?v=r20261231f"></script>
 <script src="/assets/guest.js"></script>
 <script src="/assets/google.js"></script>
-<script src="/assets/inline/akun.js?v=2"></script>
+<script src="/assets/inline/akun.js?v=3"></script>
 <script src="/assets/bottomnav.js?v=bn2"></script>
 </body>
 </html>

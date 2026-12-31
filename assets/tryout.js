@@ -176,19 +176,24 @@ async function resumeLocalTryout(me) {
   if (serverError && !olderBackend) {
     const msg = byId('startMsg');
     if (msg) msg.textContent = serverError.status === 409
-      ? 'Bank soal berubah di tengah sesi. Sesi kamu tidak bisa dilanjutkan otomatis — hubungi admin, jangan mulai sesi baru dulu.'
+      ? 'Bank soal berubah di tengah sesi. Sesi Anda tidak bisa dilanjutkan otomatis — hubungi admin, jangan mulai sesi baru dulu.'
       : 'Status sesi tryout belum bisa dicek ke server. Coba muat ulang halaman.';
     return;
   }
+  const resumeBox = byId('tResumeBox');
+  const startBtn = byId('tStartBtn');
+  if (resumeBox) resumeBox.hidden = !a?.active;
+  if (startBtn) startBtn.hidden = !!a?.active;
   if (a?.active && !T) {
     // Do not force the exam overlay open at boot. Offer it; the explicit
     // Mulai click resumes instead of burning fresh quota.
     serverResume = a;
+    if (resumeBox) return;
     const msg = byId('startMsg');
     if (msg) msg.textContent = 'Ada tryout yang masih berjalan. Klik Mulai Tryout untuk melanjutkan sesi yang sama.';
   } else if (a?.expired) {
     const msg = byId('startMsg');
-    if (msg) msg.textContent = 'Sesi tryout sebelumnya sudah lewat deadline dan akan ditutup otomatis saat kamu mulai sesi baru.';
+    if (msg) msg.textContent = 'Sesi tryout sebelumnya sudah lewat deadline dan akan ditutup otomatis saat Anda mulai sesi baru.';
   }
 }
 
@@ -239,7 +244,7 @@ async function startTryout(branch) {
       const a = serverResume;
       serverResume = null;
       openTryout(a, a.saved);
-      byId('tMsg').textContent = 'Sesi dilanjutkan dari server. Jawaban dan tanda ragu-ragu kamu tersimpan.';
+      byId('tMsg').textContent = 'Sesi dilanjutkan dari server. Jawaban dan tanda ragu-ragu Anda tersimpan.';
       return;
     }
     const s = branch ? await api('/skb/tryout/start', {branch}, 'POST') : await api('/tryout/start', {}, 'POST');
@@ -714,41 +719,3 @@ function renderResult(box, res) {
   actions.append(close);
   box.append(actions);
 }
-
-// This script runs after practice.js and before page boot. Keep its public
-// loadQ entry point, but let only the latest SKD request change the UI.
-let skdQuestionRequest = 0;
-async function loadLatestSkdQuestion() {
-  const request = ++skdQuestionRequest;
-  const current = () => request === skdQuestionRequest;
-  const stem = byId('q'), box = byId('opts');
-  const next = !byId('nextBtn').hidden;
-  const section = getDrillSection();
-  renderDrillSections(section);
-  byId('nextBtn').hidden = true;
-  clearNotice(byId('rat'));
-  box.replaceChildren();
-  skeleton(stem);
-  if (next) jumpTo('drillCard');
-  try {
-    const path = section ? `/drill/next?section=${encodeURIComponent(section)}` : '/drill/next';
-    const q = await api(path, undefined, 'GET', 'json', (headers, ok) => {
-      if (current()) showDrillQuota(headers, ok);
-    });
-    if (!current()) return;
-    byId('quota').textContent = q.section || 'SOAL';
-    renderStem(stem, q);
-    renderOptions(box, q.options, (i, b) => answer(q.id, i, b));
-  } catch (error) {
-    if (!current()) return;
-    if (error.status === 404) {
-      stem.replaceChildren();
-      showError(byId('rat'), error);
-    } else {
-      showError(stem, error, loadQ);
-    }
-  } finally {
-    if (current()) stem.removeAttribute('aria-busy');
-  }
-}
-if (typeof loadQ === 'function' && byId('q')) loadQ = loadLatestSkdQuestion;

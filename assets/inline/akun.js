@@ -69,13 +69,8 @@
       ' · <a href="/analisis.html">Lihat analisis lengkap</a></p>';
   }
 
-  async function load() {
-    if (!byId('akunTier') && !byId('tHistory')) return; // page without hub DOM
+  async function load(me) {
     try {
-      const me = await api('/api/me');
-      document.documentElement.classList.remove('is-guest');
-      byId('app').hidden = false;
-      byId('login').hidden = true;
       if (byId('akunTier')) renderTier(me);
       const t = await api('/api/me/tryouts');
       if (byId('akunTryouts')) renderTryouts(t);
@@ -93,6 +88,7 @@
       if (e.status === 401 || e.status === 403) {
         if (byId('app')) byId('app').hidden = true;
         if (byId('login')) byId('login').hidden = false;
+        if (byId('signIn')) byId('signIn').hidden = false;
         document.documentElement.classList.add('is-guest');
         return;
       }
@@ -101,6 +97,9 @@
     }
   }
 
+  byId('tStartBtn')?.addEventListener('click', () => startTryout());
+  byId('tResumeBtn')?.addEventListener('click', () => startTryout());
+
   const logout = byId('akunLogout');
   if (logout) logout.addEventListener('click', () => {
     try { localStorage.clear(); } catch (e) {}
@@ -108,5 +107,8 @@
     location.href = '/';
   });
 
-  load();
+  if (byId('akunTier') || byId('tHistory')) {
+    window.loadAccountHub = load;
+    boot();
+  }
 })();

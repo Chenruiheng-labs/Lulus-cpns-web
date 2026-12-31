@@ -298,6 +298,7 @@ async function boot(pre) {
       showError(notice, e, () => boot());
     }
     document.documentElement.classList.add('is-guest');
+    if (byId('login')) byId('login').hidden = false;
     // guest copy (verify round 1: helium Medium #1)
     const hc = byId('mobileHomeTitle'); if (hc) hc.textContent = 'Mulai latihanmu';
     const cl = byId('mobileContinueLabel'); if (cl) cl.textContent = 'Coba tryout pertama';
@@ -331,10 +332,16 @@ async function boot(pre) {
   const invalidPlan = typeof me?.plan !== 'string'
     || !VALID_PLANS.has(me.plan.trim().toLowerCase());
   me = {...me, plan};
-  byId('planBadge').textContent = plan.toUpperCase();
-  byId('planBadge').hidden = byId('logoutBtn').hidden = false;
+  const planBadge = byId('planBadge');
+  if (planBadge) {
+    planBadge.textContent = plan.toUpperCase();
+    planBadge.hidden = false;
+  }
+  const logoutBtn = byId('logoutBtn');
+  if (logoutBtn) logoutBtn.hidden = false;
   if (invalidPlan) showPlanFallbackNotice();
   trackWebRef();
+  if (typeof loadAccountHub === 'function') loadAccountHub(me);
   if (byId('q')) loadQ();
   if (byId('skbBranch')) loadSkbBranches();
   if (byId('lead')) loadLeaderboard();

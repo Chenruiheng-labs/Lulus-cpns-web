@@ -35,6 +35,7 @@
       <button class="primary gold" id="tResumeBtn">Lanjutkan sesi</button>
     </div>
     <button class="primary gold" id="tStartBtn">Mulai Tryout</button>
+    <a id="lastResult" class="quiet" href="/result" hidden>Hasil tryout terakhir Anda</a>
     <div id="startMsg" class="notice" role="status"></div>
   </section>
   <section class="card">
@@ -48,7 +49,15 @@
   <span class="cardTag">AKUN</span>
   <h1>Masuk untuk tryout</h1>
   <p>Tryout CAT gratis 1× per akun. Masuk dengan Telegram atau Google untuk mulai.</p>
-  <div id="signIn"></div>
+  <div id="signIn">
+    <div class="tgwrap"><script async src="https://telegram.org/js/telegram-widget.js?22"
+      data-telegram-login="Lulus_cpns_bot" data-size="large" data-radius="12"
+      data-onauth="onTelegramAuth(user)" data-request-access="write"></script></div>
+    <p>— atau —</p>
+    <div id="gbtn"></div>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <div id="loginMsg" role="status" class="notice"></div>
+  </div>
 </section>
 </main>
 <div data-bottom-nav></div>
@@ -99,7 +108,7 @@
 </dialog>
 <dialog id="tSubmitDialog" class="ui-dialog" aria-labelledby="tSubmitTitle" aria-describedby="tSubmitHelp" tabindex="-1">
   <h2 id="tSubmitTitle">Kumpulkan tryout?</h2>
-  <p id="tSubmitHelp" class="hint">Periksa kembali jawabanmu. Soal ragu-ragu dapat termasuk soal dijawab maupun kosong. Setelah dikumpulkan, sesi berakhir.</p>
+  <p id="tSubmitHelp" class="hint">Periksa kembali jawaban Anda. Soal ragu-ragu dapat termasuk soal dijawab maupun kosong. Setelah dikumpulkan, sesi berakhir.</p>
   <dl class="submit-summary">
     <div><dt>Terjawab</dt><dd id="tSubmitAnswered">0</dd></div>
     <div><dt>Kosong</dt><dd id="tSubmitEmpty">0</dd></div>
@@ -114,10 +123,12 @@
 <script src="https://telegram.org/js/telegram-web-app.js?v=r20261230e"></script>
 <script src="/assets/dialogs.js?v=r20261230-r21"></script>
 <script src="/assets/navigation.js?v=nx7"></script>
-<script src="/assets/app.js?v=r20261231e"></script>
+<script src="/assets/app.js?v=r20261231f"></script>
 <script src="/assets/guest.js"></script>
+<script src="/assets/google.js"></script>
+<script src="/assets/practice.js?v=r20261231f"></script>
 <script src="/assets/tryout.js?v=r20261231f"></script>
-<script src="/assets/inline/akun.js?v=2"></script>
+<script src="/assets/inline/akun.js?v=3"></script>
 <script src="/assets/bottomnav.js?v=bn2"></script>
 </body>
 </html>
