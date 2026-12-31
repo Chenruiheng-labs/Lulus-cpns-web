@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akun — LulusCPNS</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://luluscpns.biz.id/akun">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-seal.svg">
+<link rel="stylesheet" href="/assets/brand.css?v=r20261230-r21">
+<link rel="stylesheet" href="/assets/content.css?v=r20261227">
+<link rel="stylesheet" href="/assets/result.css?v=r20261230-r28">
+<style>
+  .tl-list { list-style: none; margin: 10px 0 0; padding: 0; }
+  .tl-list li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 4px; border-bottom: 1px solid var(--border, #e7ebf3); font-size: 14px; }
+  .tl-list .tl-score { font-weight: 700; white-space: nowrap; }
+  .tier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+  .tier-grid > div { border: 1px solid var(--border, #e7ebf3); border-radius: 10px; padding: 10px; }
+  .tier-grid b { display: block; font-size: 12px; color: var(--mut, #667); font-weight: 600; }
+  .tier-grid span { font-size: 15px; font-weight: 700; }
+  #akunResume { border: 1px solid var(--gold, #FFC93C); border-radius: 10px; padding: 12px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="mobile-app-brand"><img src="/assets/logo-seal.svg" width="32" height="32" alt="Logo Lulus CPNS"><span class="mobile-app-wordmark"><span>LULUS</span><b>CPNS</b></span></div>
+</header>
+<main>
+<div id="app" hidden>
+  <section class="card" id="akunTier"></section>
+  <section class="card" id="akunResume" hidden>
+    <span class="cardTag">SESI AKTIF</span>
+    <h2>Lanjutkan tryout</h2>
+    <p id="akunResumeMeta"></p>
+    <a class="primary gold" href="/tryout.html">Buka sesi</a>
+  </section>
+  <section class="card">
+    <span class="cardTag">RIWAYAT TRYOUT</span>
+    <h2>Sesi tryout Anda</h2>
+    <ul class="tl-list" id="akunTryouts"><li>Memuat…</li></ul>
+    <p class="hint">Laporan lengkap per sesi: <a href="/tryout.html">Tryout</a> · Hasil: <a href="/result.html">Halaman hasil</a></p>
+  </section>
+  <section class="card">
+    <span class="cardTag">DRILL &amp; ANALISIS</span>
+    <h2>Ringkasan latihan</h2>
+    <div id="akunDrill"><p>Memuat…</p></div>
+  </section>
+  <section class="card">
+    <span class="cardTag">PENGATURAN</span>
+    <h2>Sesi &amp; akun</h2>
+    <p>Progress, skor, dan preferensi tersimpan di akun Anda.</p>
+    <button class="primary" id="akunLogout">Keluar</button>
+  </section>
+</div>
+<section class="card" id="login" hidden>
+  <span class="cardTag">AKUN</span>
+  <h1>Masuk ke akun Anda</h1>
+  <p>Profil, paket, riwayat tryout, dan ringkasan latihan Anda tampil di halaman ini setelah masuk.</p>
+  <div id="signIn"></div>
+</section>
+</main>
+<div data-bottom-nav></div>
+<footer>
+  <p class="footer-bottom">Lulus CPNS · latihan berbasis soal dan simulasi CAT</p>
+</footer>
+<script src="https://telegram.org/js/telegram-web-app.js?v=r20261230e"></script>
+<script src="/assets/dialogs.js?v=r20261230-r21"></script>
+<script src="/assets/navigation.js?v=nx7"></script>
+<script src="/assets/app.js?v=r20261231e"></script>
+<script src="/assets/guest.js"></script>
+<script src="/assets/google.js"></script>
+<script src="/assets/inline/akun.js?v=1"></script>
+<script src="/assets/bottomnav.js?v=bn2"></script>
+</body>
+</html>

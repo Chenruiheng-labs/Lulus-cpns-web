@@ -6,10 +6,10 @@
   slot.classList.add('bottomnav');
   slot.innerHTML = `<nav class="mobile-exam-nav" aria-label="Navigasi aplikasi">
     <a href="/" data-site-destination="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></svg><span>Beranda</span></a>
-    <a href="${dialog ? '#tryoutOverlay' : '/#tryoutCard'}" data-site-destination="tryout" data-guest-lock data-tryout-current><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Tryout</span></a>
+    <a href="/tryout.html" data-site-destination="tryout" data-guest-lock data-tryout-current><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Tryout</span></a>
     <a href="/latihan-soal-skd.html" data-site-destination="practice" data-guest-lock><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3-9 11h6l-1 7 9-11h-6z"/></svg><span>Drill</span></a>
     <a href="/skb#skbCard" data-site-destination="skb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12c5 3 13 3 18 0M10 14h4"/></svg><span>SKB</span></a>
-    <a href="/analisis" data-site-destination="analysis" data-guest-lock><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M8 16v-5M13 16V6M18 16V9"/></svg><span>Analisis</span></a>
+    <a href="/akun.html" data-site-destination="akun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Akun</span></a>
   </nav>`;
   const nav = slot.firstElementChild;
   const tryout = nav.querySelector('[data-tryout-current]');
@@ -19,7 +19,8 @@
   if (path === '/' || path.startsWith('/index')) page = 'home';
   else if (path.startsWith('/skb')) page = 'skb';
   else if (path.startsWith('/latihan-') || path.startsWith('/drill')) page = 'practice';
-  else if (path.startsWith('/analisis')) page = 'analysis';
+  else if (path.startsWith('/akun')) page = 'akun';
+  else if (path.startsWith('/tryout')) page = 'tryout';
 
   function syncCurrent() {
     // A closed dialog hides its children; an open modal makes the page inert.

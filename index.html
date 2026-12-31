@@ -342,7 +342,7 @@
     <h2>Tryout simulasi CAT</h2>
     <p>110 soal · 100 menit · maks 550</p>
     <p><strong>Gratis 1× per akun.</strong> Setelah itu, gunakan kupon SKD dari check-in atau pilih Pro untuk 4 sesi/hari.</p>
-    <button class="primary gold" onclick="startTryout()">Mulai Tryout</button>
+    <a class="primary gold" href="/tryout.html">Mulai Tryout</a>
     <a id="lastResult" class="quiet" href="/result" hidden>Hasil tryout terakhir Anda</a>
     <div id="startMsg" class="notice" role="status"></div>
   </section>
@@ -414,62 +414,6 @@
   </div>
   <p class="footer-bottom">Lulus CPNS · latihan berbasis soal dan simulasi CAT</p>
 </footer>
-<dialog id="tryoutOverlay" aria-label="Tryout CAT">
-  <div class="mobile-exam-brand">
-    <a class="mobile-app-brand" href="/" aria-label="LULUS CPNS, beranda"><img src="/assets/logo-seal.svg" width="32" height="32" alt="Logo Lulus CPNS"><span class="mobile-app-wordmark"><span>LULUS</span><b>CPNS</b></span></a>
-    <a class="mobile-exam-back" href="#tryoutCard" aria-label="Kembali ke tryout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></a>
-  </div>
-  <section id="tEmptyState" class="tryout-empty-state" aria-labelledby="tEmptyTitle">
-    <span class="cardTag">TRYOUT</span>
-    <h2 id="tEmptyTitle">Belum ada sesi tryout</h2>
-    <p>Belum login atau belum ada tryout aktif yang bisa ditampilkan. Mulai dari halaman latihan untuk melanjutkan.</p>
-    <a href="/#tryoutCard" id="tEmptyReload" class="primary gold" autofocus onclick="closeTryout()">Ke mulai tryout</a>
-  </section>
-  <div id="tQuiz" hidden>
-    <div class="clockRow row"><h2 id="tTitle">Tryout CAT</h2><b id="tClock" role="timer"></b></div>
-    <div class="row hint"><span>Soal <b id="tQnum">—</b>/<span id="tTotal">—</span></span><span id="tProg"></span></div>
-    <progress id="progress" aria-label="Soal terjawab"></progress>
-    <p id="tSaveStatus" class="save-status" role="status" aria-live="polite"></p>
-    <div class="tryout-tools">
-      <button type="button" id="tQuestionOpen" aria-haspopup="dialog" aria-controls="tQuestionPanel" onclick="showTryoutQuestions()">Daftar Soal</button>
-      <button type="button" id="tDoubt" aria-pressed="false" onclick="toggleTryoutDoubt()">Tandai Ragu-ragu</button>
-      <button type="button" id="tSubmitOpen" aria-haspopup="dialog" aria-controls="tSubmitDialog" onclick="showTryoutSubmit()">Kumpulkan</button>
-    </div>
-    <div class="card">
-      <span class="cardTag" id="tSec" hidden></span>
-      <p class="stem" id="tStem" tabindex="-1"></p>
-      <div class="options" id="tOpts"></div>
-    </div>
-    <div class="notice" id="tMsg" role="status"></div>
-    <div class="actions examNav">
-      <button class="primary" id="tPrev" onclick="tNav(-1)">← Kembali</button>
-      <button type="button" class="tDoubtNav" aria-pressed="false" onclick="toggleTryoutDoubt()">Ragu-ragu</button>
-      <button class="primary gold" id="tNext" onclick="tNav(0)">Kumpulkan</button>
-      <button class="primary" id="tNextBtn" onclick="tNav(1)">Lanjut →</button>
-    </div>
-  </div>
-  <div id="tScore" class="card" tabindex="-1" hidden></div>
-  <div data-bottom-nav></div>
-</dialog>
-<dialog id="tQuestionPanel" class="ui-dialog" aria-labelledby="tQuestionTitle" aria-describedby="tQuestionHelp" tabindex="-1">
-  <div class="row"><h2 id="tQuestionTitle">Daftar Soal</h2><button type="button" autofocus aria-label="Tutup daftar soal" onclick="UiDialog.close(byId('tQuestionPanel'))">Tutup</button></div>
-  <p id="tQuestionHelp" class="hint">Pilih nomor untuk membuka soal. Setiap nomor menunjukkan status kosong, dijawab, atau ragu-ragu. Soal saat ini berlabel Aktif.</p>
-  <div id="tQuestionGrid" class="question-grid" role="group" aria-label="Nomor dan status soal"></div>
-</dialog>
-<dialog id="tSubmitDialog" class="ui-dialog" aria-labelledby="tSubmitTitle" aria-describedby="tSubmitHelp" tabindex="-1">
-  <h2 id="tSubmitTitle">Kumpulkan tryout?</h2>
-  <p id="tSubmitHelp" class="hint">Periksa kembali jawabanmu. Soal ragu-ragu dapat termasuk soal dijawab maupun kosong. Setelah dikumpulkan, sesi berakhir.</p>
-  <dl class="submit-summary">
-    <div><dt>Terjawab</dt><dd id="tSubmitAnswered">0</dd></div>
-    <div><dt>Kosong</dt><dd id="tSubmitEmpty">0</dd></div>
-    <div><dt>Ragu-ragu</dt><dd id="tSubmitDoubts">0</dd></div>
-    <div><dt>Waktu tersisa</dt><dd id="tSubmitTime" role="timer">—</dd></div>
-  </dl>
-  <div id="tSubmitMsg" class="notice" role="status"></div>
-  <button type="button" id="tCheckEmpty" class="quiet" onclick="checkFirstEmptyTryout()">Periksa Soal Kosong</button>
-  <button type="button" class="quiet" autofocus onclick="UiDialog.close(byId('tSubmitDialog'))">Kembali Mengerjakan</button>
-  <button type="button" id="tSubmitConfirm" class="primary gold" onclick="finishTryout()">Kumpulkan Sekarang</button>
-</dialog>
 <script src="/assets/dialogs.js?v=r20261230-r21"></script>
 <script src="/assets/navigation.js?v=nx7"></script>
 <script src="/assets/app.js?v=r20261231e"></script>
@@ -479,8 +423,7 @@
 <script src="/assets/rewards.js?v=r20261227"></script>
 <script src="/assets/payments.js?v=r20261227"></script>
 <script src="/assets/inline/result.js?v=r20261227"></script>
-<script src="/assets/tryout.js?v=r20261227"></script>
 <script src="/assets/inline/index.js?v=2"></script>
-<script src="/assets/bottomnav.js?v=bn1"></script>
+<script src="/assets/bottomnav.js?v=bn2"></script>
 </body>
 </html>
