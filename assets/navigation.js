@@ -96,18 +96,12 @@ function navigationPath(path) {
 }
 
 function syncNavigationCurrent() {
-  const navigations = [...document.querySelectorAll('nav, [role="navigation"]')];
+  // bottomnav.js owns the active tab for route families and the tryout dialog.
+  const navigations = document.querySelectorAll('nav:not(.mobile-exam-nav), [role="navigation"]');
   for (const nav of navigations) {
     nav.querySelectorAll('a[aria-current="page"], a[aria-current="location"]').forEach(a => a.removeAttribute('aria-current'));
   }
-  const exam = document.getElementById('tryoutOverlay');
-  if (exam?.open) {
-    const examCurrent = exam.querySelector('[data-tryout-current]');
-    if (examCurrent) {
-      examCurrent.setAttribute('aria-current', 'location');
-      return;
-    }
-  }
+  if (document.getElementById('tryoutOverlay')?.open) return;
   const path = navigationPath(location.pathname);
   for (const nav of navigations) {
     const candidates = [...nav.querySelectorAll('a[href]')].filter(a => {
