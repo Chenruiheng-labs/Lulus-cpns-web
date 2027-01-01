@@ -22,7 +22,7 @@ async function loadCheckin(message = '') {
     const s = await api('/checkin');
     renderStreak(s.streak);
     clearNotice(box);
-    box.innerHTML = `${message ? escT(message) + '<br>' : ''}Streak: <b>${s.streak} hari</b> · kupon SKD: <b>${s.credit_skd}</b> · kupon SKB: <b>${s.credit_skb}</b>`;
+    box.innerHTML = `${message ? escT(message) + '<br>' : ''}Streak: <b>${Number(s.streak) || 0} hari</b> · kupon SKD: <b>${Number(s.credit_skd) || 0}</b> · kupon SKB: <b>${Number(s.credit_skb) || 0}</b>`;
     button.disabled = s.checked_today;
     button.textContent = s.checked_today ? 'Sudah check-in hari ini' : 'Check-in Sekarang';
   } catch (e) { showError(box, e, loadCheckin); }
@@ -161,8 +161,8 @@ async function loadLeaderboard() {
       return;
     }
     const name = l => escT(l.id);  // 12-20: server now sends masked ids (bot censor parity)
-    const top = leaders.slice(0,3).map(l => `<div class="stat"><b>#${l.pos}</b>${name(l)}<br><span>${l.score}/550</span></div>`);
-    const rest = leaders.slice(3).map(l => `<div class="lead"><span>#${l.pos} ${name(l)}</span><b>${l.score}/550</b></div>`);
+    const top = leaders.slice(0,3).map(l => `<div class="stat"><b>#${Number(l.pos) || 0}</b>${name(l)}<br><span>${Number(l.score) || 0}/550</span></div>`);
+    const rest = leaders.slice(3).map(l => `<div class="lead"><span>#${Number(l.pos) || 0} ${name(l)}</span><b>${Number(l.score) || 0}/550</b></div>`);
     box.innerHTML = `<div class="podium">${top.join('')}</div>${rest.join('')}`;
   } catch (e) { showError(box, e, loadLeaderboard); }
 }
