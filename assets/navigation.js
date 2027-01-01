@@ -201,6 +201,7 @@ if (siteHeader && !siteHeader.querySelector('#signIn, a[href$="#login"]')) {
       out.className = 'header-login';
       out.id = 'logoutBtn';
       out.textContent = 'Keluar';
+        out.style.whiteSpace = 'nowrap';
       out.onclick = async () => {
         if (out.disabled) return;
         out.disabled = true;

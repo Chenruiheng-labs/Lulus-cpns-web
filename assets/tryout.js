@@ -75,8 +75,16 @@ function forgetLocalTryout(session) {
 function saveLocalTryout() {
   if (!T || T.complete) return;
   const {session, owner, questions, sections, branch, answers, doubts, acknowledged, q, startedAt, deadline, minutes} = T;
+  if (!owner) {
+    // Owner not resolved yet (e2e consult fix): PENDING, not "unavailable".
+    // Retry once the owner resolves (resumeLocalTryout).
+    T.locallySaved = undefined;
+    T.localSavePending = true;
+    updateTryoutSaveStatus();
+    return;
+  }
+  T.localSavePending = false;
   try {
-    if (!owner) throw new Error('Local owner unavailable');
     localStorage.setItem(LOCAL_TRYOUT, JSON.stringify({version: 1, session, owner, questions, sections, branch,
       answers, doubts, acknowledged, q, startedAt, deadline, minutes}));
     T.locallySaved = true;
@@ -87,8 +95,11 @@ function saveLocalTryout() {
 function updateTryoutSaveStatus() {
   if (!T) return;
   const pending = T.answers.filter((answer, i) => answer !== null && !T.acknowledged[i]).length;
+  const saveLabel = T.locallySaved === true ? 'Tersimpan di perangkat ini.'
+    : T.locallySaved === false ? 'Penyimpanan perangkat tidak tersedia. Salinan lokal belum tersimpan.'
+    : 'Menyiapkan salinan lokal…';
   byId('tSaveStatus').textContent = (navigator.onLine === false ? 'Offline. ' : '')
-    + (T.locallySaved ? 'Tersimpan di perangkat ini.' : 'Penyimpanan perangkat tidak tersedia. Salinan lokal belum tersimpan.')
+    + saveLabel
     + (pending ? ` ${pending} jawaban belum dikonfirmasi server.` : '')
     + ' Jawaban dan tanda ragu-ragu tersimpan di server.';
 }
@@ -133,6 +144,7 @@ async function fetchServerResume() {
 async function resumeLocalTryout(me) {
   const owner = await localTryoutOwner(me).catch(() => null);
   tryoutOwner = owner;
+  if (T && T.localSavePending) saveLocalTryout();
   if (T) {
     const session = T;
     if (!me || !session.awaitingLogin || session.complete) return;
@@ -616,7 +628,7 @@ async function finishTryout() {
     } else {
       const box = byId('tSubmitDialog').open ? byId('tSubmitMsg') : byId('tMsg');
       showError(box, new Error('Tryout belum terkumpul. Periksa koneksi lalu coba lagi. '
-        + (session.locallySaved ? 'Salinan jawaban tersimpan di perangkat ini.' : 'Penyimpanan lokal tidak tersedia.')), finishTryout, {scroll:true});
+        + (session.locallySaved === true ? 'Salinan jawaban tersimpan di perangkat ini.' : session.locallySaved === false ? 'Penyimpanan lokal tidak tersedia.' : '')), finishTryout, {scroll:true});
     }
   } finally {
     if (!session.complete && !byId('tQuiz').hidden) setTryoutSubmitting(false);

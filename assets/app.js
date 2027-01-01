@@ -283,6 +283,17 @@ document.addEventListener('click', (e) => {
 });
 
 async function boot(pre) {
+  // Double-boot guard (qwen+hydrogen e2e consult): concurrent callers
+  // (pageboot.js + Telegram/Google auth + claimTrial) share one run.
+  if (boot._inflight && !pre) return boot._inflight;
+  const p = _bootRun(pre);
+  if (!pre) {
+    boot._inflight = p;
+    try { await p; } finally { if (boot._inflight === p) boot._inflight = null; }
+  }
+  return p;
+}
+async function _bootRun(pre) {
   const homeBootMsg = byId('homeBootMsg');
   if (homeBootMsg) clearNotice(homeBootMsg);
   syncGuestBottomNav(document.documentElement.classList.contains('is-guest'));
