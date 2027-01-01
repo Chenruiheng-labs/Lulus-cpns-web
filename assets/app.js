@@ -162,10 +162,7 @@ async function doLogout() {
   try { await api('/logout', {}, 'POST'); } catch {}
   sessionFallback = '';
   try { localStorage.removeItem('sess'); } catch {}
-  try {
-    sessionStorage.removeItem('me');
-    sessionStorage.removeItem('skdResult');
-  } catch {}
+  try { sessionStorage.clear(); } catch {}
   try { localStorage.removeItem('luluscpns.tryout.v1'); } catch {}
   location.reload();
 }

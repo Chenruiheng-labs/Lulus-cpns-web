@@ -206,7 +206,7 @@ if (siteHeader && !siteHeader.querySelector('#signIn, a[href$="#login"]')) {
         out.disabled = true;
         const token = (localStorage.getItem('sess') || '').trim();
         try { await fetch('https://api.luluscpns.biz.id/api/logout', {method: 'POST', credentials: 'include', headers: token ? {'X-Session': token} : {}}); } catch {}
-        try { localStorage.removeItem('sess'); sessionStorage.removeItem('me'); } catch {}
+        try { localStorage.removeItem('sess'); sessionStorage.clear(); } catch {}
         location.reload();
       };
       login.replaceWith(out);

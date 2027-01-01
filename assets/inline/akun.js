@@ -134,9 +134,12 @@
       setStatus(null);
     } catch (e) {
       const loggedOut = e.status === 401 || e.status === 403;
-      if (loggedOut) throw e;
-      const retryBtn = '<button type="button" class="quiet" data-retry="history">Coba lagi</button>';
-      const msg = 'Riwayat tryout belum dapat dimuat. ' + retryBtn;
+      let msg;
+      if (loggedOut) {
+        msg = 'Sesi Anda berakhir. <button type="button" class="quiet" data-retry="reload">Muat ulang halaman</button>';
+      } else {
+        msg = 'Riwayat tryout belum dapat dimuat. <button type="button" class="quiet" data-retry="history">Coba lagi</button>';
+      }
       if (byId('akunTryouts')) byId('akunTryouts').innerHTML = '<li>' + msg + '</li>';
       if (byId('tHistory')) byId('tHistory').innerHTML = '<li>' + msg + '</li>';
     }
@@ -158,6 +161,7 @@
   document.addEventListener('click', ev => {
     const what = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-retry');
     if (!what) return;
+    if (what === 'reload') location.reload();
     if (what === 'history') loadHistory();
     if (what === 'akunDrill') { byId('akunDrill').innerHTML = '<p>Memuat…</p>'; loadDrill(); }
   });
